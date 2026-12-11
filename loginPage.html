@@ -1,0 +1,407 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Masuk — Siklus</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      color-scheme: light;
+      --g: #2E7D5B; --g-soft: #D6F7E8; --d: #0E3B2E; --d-mid: #174D38; --mint: #5EBE97;
+      --bg: #F2FBF7; --ink: #071D16; --muted: #3D5C50; --border: #CBEFDD; --err: #B3402F; --terra: #2E7D5B; --terra-hover: #174D38; --ochre: #5EBE97;
+      --font-display: 'Plus Jakarta Sans', system-ui, sans-serif;
+      --font-body: 'Inter', system-ui, sans-serif;
+    }
+    *, *::before, *::after { box-sizing: border-box; }
+    html { overflow-x: clip; }
+    body {
+      margin: 0; min-height: 100dvh; overflow-x: clip;
+      font: 400 1rem/1.6 var(--font-body); color: var(--ink); -webkit-font-smoothing: antialiased;
+      background: radial-gradient(rgba(46,125,91,.16) 1.3px, transparent 1.4px) 0 0 / 24px 24px, var(--bg);
+    }
+    a { color: var(--g); font-weight: 600; text-decoration: none; }
+    a:hover { color: var(--d-mid); text-decoration: underline; }
+    button, input { font: inherit; }
+    :focus-visible { outline: 3px solid var(--mint); outline-offset: 2px; }
+
+    /* ---------- panggung (mirip hero landing) ---------- */
+    .stage {
+      position: relative; overflow-x: clip; display: flex; flex-direction: column; align-items: center;
+      padding: 56px 20px 96px;
+      background: radial-gradient(60% 45% at 82% 25%, rgba(94,190,151,.2), transparent 70%), radial-gradient(50% 40% at 8% 65%, rgba(46,125,91,.08), transparent 70%);
+    }
+    .stage > .card, .stage > .perks, .stage > .home { position: relative; z-index: 1; }
+    .home { margin-bottom: 20px; display: inline-flex; align-items: center; gap: 8px; font-size: .92rem; }
+    .home svg { width: 16px; height: 16px; stroke: currentColor; fill: none; stroke-width: 2.2; stroke-linecap: round; stroke-linejoin: round; }
+    .stage { min-height: 100dvh; justify-content: center; }
+    .deco { position: absolute; z-index: 0; pointer-events: none; }
+    .deco svg { display: block; width: 100%; height: auto; overflow: visible; }
+    .deco.line { color: rgba(46,125,91,.2); }
+    .deco.line svg { fill: none; stroke: currentColor; stroke-width: 1.6; stroke-linecap: round; }
+    .float { animation: fl 6s ease-in-out infinite alternate; }
+    .float.b { animation-duration: 7.5s; animation-direction: alternate-reverse; }
+    @keyframes fl { from { transform: translateY(-10px) rotate(-4deg); } to { transform: translateY(12px) rotate(5deg); } }
+    .perks { list-style: none; margin: 28px 0 0; padding: 0; display: flex; flex-wrap: wrap; justify-content: center; gap: 12px 26px; color: var(--muted); font-weight: 500; font-size: .92rem; max-width: 640px; }
+    .perks li { display: flex; gap: 8px; align-items: center; }
+    .perks svg { width: 16px; height: 16px; stroke: var(--g); fill: none; stroke-width: 2.6; stroke-linecap: round; stroke-linejoin: round; }
+    @media (max-width: 800px) {
+      .stage { padding: 36px 16px 72px; }
+      .deco.hide-m { display: none; }
+      .card { padding: 28px 22px; border-radius: 24px; }
+    }
+        .card {
+      width: 100%; max-width: 440px; background: #fff; border: 1px solid var(--border); border-radius: 28px;
+      padding: 36px; box-shadow: 0 24px 60px rgba(14,59,46,.1);
+    }
+    .tabs { position: relative; display: grid; grid-template-columns: 1fr 1fr; padding: 5px; border-radius: 999px; background: var(--g-soft); margin-bottom: 28px; }
+    .tabs button { position: relative; z-index: 1; border: 0; background: none; padding: 10px; border-radius: 999px; font: 700 .95rem var(--font-display); color: var(--muted); cursor: pointer; transition: color .3s; }
+    .tabs button[aria-selected="true"] { color: #fff; }
+    .tabs .pill { position: absolute; z-index: 0; top: 5px; bottom: 5px; left: 5px; width: calc(50% - 5px); border-radius: 999px; background: var(--g); transition: transform .4s cubic-bezier(.65,0,.35,1); }
+    .tabs[data-on="daftar"] .pill { transform: translateX(100%); }
+
+    .view { animation: in .45s cubic-bezier(.2,.8,.2,1); }
+    .view[hidden] { display: none; }
+    @keyframes in { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: none; } }
+    h1 { margin: 0 0 6px; font: 800 1.7rem/1.2 var(--font-display); letter-spacing: -.02em; color: var(--d); }
+    .sub { margin: 0 0 24px; color: var(--muted); font-size: .96rem; }
+
+    .google {
+      width: 100%; display: flex; align-items: center; justify-content: center; gap: 12px; padding: 13px 18px;
+      border-radius: 999px; border: 1.5px solid var(--border); background: #fff; color: var(--ink);
+      font: 600 .98rem var(--font-display); cursor: pointer; transition: border-color .25s, box-shadow .25s, transform .25s;
+    }
+    .google:hover { border-color: var(--mint); box-shadow: 0 8px 20px rgba(46,125,91,.12); transform: translateY(-1px); }
+    .google svg { width: 20px; height: 20px; }
+    .or { display: flex; align-items: center; gap: 14px; margin: 22px 0; color: var(--muted); font-size: .85rem; }
+    .or::before, .or::after { content: ""; flex: 1; height: 1px; background: var(--border); }
+
+    .field { margin-bottom: 18px; }
+    .field label { display: block; margin-bottom: 7px; font: 700 .88rem var(--font-display); color: var(--d); }
+    .row { display: flex; justify-content: space-between; align-items: baseline; }
+    .row a { font-size: .85rem; }
+    .input { position: relative; }
+    .input input {
+      width: 100%; padding: 13px 16px; border-radius: 14px; border: 1.5px solid var(--border); background: var(--bg);
+      color: var(--ink); transition: border-color .25s, box-shadow .25s, background .25s;
+    }
+    .input input::placeholder { color: #8DAA9C; }
+    .input input:focus { outline: none; border-color: var(--g); background: #fff; box-shadow: 0 0 0 4px rgba(94,190,151,.25); }
+    .input input[aria-invalid="true"] { border-color: var(--err); box-shadow: 0 0 0 4px rgba(179,64,47,.1); }
+    .input.has-btn input { padding-right: 50px; }
+    .eye { position: absolute; right: 6px; top: 50%; transform: translateY(-50%); width: 38px; height: 38px; border: 0; border-radius: 50%; background: none; cursor: pointer; display: grid; place-items: center; }
+    .eye:hover { background: var(--g-soft); }
+    .eye svg { width: 20px; height: 20px; stroke: var(--muted); fill: none; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+    .err { margin: 6px 0 0; min-height: 0; font-size: .82rem; color: var(--err); }
+    .err:empty { display: none; }
+
+    .meter { display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px; margin-top: 10px; }
+    .meter i { height: 5px; border-radius: 5px; background: var(--border); transition: background .3s; }
+    .meter-label { margin: 6px 0 0; font-size: .8rem; color: var(--muted); }
+
+    .check { display: flex; gap: 10px; align-items: flex-start; margin-bottom: 20px; font-size: .9rem; color: var(--muted); cursor: pointer; }
+    .check input { appearance: none; flex: none; width: 20px; height: 20px; margin: 1px 0 0; border-radius: 6px; border: 1.5px solid var(--border); background: var(--bg); display: grid; place-content: center; cursor: pointer; transition: .2s; }
+    .check input::after { content: ""; width: 10px; height: 6px; border: solid #fff; border-width: 0 0 2.4px 2.4px; transform: rotate(-45deg) scale(0); margin-top: -2px; transition: transform .2s; }
+    .check input:checked { background: var(--g); border-color: var(--g); }
+    .check input:checked::after { transform: rotate(-45deg) scale(1); }
+
+    .btn {
+      width: 100%; display: inline-flex; align-items: center; justify-content: center; gap: 10px; padding: 14px 20px; border: 0; border-radius: 999px;
+      background: var(--g); color: #fff; font: 700 1rem var(--font-display); cursor: pointer; box-shadow: 0 10px 24px rgba(46,125,91,.28);
+      transition: background .25s, transform .25s, box-shadow .25s;
+    }
+    .btn:hover { background: var(--d-mid); transform: translateY(-1px); }
+    .btn[disabled] { opacity: .75; cursor: progress; transform: none; }
+    .btn.ghost { background: var(--g-soft); color: var(--d); box-shadow: none; }
+    .btn.ghost:hover { background: #BFE8D6; }
+    .spin { width: 18px; height: 18px; border-radius: 50%; border: 2.5px solid rgba(255,255,255,.4); border-top-color: #fff; animation: r .7s linear infinite; }
+    .google .spin { border-color: var(--border); border-top-color: var(--g); }
+    @keyframes r { to { transform: rotate(360deg); } }
+    .foot { margin: 22px 0 0; text-align: center; font-size: .92rem; color: var(--muted); }
+    .foot button { border: 0; background: none; padding: 0; color: var(--g); font-weight: 700; cursor: pointer; }
+    .foot button:hover { text-decoration: underline; }
+
+    .mail { width: 68px; height: 68px; margin: 0 auto 18px; border-radius: 50%; display: grid; place-items: center; background: var(--g-soft); }
+    .mail svg { width: 32px; height: 32px; stroke: var(--g); fill: none; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+    .center { text-align: center; }
+    .center .btn + .btn { margin-top: 12px; }
+
+    .toast { position: fixed; left: 50%; bottom: 28px; z-index: 10; transform: translate(-50%, 30px); opacity: 0; pointer-events: none; max-width: calc(100% - 32px); padding: 13px 20px; border-radius: 999px; background: var(--d); color: #fff; font-weight: 600; font-size: .92rem; box-shadow: 0 16px 36px rgba(7,29,22,.3); transition: .4s cubic-bezier(.2,.8,.2,1); }
+    .toast.show { opacity: 1; transform: translate(-50%, 0); }
+
+    @media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation: none !important; transition: none !important; } }
+  </style>
+</head>
+<body>
+
+  <main class="stage">
+    <div class="deco line" style="width:230px;top:40px;right:6%;transform:rotate(18deg)"><svg viewBox="0 0 200 300" aria-hidden="true"><path d="M100 295C100 220 96 150 100 20"/><ellipse cx="72" cy="250" rx="30" ry="11" transform="rotate(-32 72 250)"/><ellipse cx="128" cy="232" rx="30" ry="11" transform="rotate(32 128 232)"/><ellipse cx="70" cy="200" rx="27" ry="11" transform="rotate(-32 70 200)"/><ellipse cx="130" cy="182" rx="27" ry="11" transform="rotate(32 130 182)"/><ellipse cx="68" cy="150" rx="24" ry="11" transform="rotate(-32 68 150)"/><ellipse cx="132" cy="132" rx="24" ry="11" transform="rotate(32 132 132)"/><ellipse cx="66" cy="100" rx="21" ry="11" transform="rotate(-32 66 100)"/><ellipse cx="134" cy="82" rx="21" ry="11" transform="rotate(32 134 82)"/><ellipse cx="64" cy="55" rx="18" ry="11" transform="rotate(-32 64 55)"/><ellipse cx="136" cy="37" rx="18" ry="11" transform="rotate(32 136 37)"/><ellipse cx="100" cy="14" rx="9" ry="16"/></svg></div>
+    <div class="deco line" style="width:320px;bottom:30px;left:-90px"><svg viewBox="0 0 400 400" aria-hidden="true"><circle cx="200" cy="200" r="40"/><circle cx="200" cy="200" r="80"/><circle cx="200" cy="200" r="120"/><circle cx="200" cy="200" r="160"/><circle cx="200" cy="200" r="195"/></svg></div>
+    <div class="deco line hide-m" style="width:200px;top:120px;left:4%;transform:rotate(-22deg)"><svg viewBox="0 0 200 300" aria-hidden="true"><path d="M100 295C100 220 96 150 100 20"/><ellipse cx="72" cy="250" rx="30" ry="11" transform="rotate(-32 72 250)"/><ellipse cx="128" cy="232" rx="30" ry="11" transform="rotate(32 128 232)"/><ellipse cx="70" cy="200" rx="27" ry="11" transform="rotate(-32 70 200)"/><ellipse cx="130" cy="182" rx="27" ry="11" transform="rotate(32 130 182)"/><ellipse cx="68" cy="150" rx="24" ry="11" transform="rotate(-32 68 150)"/><ellipse cx="132" cy="132" rx="24" ry="11" transform="rotate(32 132 132)"/><ellipse cx="66" cy="100" rx="21" ry="11" transform="rotate(-32 66 100)"/><ellipse cx="134" cy="82" rx="21" ry="11" transform="rotate(32 134 82)"/><ellipse cx="64" cy="55" rx="18" ry="11" transform="rotate(-32 64 55)"/><ellipse cx="136" cy="37" rx="18" ry="11" transform="rotate(32 136 37)"/><ellipse cx="100" cy="14" rx="9" ry="16"/></svg></div>
+    <div class="deco float hide-m" style="width:84px;top:360px;left:9%"><svg viewBox="0 0 64 64" aria-hidden="true"><path d="M32 60V34" fill="none" stroke="#2E7D5B" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/><path d="M32 38C17 38 11 28 11 17c13 0 21 8 21 21z" fill="#5EBE97" stroke="#2E7D5B" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/><path d="M32 32c13 0 21-8 21-19-13 0-21 8-21 19z" fill="#BFE8D6" stroke="#2E7D5B" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/><path d="M20 60h24" stroke="#2E7D5B" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+    <div class="deco float b hide-m" style="width:92px;top:70px;right:16%"><svg viewBox="0 0 64 64" aria-hidden="true"><path d="M32 6v8" transform="rotate(0 32 32)" stroke="#2E7D5B" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/><path d="M32 6v8" transform="rotate(45 32 32)" stroke="#2E7D5B" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/><path d="M32 6v8" transform="rotate(90 32 32)" stroke="#2E7D5B" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/><path d="M32 6v8" transform="rotate(135 32 32)" stroke="#2E7D5B" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/><path d="M32 6v8" transform="rotate(180 32 32)" stroke="#2E7D5B" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/><path d="M32 6v8" transform="rotate(225 32 32)" stroke="#2E7D5B" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/><path d="M32 6v8" transform="rotate(270 32 32)" stroke="#2E7D5B" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/><path d="M32 6v8" transform="rotate(315 32 32)" stroke="#2E7D5B" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/><circle cx="32" cy="32" r="13" fill="#5EBE97" stroke="#2E7D5B" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+    <div class="deco float b hide-m" style="width:66px;bottom:170px;right:10%"><svg viewBox="0 0 64 64" aria-hidden="true"><path d="M32 30C24 10 6 12 8 26c1 9 14 10 24 4zM32 34C24 54 8 52 11 40c2-8 14-9 21-6z" fill="#BFE8D6" stroke="#2E7D5B" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/><path d="M32 30C40 10 58 12 56 26c-1 9-14 10-24 4zM32 34c8 20 24 18 21 6-2-8-14-9-21-6z" fill="#5EBE97" stroke="#2E7D5B" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/><path d="M32 24v22" fill="none" stroke="#2E7D5B" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+
+    <a class="home" href="landingPage.html"><svg viewBox="0 0 24 24"><path d="M15 6l-6 6 6 6"/></svg>Kembali ke beranda</a>
+    <div class="card">
+      <div class="tabs" id="tabs" data-on="masuk" role="tablist">
+        <span class="pill"></span>
+        <button type="button" role="tab" id="t-masuk" aria-selected="true" data-go="masuk">Masuk</button>
+        <button type="button" role="tab" id="t-daftar" aria-selected="false" data-go="daftar">Daftar</button>
+      </div>
+
+      <!-- MASUK -->
+      <section class="view" id="v-masuk" aria-labelledby="t-masuk">
+        <h1>Selamat datang kembali</h1>
+        <p class="sub">Masuk untuk lanjut merawat kebunmu.</p>
+        <button type="button" class="google" data-google>
+          <svg viewBox="0 0 48 48" aria-hidden="true"><path fill="#EA4335" d="M24 9.5c3.5 0 6.6 1.2 9.1 3.6l6.8-6.8C35.9 2.4 30.4 0 24 0 14.6 0 6.5 5.4 2.6 13.2l7.9 6.1C12.4 13.6 17.7 9.5 24 9.5z"/><path fill="#4285F4" d="M46.5 24.5c0-1.6-.1-3.1-.4-4.5H24v9h12.7c-.6 3-2.3 5.5-4.8 7.2l7.6 5.9c4.4-4.1 7-10.1 7-17.6z"/><path fill="#FBBC05" d="M10.5 28.7c-.5-1.4-.8-3-.8-4.7s.3-3.2.8-4.7l-7.9-6.1C.9 16.4 0 20.1 0 24s.9 7.6 2.6 10.8l7.9-6.1z"/><path fill="#34A853" d="M24 48c6.5 0 11.9-2.1 15.9-5.8l-7.6-5.9c-2.1 1.4-4.9 2.3-8.3 2.3-6.3 0-11.6-4.1-13.5-9.8l-7.9 6.1C6.5 42.6 14.6 48 24 48z"/></svg>
+          <span>Lanjutkan dengan Google</span>
+        </button>
+        <div class="or">atau dengan email</div>
+        <form id="f-masuk" novalidate>
+          <div class="field">
+            <label for="m-email">Email</label>
+            <div class="input"><input id="m-email" type="email" autocomplete="email" placeholder="kamu@email.com" required></div>
+            <p class="err" id="m-email-e" aria-live="polite"></p>
+          </div>
+          <div class="field">
+            <div class="row"><label for="m-pass">Kata sandi</label><a href="#" data-go="lupa">Lupa password?</a></div>
+            <div class="input has-btn">
+              <input id="m-pass" type="password" autocomplete="current-password" placeholder="Masukkan kata sandi" required>
+              <button type="button" class="eye" data-eye="m-pass" aria-label="Tampilkan kata sandi" aria-pressed="false"></button>
+            </div>
+            <p class="err" id="m-pass-e" aria-live="polite"></p>
+          </div>
+          <label class="check"><input type="checkbox" id="m-ingat"> Ingat saya di perangkat ini</label>
+          <button class="btn" type="submit"><span>Masuk</span></button>
+        </form>
+        <p class="foot">Belum punya akun? <button type="button" data-go="daftar">Daftar gratis</button></p>
+      </section>
+
+      <!-- DAFTAR -->
+      <section class="view" id="v-daftar" aria-labelledby="t-daftar" hidden>
+        <h1>Mulai kebun pertamamu</h1>
+        <p class="sub">Buat akun gratis, cuma butuh semenit.</p>
+        <button type="button" class="google" data-google>
+          <svg viewBox="0 0 48 48" aria-hidden="true"><path fill="#EA4335" d="M24 9.5c3.5 0 6.6 1.2 9.1 3.6l6.8-6.8C35.9 2.4 30.4 0 24 0 14.6 0 6.5 5.4 2.6 13.2l7.9 6.1C12.4 13.6 17.7 9.5 24 9.5z"/><path fill="#4285F4" d="M46.5 24.5c0-1.6-.1-3.1-.4-4.5H24v9h12.7c-.6 3-2.3 5.5-4.8 7.2l7.6 5.9c4.4-4.1 7-10.1 7-17.6z"/><path fill="#FBBC05" d="M10.5 28.7c-.5-1.4-.8-3-.8-4.7s.3-3.2.8-4.7l-7.9-6.1C.9 16.4 0 20.1 0 24s.9 7.6 2.6 10.8l7.9-6.1z"/><path fill="#34A853" d="M24 48c6.5 0 11.9-2.1 15.9-5.8l-7.6-5.9c-2.1 1.4-4.9 2.3-8.3 2.3-6.3 0-11.6-4.1-13.5-9.8l-7.9 6.1C6.5 42.6 14.6 48 24 48z"/></svg>
+          <span>Daftar dengan Google</span>
+        </button>
+        <div class="or">atau dengan email</div>
+        <form id="f-daftar" novalidate>
+          <div class="field">
+            <label for="d-nama">Nama lengkap</label>
+            <div class="input"><input id="d-nama" type="text" autocomplete="name" placeholder="Nama kamu" required></div>
+            <p class="err" id="d-nama-e" aria-live="polite"></p>
+          </div>
+          <div class="field">
+            <label for="d-email">Email</label>
+            <div class="input"><input id="d-email" type="email" autocomplete="email" placeholder="kamu@email.com" required></div>
+            <p class="err" id="d-email-e" aria-live="polite"></p>
+          </div>
+          <div class="field">
+            <label for="d-pass">Kata sandi</label>
+            <div class="input has-btn">
+              <input id="d-pass" type="password" autocomplete="new-password" placeholder="Minimal 8 karakter" required>
+              <button type="button" class="eye" data-eye="d-pass" aria-label="Tampilkan kata sandi" aria-pressed="false"></button>
+            </div>
+            <div class="meter" id="meter" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
+            <p class="meter-label" id="meter-l">Gunakan huruf besar, angka, dan simbol agar lebih kuat.</p>
+            <p class="err" id="d-pass-e" aria-live="polite"></p>
+          </div>
+          <label class="check"><input type="checkbox" id="d-setuju"> <span>Saya setuju dengan <a href="#">Syarat &amp; Ketentuan</a> dan <a href="#">Kebijakan Privasi</a> Siklus.</span></label>
+          <p class="err" id="d-setuju-e" style="margin:-12px 0 16px" aria-live="polite"></p>
+          <button class="btn" type="submit"><span>Buat Akun</span></button>
+        </form>
+        <p class="foot">Sudah punya akun? <button type="button" data-go="masuk">Masuk</button></p>
+      </section>
+
+      <!-- LUPA PASSWORD -->
+      <section class="view" id="v-lupa" hidden>
+        <div class="mail"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="3"/><path d="M4 7l8 6 8-6"/></svg></div>
+        <div class="center"><h1>Lupa kata sandi?</h1>
+        <p class="sub">Tenang, masukkan email akunmu dan kami kirimkan tautan untuk membuat kata sandi baru.</p></div>
+        <form id="f-lupa" novalidate>
+          <div class="field">
+            <label for="l-email">Email</label>
+            <div class="input"><input id="l-email" type="email" autocomplete="email" placeholder="kamu@email.com" required></div>
+            <p class="err" id="l-email-e" aria-live="polite"></p>
+          </div>
+          <button class="btn" type="submit"><span>Kirim Tautan Reset</span></button>
+        </form>
+        <p class="foot"><button type="button" data-go="masuk">← Kembali ke halaman masuk</button></p>
+      </section>
+
+      <!-- TERKIRIM -->
+      <section class="view center" id="v-kirim" hidden>
+        <div class="mail"><svg viewBox="0 0 24 24"><path d="M5 12l5 5 9-10"/></svg></div>
+        <h1>Cek email kamu</h1>
+        <p class="sub">Kami sudah mengirim tautan reset kata sandi ke <strong id="kirim-email" style="color:var(--d)"></strong>. Tautannya berlaku 30 menit.</p>
+        <button class="btn ghost" type="button" id="kirim-ulang" disabled>Kirim ulang dalam <span id="hitung">30</span> dtk</button>
+        <button class="btn" type="button" data-go="masuk">Kembali ke halaman masuk</button>
+        <p class="foot">Email tidak masuk? Cek folder spam atau promosi.</p>
+      </section>
+    </div>
+    <ul class="perks"><li><svg viewBox="0 0 24 24"><path d="M5 12l5 5 9-10"/></svg>Rekomendasi tanaman sesuai wilayah</li><li><svg viewBox="0 0 24 24"><path d="M5 12l5 5 9-10"/></svg>Hitung untung-rugi vs warung</li><li><svg viewBox="0 0 24 24"><path d="M5 12l5 5 9-10"/></svg>Siap naik level ke kebun IoT</li></ul>
+  </main>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script>
+    (() => {
+      const $ = (s, r = document) => r.querySelector(s);
+      const $$ = (s, r = document) => [...r.querySelectorAll(s)];
+      const views = ['masuk', 'daftar', 'lupa', 'kirim'];
+      const tabs = $('#tabs');
+      const wait = ms => new Promise(r => setTimeout(r, ms));
+      const emailOk = v => /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v);
+
+      /* ikon mata */
+      const eyeOn = '<svg viewBox="0 0 24 24"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg>';
+      const eyeOff = '<svg viewBox="0 0 24 24"><path d="M3 3l18 18M10.6 5.1A10 10 0 0 1 12 5c6.4 0 10 7 10 7a17 17 0 0 1-3.2 4M6.6 6.6A17 17 0 0 0 2 12s3.6 7 10 7a9.7 9.7 0 0 0 4.4-1M9.9 9.9a3 3 0 0 0 4.2 4.2"/></svg>';
+      $$('.eye').forEach(b => {
+        b.innerHTML = eyeOn;
+        b.onclick = () => {
+          const i = document.getElementById(b.dataset.eye), show = i.type === 'password';
+          i.type = show ? 'text' : 'password';
+          b.innerHTML = show ? eyeOff : eyeOn;
+          b.setAttribute('aria-pressed', show);
+          b.setAttribute('aria-label', show ? 'Sembunyikan kata sandi' : 'Tampilkan kata sandi');
+        };
+      });
+
+      /* pindah tampilan */
+      function go(name) {
+        views.forEach(v => { $('#v-' + v).hidden = v !== name; });
+        const tabbed = name === 'masuk' || name === 'daftar';
+        tabs.hidden = !tabbed;
+        if (tabbed) {
+          tabs.dataset.on = name;
+          $('#t-masuk').setAttribute('aria-selected', name === 'masuk');
+          $('#t-daftar').setAttribute('aria-selected', name === 'daftar');
+        }
+        document.title = { masuk: 'Masuk', daftar: 'Daftar', lupa: 'Lupa Kata Sandi', kirim: 'Cek Email' }[name] + ' — Siklus';
+        const first = $('#v-' + name + ' input:not([type=checkbox])');
+        if (first) setTimeout(() => first.focus({ preventScroll: true }), 60);
+      }
+      document.addEventListener('click', e => {
+        const t = e.target.closest('[data-go]');
+        if (!t) return;
+        e.preventDefault();
+        go(t.dataset.go);
+      });
+
+      /* toast */
+      let tt;
+      function toast(msg) {
+        const t = $('#toast');
+        t.textContent = msg; t.classList.add('show');
+        clearTimeout(tt); tt = setTimeout(() => t.classList.remove('show'), 3200);
+      }
+
+      /* validasi */
+      function setErr(id, msg) {
+        const input = document.getElementById(id), e = document.getElementById(id + '-e');
+        if (e) e.textContent = msg || '';
+        if (input && input.type !== 'checkbox') input.setAttribute('aria-invalid', msg ? 'true' : 'false');
+        return !msg;
+      }
+      $$('input').forEach(i => i.addEventListener('input', () => setErr(i.id, '')));
+
+      function busy(btn, on, label) {
+        const s = $('span', btn);
+        if (on) { btn.dataset.label = s.textContent; s.textContent = label; btn.disabled = true; btn.insertAdjacentHTML('afterbegin', '<i class="spin"></i>'); }
+        else { s.textContent = btn.dataset.label; btn.disabled = false; $('.spin', btn)?.remove(); }
+      }
+
+      /* MASUK */
+      $('#f-masuk').addEventListener('submit', async e => {
+        e.preventDefault();
+        const em = $('#m-email').value.trim(), pw = $('#m-pass').value;
+        const ok = [
+          setErr('m-email', !em ? 'Email wajib diisi.' : !emailOk(em) ? 'Format email belum benar.' : ''),
+          setErr('m-pass', !pw ? 'Kata sandi wajib diisi.' : '')
+        ].every(Boolean);
+        if (!ok) return;
+        const btn = $('button[type=submit]', e.target);
+        busy(btn, true, 'Memproses…');
+        await wait(1200);               // TODO: ganti dengan request login ke server kamu
+        location.href = 'onboardingPage.html';
+      });
+
+      /* DAFTAR + indikator kekuatan */
+      const levels = [['', 'Gunakan huruf besar, angka, dan simbol agar lebih kuat.'], ['#B3402F', 'Lemah'], ['#D08A2E', 'Cukup'], ['#5EBE97', 'Kuat'], ['#2E7D5B', 'Sangat kuat']];
+      function strength(p) {
+        if (!p) return 0;
+        let n = 0;
+        if (p.length >= 8) n++;
+        if (/[a-z]/.test(p) && /[A-Z]/.test(p)) n++;
+        if (/\d/.test(p)) n++;
+        if (/[^A-Za-z0-9]/.test(p) && p.length >= 8) n++;
+        return Math.max(1, n);
+      }
+      $('#d-pass').addEventListener('input', e => {
+        const n = strength(e.target.value), [c, l] = levels[n];
+        $$('#meter i').forEach((b, i) => b.style.background = i < n ? c : '');
+        $('#meter-l').textContent = l;
+      });
+      $('#f-daftar').addEventListener('submit', async e => {
+        e.preventDefault();
+        const nm = $('#d-nama').value.trim(), em = $('#d-email').value.trim(), pw = $('#d-pass').value;
+        const ok = [
+          setErr('d-nama', !nm ? 'Nama wajib diisi.' : ''),
+          setErr('d-email', !em ? 'Email wajib diisi.' : !emailOk(em) ? 'Format email belum benar.' : ''),
+          setErr('d-pass', !pw ? 'Kata sandi wajib diisi.' : pw.length < 8 ? 'Minimal 8 karakter.' : ''),
+          setErr('d-setuju', $('#d-setuju').checked ? '' : 'Centang persetujuan untuk melanjutkan.')
+        ].every(Boolean);
+        if (!ok) return;
+        const btn = $('button[type=submit]', e.target);
+        busy(btn, true, 'Membuat akun…');
+        await wait(1300);               // TODO: ganti dengan request registrasi ke server kamu
+        location.href = 'onboardingPage.html';
+      });
+
+      /* LUPA PASSWORD */
+      let timer;
+      function countdown() {
+        const b = $('#kirim-ulang'), h = $('#hitung');
+        let n = 30; b.disabled = true; b.innerHTML = 'Kirim ulang dalam <span id="hitung">30</span> dtk';
+        clearInterval(timer);
+        timer = setInterval(() => {
+          n--;
+          if (n <= 0) { clearInterval(timer); b.disabled = false; b.textContent = 'Kirim ulang tautan'; }
+          else $('#hitung').textContent = n;
+        }, 1000);
+      }
+      $('#f-lupa').addEventListener('submit', async e => {
+        e.preventDefault();
+        const em = $('#l-email').value.trim();
+        if (!setErr('l-email', !em ? 'Email wajib diisi.' : !emailOk(em) ? 'Format email belum benar.' : '')) return;
+        const btn = $('button[type=submit]', e.target);
+        busy(btn, true, 'Mengirim…');
+        await wait(1100);               // TODO: ganti dengan request reset password ke server kamu
+        busy(btn, false);
+        $('#kirim-email').textContent = em;
+        go('kirim'); countdown();
+      });
+      $('#kirim-ulang').addEventListener('click', async () => {
+        toast('Tautan reset dikirim ulang.');
+        countdown();
+      });
+      $('#m-email').addEventListener('change', e => { $('#l-email').value = e.target.value; });
+
+      /* GOOGLE */
+      $$('[data-google]').forEach(b => b.addEventListener('click', async () => {
+        const s = $('span', b), old = s.textContent;
+        b.disabled = true; s.textContent = 'Menghubungkan ke Google…'; b.insertAdjacentHTML('afterbegin', '<i class="spin"></i>'); $('svg', b).style.display = 'none';
+        await wait(1100);               // TODO: ganti dengan Google Identity Services / OAuth sungguhan
+        location.href = 'onboardingPage.html';
+      }));
+
+      go('masuk');
+    })();
+  </script>
+</body>
+</html>

@@ -1,0 +1,1497 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Siklus: mulai berkebun dari nol</title>
+  <meta name="claude:search" content="Landing page berbahasa Indonesia untuk Siklus, panduan berkebun dari nol, kalkulator biaya kebun, dan kebun IoT.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      color-scheme: light;
+      --g: #2E7D5B;
+      --g-soft: #D6F7E8;
+      --d: #0E3B2E;
+      --d-mid: #174D38;
+      --bg: #F2FBF7;
+      --bg-alt: #F2FBF7;
+      --terra: #2E7D5B;
+      --terra-hover: #174D38;
+      --ochre: #5EBE97;
+      --clay: #D6F7E8;
+      --ink: #071D16;
+      --muted: #3D5C50;
+      --border: #CBEFDD;
+      --font-display: 'Plus Jakarta Sans', system-ui, sans-serif;
+      --font-body: 'Inter', system-ui, sans-serif;
+      padding: env(safe-area-inset-top, 0) 0 env(safe-area-inset-bottom, 0);
+      box-sizing: border-box;
+    }
+
+    * {
+      margin: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      background: radial-gradient(rgba(46,125,91,.16) 1.3px, transparent 1.4px) 0 0 / 24px 24px, var(--bg);
+      color: var(--ink);
+      font: 400 1.0625rem/1.75 var(--font-body);
+      -webkit-font-smoothing: antialiased;
+      overflow-x: hidden;
+    }
+
+    .w {
+      max-width: 1140px;
+      margin: auto;
+      padding: 0 32px;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    :focus-visible {
+      outline: 3px solid var(--terra);
+      outline-offset: 3px;
+    }
+
+    header {
+      position: sticky;
+      top: calc(env(safe-area-inset-top, 0px) + 18px);
+      z-index: 20;
+      padding: 0 24px;
+    }
+
+    nav {
+      max-width: 1100px;
+      margin: auto;
+      background: rgba(255, 255, 255, 0.94);
+      backdrop-filter: blur(12px);
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      padding: 10px 14px 10px 26px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      box-shadow: 0 12px 32px rgba(14,59,46, 0.06);
+      position: relative;
+    }
+
+    .logo {
+      display: flex;
+      gap: 10px;
+      align-items: center;
+      color: var(--d);
+      font-family: var(--font-display);
+      font-size: 1.45rem;
+      font-weight: 700;
+      letter-spacing: -0.03em;
+      flex-shrink: 0;
+    }
+
+    .logo svg {
+      width: 28px;
+      height: 22px;
+      fill: var(--g);
+    }
+
+    .menu {
+      display: flex;
+      gap: 36px;
+      color: var(--muted);
+      font-weight: 500;
+      font-size: 0.95rem;
+    }
+
+    .menu a {
+      padding: 8px 0;
+      transition: color 0.2s;
+      white-space: nowrap;
+    }
+
+    .menu a:hover {
+      color: var(--d);
+    }
+
+    .menu a.on {
+      color: var(--terra);
+      font-weight: 600;
+    }
+
+    .nav-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-shrink: 0;
+    }
+
+    .burger {
+      display: none;
+      width: 40px;
+      height: 40px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: var(--bg);
+      color: var(--d);
+      font-size: 1.15rem;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+    }
+
+    .btn {
+      display: inline-block;
+      background: var(--terra);
+      color: #fff;
+      font-family: var(--font-display);
+      font-weight: 600;
+      font-size: .95rem;
+      padding: 13px 24px;
+      border-radius: 999px;
+      box-shadow: 0 6px 18px rgba(46,125,91, 0.22);
+      transition: transform 0.2s, background 0.2s, box-shadow 0.2s;
+      white-space: nowrap;
+    }
+
+    .btn:hover {
+      background: var(--terra-hover);
+      transform: translateY(-2px);
+      box-shadow: 0 10px 22px rgba(46,125,91, 0.28);
+    }
+
+    .btn-secondary {
+      background: var(--d);
+      box-shadow: 0 6px 18px rgba(14,59,46, 0.18);
+    }
+
+    .btn-secondary:hover {
+      background: var(--d-mid);
+      box-shadow: 0 10px 22px rgba(14,59,46, 0.24);
+    }
+
+    h1, h2, h3 {
+      font-family: var(--font-display);
+      color: var(--d);
+    }
+
+    h1, h2 {
+      font-weight: 700;
+      letter-spacing: -0.03em;
+      line-height: 1.15;
+    }
+
+    h1 {
+      font-size: clamp(2.5rem, 4.8vw, 3.85rem);
+    }
+
+    h2 {
+      font-size: clamp(2rem, 3.6vw, 2.75rem);
+      max-width: 28ch;
+    }
+
+    h3 {
+      line-height: 1.32;
+      font-size: 1.32rem;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+    }
+
+    .section-head {
+      text-align: center;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      margin-bottom: 88px;
+    }
+
+    .section-head p {
+      margin-top: 20px;
+      max-width: 66ch;
+      color: var(--muted);
+      font-size: 1.08rem;
+      line-height: 1.75;
+    }
+
+    section {
+      padding: 220px 0;
+      scroll-margin-top: 84px;
+    }
+
+    #tentang {
+      padding-top: 185px;
+    }
+
+    #cara {
+      padding-top: 242px;
+      padding-bottom: 242px;
+    }
+
+    .two {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 72px;
+      align-items: center;
+    }
+
+    /* Full selayar & gradasi hijau sage/daun lembut di bagian bawah */
+    #beranda {
+      width: 100%;
+      max-width: none;
+      padding-top: 120px;
+      padding-bottom: 210px;
+      background:
+        radial-gradient(rgba(46,125,91,.16) 1.3px, transparent 1.4px) 0 0 / 24px 24px,
+        radial-gradient(60% 50% at 82% 35%, rgba(94,190,151, 0.2) 0%, rgba(94,190,151, 0) 70%),
+        radial-gradient(50% 40% at 8% 55%, rgba(46,125,91, 0.07) 0%, rgba(46,125,91, 0) 70%),
+        linear-gradient(180deg, #F2FBF7 0%, #F2FBF7 100%);
+    }
+
+    .hero-inner {
+      display: grid;
+      grid-template-columns: .92fr 1.08fr;
+      gap: 72px;
+      align-items: center;
+    }
+
+    #beranda p {
+      margin: 26px 0 38px;
+      max-width: 44ch;
+      color: var(--muted);
+      font-size: 1.1rem;
+      line-height: 1.78;
+    }
+
+    svg#kebun {
+      width: 100%;
+      filter: drop-shadow(0 24px 36px rgba(14,59,46, 0.08));
+    }
+
+    .sand {
+      background: none;
+    }
+
+    .bento {
+      display: grid;
+      grid-template-columns: 1fr 1.2fr 1fr;
+      gap: 28px;
+      align-items: stretch;
+    }
+
+    .bento-col { display: flex; flex-direction: column; gap: 28px; }
+
+    .card {
+      background: #fff;
+      border: 1px solid var(--border);
+      border-radius: 24px;
+      padding: 40px;
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+      box-shadow: 0 12px 30px rgba(14,59,46, 0.04);
+    }
+
+    .card p {
+      color: var(--muted);
+      font-size: 1rem;
+      line-height: 1.72;
+    }
+
+    .card .stat {
+      font-family: var(--font-display);
+      font-size: 2rem;
+      font-weight: 800;
+      letter-spacing: -0.03em;
+      line-height: 1.1;
+      color: var(--terra);
+    }
+
+    .card.dark {
+      background: linear-gradient(160deg, var(--d) 0%, #071D16 100%);
+      color: #fff;
+      border: none;
+      flex: 1;
+      justify-content: flex-start;
+    }
+
+    .card.dark h3 {
+      color: #fff;
+    }
+
+    .card.dark .stat {
+      color: var(--ochre);
+    }
+
+    .card.dark p {
+      color: #BFE8D6;
+    }
+
+    .card.center-feature {
+      background: linear-gradient(175deg, var(--d) 0%, #174D38 100%);
+      color: #fff;
+      border: none;
+      justify-content: space-between;
+      padding: 46px 42px;
+    }
+
+    .card.center-feature h3 {
+      color: #fff;
+      font-size: 1.65rem;
+      line-height: 1.25;
+      margin-top: 14px;
+    }
+
+    .card.center-feature .top-note {
+      font-family: var(--font-display);
+      font-size: 1.15rem;
+      font-weight: 700;
+      letter-spacing: -0.01em;
+      color: var(--ochre);
+    }
+
+    .card.center-feature p {
+      color: #D6F7E8;
+      margin-top: 16px;
+    }
+
+    .card.center-feature .btn {
+      align-self: flex-start;
+      margin-top: 28px;
+      background: #fff;
+      color: var(--d);
+      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.14);
+    }
+
+    .card.center-feature .btn:hover {
+      background: var(--bg);
+    }
+
+    .card.tall-side {
+      background: #fff;
+      border-color: var(--border);
+      justify-content: space-between;
+      height: 100%;
+    }
+
+    .card.tall-side .stat {
+      color: var(--d);
+    }
+
+    .card.tall-side p {
+      color: #3D5C50;
+    }
+
+    .card.tall-side .icon-pill {
+      width: 56px;
+      height: 56px;
+      border-radius: 16px;
+      background: rgba(46,125,91, 0.16);
+      color: var(--terra);
+      font-family: var(--font-display);
+      display: grid;
+      place-items: center;
+      font-size: 1.25rem;
+      font-weight: 800;
+      margin: 28px 0;
+    }
+
+    .steps-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 28px;
+      margin-bottom: 80px;
+    }
+
+    .step-card {
+      position: relative;
+      overflow: hidden;
+      background: #FFFFFF;
+      border: 1px solid var(--border);
+      border-radius: 24px;
+      padding: 38px 34px;
+      min-height: 270px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      box-shadow: 0 12px 28px rgba(14,59,46, 0.04);
+    }
+
+    .step-label {
+      font-family: var(--font-display);
+      font-size: 0.8rem;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--g);
+      position: relative;
+      z-index: 1;
+    }
+
+    .step-content {
+      position: relative;
+      z-index: 1;
+      margin-top: 36px;
+    }
+
+    .step-content h3 {
+      color: var(--d);
+      margin-bottom: 12px;
+    }
+
+    .step-content p {
+      color: var(--muted);
+      font-size: 0.98rem;
+      line-height: 1.72;
+    }
+
+    .step-num {
+      position: absolute;
+      right: 16px;
+      bottom: -24px;
+      font-family: var(--font-display);
+      font-size: 7.5rem;
+      font-weight: 800;
+      line-height: 1;
+      color: rgba(46,125,91, 0.13);
+      user-select: none;
+      pointer-events: none;
+    }
+
+    .pot-showcase {
+      background: #fff;
+      border: 1px solid var(--border);
+      border-radius: 28px;
+      padding: 56px;
+      box-shadow: 0 14px 34px rgba(14,59,46, 0.05);
+    }
+
+    .pot-showcase h3 {
+      font-size: 1.85rem;
+      line-height: 1.25;
+      margin-bottom: 16px;
+    }
+
+    .pot-showcase p {
+      color: var(--muted);
+      margin-bottom: 28px;
+      max-width: 44ch;
+      line-height: 1.75;
+    }
+
+    #plant {
+      aspect-ratio: 1;
+      max-width: 390px;
+      width: 100%;
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 24px;
+      margin: auto;
+    }
+
+    .faq-list {
+      max-width: 820px;
+      margin: auto;
+    }
+
+    details {
+      border-top: 1px solid var(--border);
+      padding: 30px 0;
+    }
+
+    details:last-of-type {
+      border-bottom: 1px solid var(--border);
+    }
+
+    summary {
+      cursor: pointer;
+      font-family: var(--font-display);
+      font-weight: 700;
+      font-size: 1.15rem;
+      color: var(--d);
+      list-style: none;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 20px;
+      transition: color 0.2s;
+    }
+
+    summary:hover {
+      color: var(--terra);
+    }
+
+    summary::-webkit-details-marker {
+      display: none;
+    }
+
+    details p {
+      padding-top: 16px;
+      max-width: 65ch;
+      color: var(--muted);
+      line-height: 1.78;
+    }
+
+    footer {
+      background: var(--bg);
+      border-top: 1px solid var(--border);
+      color: var(--ink);
+      padding: 108px 0 52px;
+    }
+
+    .foot {
+      display: grid;
+      grid-template-columns: 1.4fr 1fr 1fr;
+      gap: 56px;
+    }
+
+    .foot p {
+      margin-top: 16px;
+      color: var(--muted);
+      max-width: 36ch;
+      font-size: 0.98rem;
+      line-height: 1.7;
+    }
+
+    .socials {
+      display: flex;
+      gap: 12px;
+      margin-top: 24px;
+    }
+
+    .socials a {
+      width: 40px;
+      height: 40px;
+      border-radius: 999px;
+      background: var(--terra);
+      color: #fff;
+      font-family: var(--font-display);
+      display: grid;
+      place-items: center;
+      font-weight: 700;
+      font-size: 0.9rem;
+      transition: transform 0.2s, background 0.2s;
+    }
+
+    .socials a:hover {
+      background: var(--terra-hover);
+      transform: translateY(-2px);
+    }
+
+    .foot-col a:not(.logo) {
+      display: block;
+      padding: 7px 0;
+      color: var(--d);
+      font-weight: 500;
+      transition: color 0.2s;
+    }
+
+    .foot-col a:not(.logo):hover {
+      color: var(--terra);
+    }
+
+    .foot-bottom {
+      margin-top: 72px;
+      padding-top: 28px;
+      border-top: 1px solid var(--border);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 16px;
+    }
+
+    footer small {
+      color: var(--muted);
+    }
+
+    #toggle {
+      background: #fff;
+      color: var(--d);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 8px 14px;
+      font: inherit;
+      font-size: 0.88rem;
+      font-weight: 500;
+      cursor: pointer;
+    }
+
+    .word {
+      display: inline-block;
+    }
+
+    @media(max-width: 960px) {
+      .bento, .steps-grid, .foot {
+        grid-template-columns: 1fr;
+      }
+
+      .card.tall-side {
+        height: auto;
+      }
+    }
+
+    @media(max-width: 800px) {
+      .w {
+        padding: 0 20px;
+      }
+
+      header {
+        top: calc(env(safe-area-inset-top, 0px) + 12px);
+        padding: 0 14px;
+      }
+
+      nav {
+        border-radius: 28px;
+        padding: 8px 10px 8px 18px;
+        flex-wrap: wrap;
+        gap: 8px;
+      }
+
+      .logo {
+        font-size: 1.25rem;
+      }
+
+      .btn {
+        padding: 10px 16px;
+        font-size: 0.85rem;
+      }
+
+      .burger {
+        display: inline-flex;
+      }
+
+      .menu {
+        display: none;
+        flex-direction: column;
+        width: 100%;
+        gap: 4px;
+        padding: 8px 6px 10px;
+        border-top: 1px solid var(--border);
+      }
+
+      nav.open .menu {
+        display: flex;
+      }
+
+      .menu a {
+        padding: 8px 10px;
+        border-radius: 12px;
+        font-size: 0.92rem;
+      }
+
+      .menu a.on {
+        background: var(--g-soft);
+      }
+
+      .two, .hero-inner {
+        grid-template-columns: 1fr;
+        gap: 44px;
+      }
+
+      section {
+        padding: 136px 0;
+      }
+
+      #tentang {
+        padding-top: 112px;
+      }
+
+      #cara {
+        padding-top: 142px;
+        padding-bottom: 142px;
+      }
+
+      #beranda {
+        padding-top: 56px;
+        padding-bottom: 140px;
+      }
+
+      .section-head {
+        margin-bottom: 56px;
+      }
+
+      .pot-showcase {
+        padding: 28px;
+      }
+    }
+    .faq-head h2{font-weight:800;font-size:clamp(2.2rem,5vw,3.6rem);line-height:1.12;letter-spacing:-.03em;max-width:18ch}
+    .faq-head p{font-weight:500;color:var(--d-mid,#174D38);opacity:.85}
+    .iot-anim{width:100%;aspect-ratio:320/200;margin:24px 0;border-radius:18px;background:#EAF9F2;overflow:hidden}
+    .kw{display:inline-block;position:relative;z-index:1;white-space:nowrap}
+    summary::after{content:"";flex:none;width:16px;height:16px;background:linear-gradient(currentColor 0 0) center/16px 2px no-repeat,linear-gradient(currentColor 0 0) center/2px 16px no-repeat;transition:transform .45s cubic-bezier(.65,0,.35,1)}
+    details.is-open summary::after{transform:rotate(135deg)}
+    .faq-body{overflow:hidden}
+    .menu-cta,.scrim{display:none}
+    html.lenis,html.lenis body{height:auto}
+    .lenis.lenis-stopped{overflow:hidden}
+    @media(max-width:800px){
+      nav{border-radius:999px;padding:8px 8px 8px 18px;flex-wrap:nowrap;z-index:1}
+      .nav-actions .btn{display:none}
+      .burger{display:inline-flex;flex-direction:column;gap:6px;width:44px;height:44px;border:0;background:var(--d)}
+      .burger i{width:18px;height:2px;border-radius:2px;background:#fff;transition:transform .35s}
+      nav.open .burger i:first-child{transform:translateY(4px) rotate(45deg)}
+      nav.open .burger i:last-child{transform:translateY(-4px) rotate(-45deg)}
+      .menu{display:flex;position:absolute;top:calc(100% + 10px);left:0;right:0;flex-direction:column;gap:2px;padding:14px;border:0;border-radius:26px;background:var(--d);max-height:calc(100dvh - 110px);overflow:auto;box-shadow:0 24px 48px rgba(7,29,22,.3);opacity:0;visibility:hidden;transform:translateY(-12px) scale(.97);transform-origin:top right;transition:opacity .3s,transform .4s cubic-bezier(.2,.8,.2,1),visibility .4s}
+      nav.open .menu{opacity:1;visibility:visible;transform:none}
+      .menu a{padding:14px 16px;border-radius:16px;font:600 1.15rem var(--font-display);color:#D6F7E8}
+      .menu a:hover{color:#fff}
+      .menu a.on{background:rgba(255,255,255,.1);color:var(--ochre)}
+      .menu a.menu-cta{display:block;margin-top:10px;background:var(--terra);color:#fff;text-align:center}
+      .scrim{display:block;position:fixed;inset:0;height:100vh;top:-40px;background:rgba(7,29,22,.35);opacity:0;pointer-events:none;transition:opacity .3s}
+      nav.open + .scrim{opacity:1;pointer-events:auto}
+    }
+    section.w{overflow:visible}
+    section.w::before{content:"";position:absolute;z-index:0;top:0;bottom:0;left:50%;width:100vw;transform:translateX(-50%);pointer-events:none;background:radial-gradient(38% 20% at 14% 22%,rgba(94,190,151,.18),transparent 70%),radial-gradient(34% 18% at 88% 55%,rgba(94,190,151,.15),transparent 70%),radial-gradient(30% 16% at 32% 88%,rgba(46,125,91,.09),transparent 70%)}
+    .crit{position:absolute;z-index:0;pointer-events:none}
+    .crit svg{display:block;width:100%;height:auto;overflow:visible}
+    @media(max-width:800px){.crit.hide-m{display:none}.crit{opacity:.8}}
+    body{overflow-x:clip}
+    html{overflow-x:clip}
+    @media(max-width:800px){section.w{overflow-x:clip;overflow-y:visible}}
+    section,footer{position:relative;overflow-x:clip}
+    .deco{position:absolute;z-index:0;pointer-events:none;color:rgba(46,125,91,.2);will-change:transform}
+    .deco.on-dark{color:rgba(94,190,151,.16)}
+    .deco svg{display:block;width:100%;height:auto;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round}
+    section>*:not(.deco):not(.crit),footer>*:not(.deco){position:relative;z-index:1}
+    .card{position:relative;overflow:hidden}
+    .card>*{position:relative;z-index:1}
+    .card.dark::before,.card.center-feature::before{content:"";position:absolute;z-index:0;width:260px;height:260px;right:-90px;top:-90px;border-radius:50%;background:repeating-radial-gradient(circle,transparent 0 14px,rgba(94,190,151,.18) 14px 15.5px);pointer-events:none}
+    .card.center-feature::before{right:auto;left:-110px;top:auto;bottom:-110px}
+    @media(max-width:800px){.deco{opacity:.7}.deco.big{width:180px!important}}
+  </style>
+</head>
+<body>
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+    <symbol id="lg" viewBox="415 45 386 300">
+      <path d="M603 52Q608 48 613 52L674 112Q676 117 671 117H621A12 12 0 0 0 621 141H705L794 230Q799 237 791 238L728 248C722 300 672 340 608 340S495 300 489 248L426 238Q418 237 423 230L461 191H596A12.500 12.500 0 0 0 596 166H494Q489 164 493 160Z"/>
+    </symbol>
+  </svg>
+
+  <header>
+    <nav id="topnav">
+      <a class="logo" href="#beranda"><svg viewBox="0 0 386 300" aria-hidden="true"><use href="#lg"/></svg>Siklus</a>
+      <div class="menu" id="navmenu" data-lenis-prevent>
+        <a class="on" href="#beranda">Beranda</a>
+        <a href="#tentang">Tentang Kami</a>
+        <a href="#cara">Cara Kerja</a>
+        <a href="#faq">FAQ</a>
+        <a class="menu-cta" href="loginPage.html">Mulai Sekarang</a>
+      </div>
+      <div class="nav-actions">
+        <a class="btn" href="loginPage.html">Mulai Sekarang</a>
+        <button class="burger" id="burger" type="button" aria-label="Buka menu navigasi" aria-expanded="false" aria-controls="navmenu"><i></i><i></i></button>
+      </div>
+    </nav>
+    <div class="scrim" id="scrim"></div>
+  </header>
+
+  <main>
+    <section id="beranda">
+      <div class="w hero-inner">
+        <div>
+          <h1 data-title data-key="sepetak tanah">Kebun pertamamu mulai dari sepetak tanah</h1>
+          <p>Siklus bantu kamu memilih tanaman yang cocok di daerahmu, menata lahan, dan menghitung apakah menanam sendiri lebih hemat daripada beli di warung.</p>
+          <a class="btn btn-secondary" href="#cara">Lihat cara kerja</a>
+        </div>
+        <svg id="kebun" viewBox="60 40 580 380" role="img" aria-label="Ilustrasi kebun dengan empat bedengan cabai, sayur, dan tomat">
+          <polygon points="78,242 350,394 350,420 78,268" fill="#174D38"/>
+          <polygon points="622,242 350,394 350,420 622,268" fill="#0E3B2E"/>
+          <polygon points="350,90 622,242 350,394 78,242" fill="#5EBE97"/>
+          <polygon points="200,172 472,324 472,326 200,174" fill="#9ADFC0"/>
+          <polygon points="500,308 472,324 472,326 500,310" fill="#5EBE97"/>
+          <polygon points="228,156 500,308 472,324 200,172" fill="#D6F7E8"/>
+          <polygon points="258,142 360,199 360,217 258,160" fill="#2E7D5B"/>
+          <polygon points="452,148 360,199 360,217 452,166" fill="#174D38"/>
+          <polygon points="350,91 452,148 360,199 258,142" fill="#5EBE97"/>
+          <polygon points="272,141 360,191 360,193 272,143" fill="#071D16"/>
+          <polygon points="438,147 360,191 360,193 438,149" fill="#071D16"/>
+          <polygon points="350,98 438,147 360,191 272,141" fill="#0E3B2E"/>
+          <g class="tn">
+            <path d="M350 110v-38" stroke="#5EBE97" stroke-width="3"/>
+            <ellipse cx="341" cy="92" rx="11" ry="7" fill="#2E7D5B"/>
+            <ellipse cx="359" cy="86" rx="11" ry="7" fill="#2E7D5B"/>
+            <ellipse cx="344" cy="77" rx="11" ry="7" fill="#2E7D5B"/>
+            <ellipse cx="352" cy="68" rx="11" ry="7" fill="#2E7D5B"/>
+            <circle cx="344" cy="96" r="4.5" fill="#D6F7E8"/>
+            <circle cx="359" cy="92" r="4.5" fill="#D6F7E8"/>
+            <circle cx="351" cy="79" r="4.5" fill="#D6F7E8"/>
+          </g>
+          <g class="tn">
+            <path d="M321 126v-38" stroke="#5EBE97" stroke-width="3"/>
+            <ellipse cx="312" cy="108" rx="11" ry="7" fill="#2E7D5B"/>
+            <ellipse cx="330" cy="102" rx="11" ry="7" fill="#2E7D5B"/>
+            <ellipse cx="315" cy="93" rx="11" ry="7" fill="#2E7D5B"/>
+            <ellipse cx="323" cy="84" rx="11" ry="7" fill="#2E7D5B"/>
+            <circle cx="315" cy="112" r="4.5" fill="#D6F7E8"/>
+            <circle cx="330" cy="108" r="4.5" fill="#D6F7E8"/>
+            <circle cx="322" cy="95" r="4.5" fill="#D6F7E8"/>
+          </g>
+          <g class="tn">
+            <path d="M380 126v-38" stroke="#5EBE97" stroke-width="3"/>
+            <ellipse cx="371" cy="108" rx="11" ry="7" fill="#2E7D5B"/>
+            <ellipse cx="389" cy="102" rx="11" ry="7" fill="#2E7D5B"/>
+            <ellipse cx="374" cy="93" rx="11" ry="7" fill="#2E7D5B"/>
+            <ellipse cx="382" cy="84" rx="11" ry="7" fill="#2E7D5B"/>
+            <circle cx="374" cy="112" r="4.5" fill="#D6F7E8"/>
+            <circle cx="389" cy="108" r="4.5" fill="#D6F7E8"/>
+            <circle cx="381" cy="95" r="4.5" fill="#D6F7E8"/>
+          </g>
+          <g class="tn">
+            <path d="M292 142v-38" stroke="#5EBE97" stroke-width="3"/>
+            <ellipse cx="283" cy="124" rx="11" ry="7" fill="#2E7D5B"/>
+            <ellipse cx="301" cy="118" rx="11" ry="7" fill="#2E7D5B"/>
+            <ellipse cx="286" cy="109" rx="11" ry="7" fill="#2E7D5B"/>
+            <ellipse cx="294" cy="100" rx="11" ry="7" fill="#2E7D5B"/>
+            <circle cx="286" cy="128" r="4.5" fill="#D6F7E8"/>
+            <circle cx="301" cy="124" r="4.5" fill="#D6F7E8"/>
+            <circle cx="293" cy="111" r="4.5" fill="#D6F7E8"/>
+          </g>
+          <g class="tn">
+            <path d="M351 143v-38" stroke="#5EBE97" stroke-width="3"/>
+            <ellipse cx="342" cy="125" rx="11" ry="7" fill="#2E7D5B"/>
+            <ellipse cx="360" cy="119" rx="11" ry="7" fill="#2E7D5B"/>
+            <ellipse cx="345" cy="110" rx="11" ry="7" fill="#2E7D5B"/>
+            <ellipse cx="353" cy="101" rx="11" ry="7" fill="#2E7D5B"/>
+            <circle cx="345" cy="129" r="4.5" fill="#D6F7E8"/>
+            <circle cx="360" cy="125" r="4.5" fill="#D6F7E8"/>
+            <circle cx="352" cy="112" r="4.5" fill="#D6F7E8"/>
+          </g>
+          <g class="tn">
+            <path d="M410 143v-38" stroke="#5EBE97" stroke-width="3"/>
+            <ellipse cx="401" cy="125" rx="11" ry="7" fill="#2E7D5B"/>
+            <ellipse cx="419" cy="119" rx="11" ry="7" fill="#2E7D5B"/>
+            <ellipse cx="404" cy="110" rx="11" ry="7" fill="#2E7D5B"/>
+            <ellipse cx="412" cy="101" rx="11" ry="7" fill="#2E7D5B"/>
+            <circle cx="404" cy="129" r="4.5" fill="#D6F7E8"/>
+            <circle cx="419" cy="125" r="4.5" fill="#D6F7E8"/>
+            <circle cx="411" cy="112" r="4.5" fill="#D6F7E8"/>
+          </g>
+          <g class="tn">
+            <path d="M322 159v-38" stroke="#5EBE97" stroke-width="3"/>
+            <ellipse cx="313" cy="141" rx="11" ry="7" fill="#2E7D5B"/>
+            <ellipse cx="331" cy="135" rx="11" ry="7" fill="#2E7D5B"/>
+            <ellipse cx="316" cy="126" rx="11" ry="7" fill="#2E7D5B"/>
+            <ellipse cx="324" cy="117" rx="11" ry="7" fill="#2E7D5B"/>
+            <circle cx="316" cy="145" r="4.5" fill="#D6F7E8"/>
+            <circle cx="331" cy="141" r="4.5" fill="#D6F7E8"/>
+            <circle cx="323" cy="128" r="4.5" fill="#D6F7E8"/>
+          </g>
+          <g class="tn">
+            <path d="M381 159v-38" stroke="#5EBE97" stroke-width="3"/>
+            <ellipse cx="372" cy="141" rx="11" ry="7" fill="#2E7D5B"/>
+            <ellipse cx="390" cy="135" rx="11" ry="7" fill="#2E7D5B"/>
+            <ellipse cx="375" cy="126" rx="11" ry="7" fill="#2E7D5B"/>
+            <ellipse cx="383" cy="117" rx="11" ry="7" fill="#2E7D5B"/>
+            <circle cx="375" cy="145" r="4.5" fill="#D6F7E8"/>
+            <circle cx="390" cy="141" r="4.5" fill="#D6F7E8"/>
+            <circle cx="382" cy="128" r="4.5" fill="#D6F7E8"/>
+          </g>
+          <g class="tn">
+            <path d="M352 175v-38" stroke="#5EBE97" stroke-width="3"/>
+            <ellipse cx="343" cy="157" rx="11" ry="7" fill="#2E7D5B"/>
+            <ellipse cx="361" cy="151" rx="11" ry="7" fill="#2E7D5B"/>
+            <ellipse cx="346" cy="142" rx="11" ry="7" fill="#2E7D5B"/>
+            <ellipse cx="354" cy="133" rx="11" ry="7" fill="#2E7D5B"/>
+            <circle cx="346" cy="161" r="4.5" fill="#D6F7E8"/>
+            <circle cx="361" cy="157" r="4.5" fill="#D6F7E8"/>
+            <circle cx="353" cy="144" r="4.5" fill="#D6F7E8"/>
+          </g>
+          <polygon points="391,216 496,275 496,293 391,234" fill="#2E7D5B"/>
+          <polygon points="588,224 496,275 496,293 588,242" fill="#174D38"/>
+          <polygon points="483,165 588,224 496,275 391,216" fill="#5EBE97"/>
+          <polygon points="404,215 496,267 496,269 404,217" fill="#071D16"/>
+          <polygon points="574,223 496,267 496,269 574,225" fill="#071D16"/>
+          <polygon points="483,172 574,223 496,267 404,215" fill="#0E3B2E"/>
+          <g class="tn">
+            <ellipse cx="472" cy="180" rx="12" ry="9" fill="#5EBE97"/>
+            <ellipse cx="494" cy="180" rx="12" ry="9" fill="#2E7D5B"/>
+            <ellipse cx="483" cy="172" rx="12" ry="9" fill="#5EBE97"/>
+            <ellipse cx="483" cy="181" rx="12" ry="9" fill="#2E7D5B"/>
+          </g>
+          <g class="tn">
+            <ellipse cx="443" cy="196" rx="12" ry="9" fill="#5EBE97"/>
+            <ellipse cx="465" cy="196" rx="12" ry="9" fill="#2E7D5B"/>
+            <ellipse cx="454" cy="188" rx="12" ry="9" fill="#5EBE97"/>
+            <ellipse cx="454" cy="197" rx="12" ry="9" fill="#2E7D5B"/>
+          </g>
+          <g class="tn">
+            <ellipse cx="502" cy="197" rx="12" ry="9" fill="#5EBE97"/>
+            <ellipse cx="524" cy="197" rx="12" ry="9" fill="#2E7D5B"/>
+            <ellipse cx="513" cy="189" rx="12" ry="9" fill="#5EBE97"/>
+            <ellipse cx="513" cy="198" rx="12" ry="9" fill="#2E7D5B"/>
+          </g>
+          <g class="tn">
+            <ellipse cx="414" cy="212" rx="12" ry="9" fill="#5EBE97"/>
+            <ellipse cx="436" cy="212" rx="12" ry="9" fill="#2E7D5B"/>
+            <ellipse cx="425" cy="204" rx="12" ry="9" fill="#5EBE97"/>
+            <ellipse cx="425" cy="213" rx="12" ry="9" fill="#2E7D5B"/>
+          </g>
+          <g class="tn">
+            <ellipse cx="473" cy="213" rx="12" ry="9" fill="#5EBE97"/>
+            <ellipse cx="495" cy="213" rx="12" ry="9" fill="#2E7D5B"/>
+            <ellipse cx="484" cy="205" rx="12" ry="9" fill="#5EBE97"/>
+            <ellipse cx="484" cy="214" rx="12" ry="9" fill="#2E7D5B"/>
+          </g>
+          <g class="tn">
+            <ellipse cx="531" cy="213" rx="12" ry="9" fill="#5EBE97"/>
+            <ellipse cx="553" cy="213" rx="12" ry="9" fill="#2E7D5B"/>
+            <ellipse cx="542" cy="205" rx="12" ry="9" fill="#5EBE97"/>
+            <ellipse cx="542" cy="214" rx="12" ry="9" fill="#2E7D5B"/>
+          </g>
+          <g class="tn">
+            <ellipse cx="444" cy="229" rx="12" ry="9" fill="#5EBE97"/>
+            <ellipse cx="466" cy="229" rx="12" ry="9" fill="#2E7D5B"/>
+            <ellipse cx="455" cy="221" rx="12" ry="9" fill="#5EBE97"/>
+            <ellipse cx="455" cy="230" rx="12" ry="9" fill="#2E7D5B"/>
+          </g>
+          <g class="tn">
+            <ellipse cx="503" cy="229" rx="12" ry="9" fill="#5EBE97"/>
+            <ellipse cx="525" cy="229" rx="12" ry="9" fill="#2E7D5B"/>
+            <ellipse cx="514" cy="221" rx="12" ry="9" fill="#5EBE97"/>
+            <ellipse cx="514" cy="230" rx="12" ry="9" fill="#2E7D5B"/>
+          </g>
+          <g class="tn">
+            <ellipse cx="474" cy="246" rx="12" ry="9" fill="#5EBE97"/>
+            <ellipse cx="496" cy="246" rx="12" ry="9" fill="#2E7D5B"/>
+            <ellipse cx="485" cy="238" rx="12" ry="9" fill="#5EBE97"/>
+            <ellipse cx="485" cy="247" rx="12" ry="9" fill="#2E7D5B"/>
+          </g>
+          <polygon points="112,224 214,281 214,299 112,242" fill="#2E7D5B"/>
+          <polygon points="302,232 214,281 214,299 302,250" fill="#174D38"/>
+          <polygon points="200,175 302,232 214,281 112,224" fill="#5EBE97"/>
+          <polygon points="126,223 214,272 214,274 126,225" fill="#071D16"/>
+          <polygon points="289,231 214,272 214,274 289,233" fill="#071D16"/>
+          <polygon points="200,181 289,231 214,272 126,223" fill="#0E3B2E"/>
+          <g class="tn">
+            <ellipse cx="189" cy="189" rx="12" ry="9" fill="#5EBE97"/>
+            <ellipse cx="211" cy="189" rx="12" ry="9" fill="#2E7D5B"/>
+            <ellipse cx="200" cy="181" rx="12" ry="9" fill="#5EBE97"/>
+            <ellipse cx="200" cy="190" rx="12" ry="9" fill="#2E7D5B"/>
+          </g>
+          <g class="tn">
+            <ellipse cx="160" cy="205" rx="12" ry="9" fill="#5EBE97"/>
+            <ellipse cx="182" cy="205" rx="12" ry="9" fill="#2E7D5B"/>
+            <ellipse cx="172" cy="197" rx="12" ry="9" fill="#5EBE97"/>
+            <ellipse cx="172" cy="206" rx="12" ry="9" fill="#2E7D5B"/>
+          </g>
+          <g class="tn">
+            <ellipse cx="219" cy="206" rx="12" ry="9" fill="#5EBE97"/>
+            <ellipse cx="241" cy="206" rx="12" ry="9" fill="#2E7D5B"/>
+            <ellipse cx="230" cy="198" rx="12" ry="9" fill="#5EBE97"/>
+            <ellipse cx="230" cy="207" rx="12" ry="9" fill="#2E7D5B"/>
+          </g>
+          <g class="tn">
+            <ellipse cx="190" cy="222" rx="12" ry="9" fill="#5EBE97"/>
+            <ellipse cx="212" cy="222" rx="12" ry="9" fill="#2E7D5B"/>
+            <ellipse cx="201" cy="214" rx="12" ry="9" fill="#5EBE97"/>
+            <ellipse cx="201" cy="223" rx="12" ry="9" fill="#2E7D5B"/>
+          </g>
+          <g class="tn">
+            <ellipse cx="249" cy="223" rx="12" ry="9" fill="#5EBE97"/>
+            <ellipse cx="271" cy="223" rx="12" ry="9" fill="#2E7D5B"/>
+            <ellipse cx="260" cy="215" rx="12" ry="9" fill="#5EBE97"/>
+            <ellipse cx="260" cy="224" rx="12" ry="9" fill="#2E7D5B"/>
+          </g>
+          <g class="tn">
+            <ellipse cx="220" cy="239" rx="12" ry="9" fill="#5EBE97"/>
+            <ellipse cx="242" cy="239" rx="12" ry="9" fill="#2E7D5B"/>
+            <ellipse cx="231" cy="231" rx="12" ry="9" fill="#5EBE97"/>
+            <ellipse cx="231" cy="240" rx="12" ry="9" fill="#2E7D5B"/>
+          </g>
+          <polygon points="245,298 350,357 350,375 245,316" fill="#2E7D5B"/>
+          <polygon points="438,308 350,357 350,375 438,326" fill="#174D38"/>
+          <polygon points="333,249 438,308 350,357 245,298" fill="#5EBE97"/>
+          <polygon points="258,297 350,348 350,350 258,299" fill="#071D16"/>
+          <polygon points="425,307 350,348 350,350 425,309" fill="#071D16"/>
+          <polygon points="333,255 425,307 350,348 258,297" fill="#0E3B2E"/>
+          <g class="tn">
+            <path d="M333 267v-38" stroke="#5EBE97" stroke-width="3"/>
+            <ellipse cx="324" cy="249" rx="11" ry="7" fill="#2E7D5B"/>
+            <ellipse cx="342" cy="243" rx="11" ry="7" fill="#2E7D5B"/>
+            <ellipse cx="327" cy="234" rx="11" ry="7" fill="#2E7D5B"/>
+            <ellipse cx="335" cy="225" rx="11" ry="7" fill="#2E7D5B"/>
+            <circle cx="327" cy="253" r="4.5" fill="#5EBE97"/>
+            <circle cx="342" cy="249" r="4.5" fill="#5EBE97"/>
+            <circle cx="334" cy="236" r="4.5" fill="#5EBE97"/>
+          </g>
+          <g class="tn">
+            <path d="M304 284v-38" stroke="#5EBE97" stroke-width="3"/>
+            <ellipse cx="295" cy="266" rx="11" ry="7" fill="#2E7D5B"/>
+            <ellipse cx="313" cy="260" rx="11" ry="7" fill="#2E7D5B"/>
+            <ellipse cx="298" cy="251" rx="11" ry="7" fill="#2E7D5B"/>
+            <ellipse cx="306" cy="242" rx="11" ry="7" fill="#2E7D5B"/>
+            <circle cx="298" cy="270" r="4.5" fill="#5EBE97"/>
+            <circle cx="313" cy="266" r="4.5" fill="#5EBE97"/>
+            <circle cx="305" cy="253" r="4.5" fill="#5EBE97"/>
+          </g>
+          <g class="tn">
+            <path d="M363 284v-38" stroke="#5EBE97" stroke-width="3"/>
+            <ellipse cx="354" cy="266" rx="11" ry="7" fill="#2E7D5B"/>
+            <ellipse cx="372" cy="260" rx="11" ry="7" fill="#2E7D5B"/>
+            <ellipse cx="357" cy="251" rx="11" ry="7" fill="#2E7D5B"/>
+            <ellipse cx="365" cy="242" rx="11" ry="7" fill="#2E7D5B"/>
+            <circle cx="357" cy="270" r="4.5" fill="#5EBE97"/>
+            <circle cx="372" cy="266" r="4.5" fill="#5EBE97"/>
+            <circle cx="364" cy="253" r="4.5" fill="#5EBE97"/>
+          </g>
+          <g class="tn">
+            <path d="M334 300v-38" stroke="#5EBE97" stroke-width="3"/>
+            <ellipse cx="325" cy="282" rx="11" ry="7" fill="#2E7D5B"/>
+            <ellipse cx="343" cy="276" rx="11" ry="7" fill="#2E7D5B"/>
+            <ellipse cx="328" cy="267" rx="11" ry="7" fill="#2E7D5B"/>
+            <ellipse cx="336" cy="258" rx="11" ry="7" fill="#2E7D5B"/>
+            <circle cx="328" cy="286" r="4.5" fill="#5EBE97"/>
+            <circle cx="343" cy="282" r="4.5" fill="#5EBE97"/>
+            <circle cx="335" cy="269" r="4.5" fill="#5EBE97"/>
+          </g>
+          <g class="tn">
+            <path d="M393 301v-38" stroke="#5EBE97" stroke-width="3"/>
+            <ellipse cx="384" cy="283" rx="11" ry="7" fill="#2E7D5B"/>
+            <ellipse cx="402" cy="277" rx="11" ry="7" fill="#2E7D5B"/>
+            <ellipse cx="387" cy="268" rx="11" ry="7" fill="#2E7D5B"/>
+            <ellipse cx="395" cy="259" rx="11" ry="7" fill="#2E7D5B"/>
+            <circle cx="387" cy="287" r="4.5" fill="#5EBE97"/>
+            <circle cx="402" cy="283" r="4.5" fill="#5EBE97"/>
+            <circle cx="394" cy="270" r="4.5" fill="#5EBE97"/>
+          </g>
+          <g class="tn">
+            <path d="M364 317v-38" stroke="#5EBE97" stroke-width="3"/>
+            <ellipse cx="355" cy="299" rx="11" ry="7" fill="#2E7D5B"/>
+            <ellipse cx="373" cy="293" rx="11" ry="7" fill="#2E7D5B"/>
+            <ellipse cx="358" cy="284" rx="11" ry="7" fill="#2E7D5B"/>
+            <ellipse cx="366" cy="275" rx="11" ry="7" fill="#2E7D5B"/>
+            <circle cx="358" cy="303" r="4.5" fill="#5EBE97"/>
+            <circle cx="373" cy="299" r="4.5" fill="#5EBE97"/>
+            <circle cx="365" cy="286" r="4.5" fill="#5EBE97"/>
+          </g>
+        </svg>
+      </div>
+    </section>
+
+    <section id="tentang" class="sand">
+      <div class="w">
+        <div class="section-head">
+          <h2 data-title data-key="Siklus">Siapa Siklus & Apa yang Kami Kerjakan</h2>
+          <p>Asisten berkebun yang mendampingimu sesuai pengalaman—mulai dari nol tanpa bekal bertani, menghitung untung-rugi modal, sampai merakit kebun digital berbasis IoT.</p>
+        </div>
+
+        <div class="bento">
+          <div class="bento-col">
+          <article class="card">
+              <div class="stat">Dari Nol</div>
+              <h3>Panduan Pemula Total</h3>
+              <p>Belum pernah bertani sama sekali? Kami pandu dari luas lahanmu, rekomendasi tanaman sesuai wilayah, hingga cara menata bedengan secara efektif.</p>
+            </article>
+          <article class="card dark">
+              <div class="stat">Worth It?</div>
+              <h3>Kalkulator Biaya Kebun</h3>
+              <p>Sudah pernah menanam? Hitung seluruh pengeluaran kebunmu lalu bandingkan—apakah lebih hemat panen sendiri atau beli di warung.</p>
+            </article>
+          </div>
+
+          <article class="card center-feature">
+            <div>
+              <div class="top-note">Satu Platform, Tiga Jalur</div>
+              <h3>Dari Lahan Kosong Sampai Kebun Pintar</h3>
+              <p>Kami hadir agar kamu tidak asal menanam atau asal keluar biaya. Kamu bebas masuk dari tahap mana pun sesuai kebutuhan lahan dan tingkat pengalamanmu saat ini.</p>
+              <p style="margin-top: 16px;">Mulai dari ukur lahan, pilih tanaman yang cocok, hitung modal, sampai pasang sensor dan penyiraman otomatis. Semua ada dalam satu tempat, jadi kamu selalu tahu langkah berikutnya.</p>
+            </div>
+            <a class="btn" href="#cara">Pelajari Alurnya</a>
+          </article>
+
+          <article class="card tall-side">
+            <div>
+              <div class="stat">IoT Ready</div>
+              <h3 style="margin-top: 12px;">Panduan Kebun Digital</h3>
+              <p style="margin-top: 12px;">Sudah mahir berkebun? Dapatkan panduan teknis memasang sensor tanah, pemantauan ponsel, dan penyiraman otomatis berbasis IoT.</p>
+            </div>
+            <div class="iot-anim" id="iot" role="img" aria-label="Animasi sensor tanah mengirim data ke ponsel lalu penyiraman otomatis menyala"></div>
+            <p style="font-size: 0.94rem; color: var(--muted);">Dirancang fleksibel agar setiap langkah terasa masuk akal untuk skala kebunmu.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="cara" class="w">
+      <div class="section-head">
+        <h2 data-title data-key="Panen">Alur Simpel dari Benih Sampai Panen</h2>
+        <p>Tiga langkah utama yang bisa langsung kamu ikuti sesuai titik mulaimu.</p>
+      </div>
+
+      <div class="steps-grid">
+        <article class="step-card">
+          <span class="step-label">Langkah - 01</span>
+          <div class="step-content">
+            <h3>Ukur Lahan & Wilayah</h3>
+            <p>Masukkan luas tanah dan lokasimu untuk melihat rekomendasi tanaman yang paling cocok tumbuh di daerahmu.</p>
+          </div>
+          <span class="step-num" aria-hidden="true">1</span>
+        </article>
+
+        <article class="step-card">
+          <span class="step-label">Langkah - 02</span>
+          <div class="step-content">
+            <h3>Tata Kebun & Cek Biaya</h3>
+            <p>Susun penataan tanaman yang efektif, lalu pakai kalkulator untuk memastikan modal kebun lebih hemat daripada beli di warung.</p>
+          </div>
+          <span class="step-num" aria-hidden="true">2</span>
+        </article>
+
+        <article class="step-card">
+          <span class="step-label">Langkah - 03</span>
+          <div class="step-content">
+            <h3>Rawat & Otomasi IoT</h3>
+            <p>Ikuti panduan perawatan hingga panen, lalu tingkatkan kebunmu ke sistem digital berbasis sensor saat sudah mahir.</p>
+          </div>
+          <span class="step-num" aria-hidden="true">3</span>
+        </article>
+      </div>
+
+      <div class="pot-showcase two">
+        <div>
+          <h3>Setiap benih punya ritme tumbuh yang jelas</h3>
+          <p>Seperti tanaman di dalam pot ini yang bertumbuh bertahap sejak benih ditanam, Siklus menjaga langkah perawatanmu tetap terarah dari hari pertama sampai panen.</p>
+          <a class="btn" href="#faq">Kenapa pakai Siklus?</a>
+        </div>
+        <div id="plant" role="img" aria-label="Animasi benih ditanam lalu tumbuh"></div>
+      </div>
+    </section>
+
+    <section id="faq" class="sand">
+      <div class="w">
+        <div class="section-head faq-head">
+          <h2 data-title data-key="Siklus">Kenapa Harus Pakai Aplikasi Siklus?</h2>
+          <p>Jawaban singkat tentang bagaimana Siklus membantu di setiap tahap berkebunmu.</p>
+        </div>
+
+        <div class="faq-list">
+          <details open class="is-open">
+            <summary>Belum pernah bertani sama sekali, mulai dari mana?</summary>
+            <div class="faq-body"><p>Kamu dipandu dari awal: mulai dari mengisi luas tanah yang dimiliki, mendapatkan rekomendasi tanaman yang cocok di wilayahmu, hingga panduan menata penanaman secara efektif.</p></div>
+          </details>
+          <details>
+            <summary>Kalau sudah pernah menanam, fitur apa yang paling kepakai?</summary>
+            <div class="faq-body"><p>Kamu bisa langsung masuk ke bagian kalkulator kebun untuk mencatat seluruh pengeluaran dan mengecek apakah modal yang dikeluarkan sepadan atau mending beli di warung.</p></div>
+          </details>
+          <details>
+            <summary>Sudah expert dan mau bikin kebun digital dengan IoT?</summary>
+            <div class="faq-body"><p>Siklus menyediakan panduan lanjutan untuk mendigitalisasi kebun menggunakan IoT, mulai dari pemasangan sensor kondisi tanah hingga sistem penyiraman otomatis.</p></div>
+          </details>
+          <details>
+            <summary>Apakah harus mengikuti semua tahap dari awal?</summary>
+            <div class="faq-body"><p>Tidak harus. Kamu bebas langsung masuk ke jalur pemula, kalkulator biaya, atau panduan IoT sesuai kebutuhanmu.</p></div>
+          </details>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="w">
+      <div class="foot">
+        <div>
+          <a class="logo" href="#beranda"><svg viewBox="0 0 386 300" aria-hidden="true"><use href="#lg"/></svg>Siklus</a>
+          <p>Dari sepetak tanah pemula, kalkulator biaya vs warung, sampai kebun digital IoT—kami bantu tiap tahapnya.</p>
+          <div class="socials" aria-label="Media sosial Siklus">
+            <a href="#beranda" aria-label="Komunitas Siklus">f</a>
+            <a href="#tentang" aria-label="Instagram Siklus">ig</a>
+            <a href="#cara" aria-label="Pembaruan Siklus">x</a>
+          </div>
+        </div>
+        <div class="foot-col">
+          <a href="#tentang">Tentang Kami</a>
+          <a href="#cara">Cara Kerja</a>
+          <a href="#faq">FAQ</a>
+        </div>
+        <div class="foot-col">
+          <a href="#tentang">Panduan Pemula</a>
+          <a href="#tentang">Kalkulator Kebun</a>
+          <a href="#tentang">Kebun Digital IoT</a>
+        </div>
+      </div>
+
+      <div class="foot-bottom">
+        <small>© 2026 Siklus. Semua hak cipta dilindungi.</small>
+        <button id="toggle" type="button"></button>
+      </div>
+    </div>
+  </footer>
+
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/lottie-web/5.12.2/lottie.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/motion@11.18.2/dist/motion.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/lenis@1.1.20/dist/lenis.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/rough-notation@0.5.1/lib/rough-notation.iife.js"></script>
+  <script>
+    (() => {
+      const $$ = s => [...document.querySelectorAll(s)];
+      const topnav = document.getElementById('topnav');
+      const burger = document.getElementById('burger');
+      let lenis;
+      const setMenu = open => {
+        topnav.classList.toggle('open', open);
+        burger.setAttribute('aria-expanded', String(open));
+        burger.setAttribute('aria-label', open ? 'Tutup menu navigasi' : 'Buka menu navigasi');
+        if (lenis) open ? lenis.stop() : lenis.start();
+      };
+      burger.onclick = () => setMenu(!topnav.classList.contains('open'));
+      document.getElementById('scrim').onclick = () => setMenu(false);
+      addEventListener('keydown', e => { if (e.key === 'Escape') setMenu(false); });
+      matchMedia('(min-width: 801px)').addEventListener('change', () => setMenu(false));
+      let pref = null;
+      try {
+        pref = localStorage.getItem('anim');
+      } catch (e) {}
+      const on = pref ? pref === '1' : !matchMedia('(prefers-reduced-motion: reduce)').matches;
+      const t = document.getElementById('toggle');
+      t.textContent = on ? 'Matikan animasi' : 'Nyalakan animasi';
+      t.onclick = () => {
+        try {
+          localStorage.setItem('anim', on ? '0' : '1');
+        } catch (e) {}
+        location.reload();
+      };
+      const safe = f => {
+        try {
+          f();
+        } catch (e) {
+          console.error(e);
+        }
+      };
+      safe(() => {
+        const v = x => ({ a: 0, k: x });
+        const kf = a => ({ a: 1, k: a.map(([t, s]) => ({ t, s: [].concat(s), i: { x: [.5], y: [1] }, o: { x: [.5], y: [0] } })) });
+        const rgb = h => [1, 3, 5].map(i => parseInt(h.slice(i, i + 2), 16) / 255).concat(1);
+        let n = 0;
+        function layer(shape, color, p, o = {}) {
+          return {
+            ty: 4,
+            ind: ++n,
+            ip: 0,
+            op: 240,
+            st: 0,
+            ks: { p: o.p || v(p), a: v([0, 0]), s: o.s || v([100, 100]), r: o.r || v(0), o: o.o || v(100) },
+            shapes: [{ ty: 'gr', it: [shape, { ty: 'fl', c: v(rgb(color)), o: v(100) }, { ty: 'tr', p: v([0, 0]), a: v([0, 0]), s: v([100, 100]), r: v(0), o: v(100) }] }]
+          };
+        }
+        const el = (w, h, x = 0, y = 0) => ({ ty: 'el', p: v([x, y]), s: v([w, h]) });
+        const box = (w, h, x = 0, y = 0, r = 0) => ({ ty: 'rc', p: v([x, y]), s: v([w, h]), r: v(r) });
+        const fade = kf([[0, 100], [205, 100], [235, 0]]);
+        const grow = (a, b) => kf([[0, [0, 0]], [a, [0, 0]], [b, [100, 100]]]);
+        const leaf = (x, y, dir, a) => layer(el(90, 44, 45 * dir), '#2E7D5B', [x, y], { s: grow(a, a + 45), r: kf([[a, 25 * dir], [a + 55, -25 * dir]]), o: fade });
+        const layers = [
+          layer(box(280, 50, 0, 0, 25), '#174D38', [250, 385]),
+          leaf(250, 260, -1, 90),
+          leaf(250, 230, 1, 110),
+          leaf(250, 190, -1, 135),
+          leaf(250, 185, 1, 140),
+          layer(box(14, 200, 0, -100, 7), '#0E3B2E', [250, 375], { s: kf([[0, [100, 0]], [55, [100, 0]], [150, [100, 100]]]), o: fade }),
+          layer(el(26, 34), '#071D16', null, { p: kf([[0, [250, 90]], [45, [250, 385]]]), o: kf([[0, 100], [44, 100], [48, 0]]) }),
+          layer(el(110, 110), '#D6F7E8', [385, 110], { s: kf([[0, [92, 92]], [120, [108, 108]], [240, [92, 92]]]) }),
+          layer(box(210, 90, 0, 0, 18), '#174D38', [250, 440])
+        ];
+        const a = lottie.loadAnimation({ container: document.getElementById('plant'), renderer: 'svg', loop: true, autoplay: on, animationData: { v: '5.7.4', fr: 30, ip: 0, op: 240, w: 500, h: 500, layers } });
+        a.setSpeed(.8);
+        if (!on) a.addEventListener('DOMLoaded', () => a.goToAndStop(180, true));
+      });
+      safe(() => {
+        const L = '#2E7D5B', M = '#5EBE97', P = '#BFE8D6', W = '#D6F7E8', D = '#174D38';
+        const st = `stroke="${L}" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"`;
+        const art = {
+          sprout: `<svg viewBox="0 0 64 64"><path d="M32 60V34" fill="none" ${st}/><path d="M32 38C17 38 11 28 11 17c13 0 21 8 21 21z" fill="${M}" ${st}/><path d="M32 32c13 0 21-8 21-19-13 0-21 8-21 19z" fill="${P}" ${st}/><path d="M20 60h24" ${st}/></svg>`,
+          sun: `<svg viewBox="0 0 64 64"><g class="spin">${[0, 45, 90, 135, 180, 225, 270, 315].map(a => `<path d="M32 6v8" transform="rotate(${a} 32 32)" ${st}/>`).join('')}</g><circle cx="32" cy="32" r="13" fill="${M}" ${st}/></svg>`,
+          butterfly: `<svg viewBox="0 0 64 64"><g class="wing"><path d="M32 30C24 10 6 12 8 26c1 9 14 10 24 4zM32 34C24 54 8 52 11 40c2-8 14-9 21-6z" fill="${P}" ${st}/><path d="M32 30C40 10 58 12 56 26c-1 9-14 10-24 4zM32 34c8 20 24 18 21 6-2-8-14-9-21-6z" fill="${M}" ${st}/></g><path d="M32 24v22M32 24c-2-5-5-7-7-8M32 24c2-5 5-7 7-8" fill="none" ${st}/></svg>`,
+          can: `<svg viewBox="0 0 80 64"><path d="M14 26h34v26a6 6 0 0 1-6 6H20a6 6 0 0 1-6-6z" fill="${P}" ${st}/><path d="M48 34l20-14M64 14l8 8" fill="none" ${st}/><path d="M14 32c-9 0-9 14 0 14" fill="none" ${st}/><path d="M30 26v-4h8v4" fill="none" ${st}/><path d="M66 32v4M72 30v5M60 34v4" stroke="${M}" stroke-width="2.4" stroke-linecap="round"/></svg>`,
+          tomato: `<svg viewBox="0 0 64 64"><circle cx="32" cy="36" r="20" fill="${M}" ${st}/><path d="M32 16c-6 0-10 3-12 6 5-1 8 0 12 3 4-3 7-4 12-3-2-3-6-6-12-6zM32 16v-5" fill="${W}" ${st}/><path d="M22 36c0-5 3-8 6-9" fill="none" stroke="${W}" stroke-width="2.4" stroke-linecap="round"/></svg>`,
+          bee: `<svg viewBox="0 0 64 64"><g class="wing"><ellipse cx="24" cy="22" rx="9" ry="6" fill="${W}" ${st}/><ellipse cx="40" cy="22" rx="9" ry="6" fill="${W}" ${st}/></g><ellipse cx="32" cy="38" rx="15" ry="11" fill="${P}" ${st}/><path d="M26 28v20M33 27v22M40 29v18" stroke="${D}" stroke-width="3" stroke-linecap="round"/><path d="M47 38h5" ${st}/></svg>`,
+          leaf: `<svg viewBox="0 0 64 64"><path d="M10 54C8 28 26 10 54 10c0 28-16 46-44 44z" fill="${P}" ${st}/><path d="M10 54L40 24" fill="none" ${st}/></svg>`
+        };
+        const items = [
+          ['sprout', 84, 'left:-5%;top:10%', 0], ['sun', 96, 'right:-3%;top:4%', 0],
+          ['butterfly', 70, 'right:-5%;top:34%', 0], ['can', 104, 'left:-7%;top:44%', 0],
+          ['tomato', 62, 'right:-2%;top:66%', 0], ['bee', 54, 'left:3%;top:27%', 1],
+          ['leaf', 40, 'left:9%;top:72%', 1], ['leaf', 30, 'right:6%;top:20%', 1], ['leaf', 34, 'right:10%;top:52%', 1]
+        ];
+        const host = document.querySelector('#cara');
+        if (host) items.forEach(([k, w, pos, hide]) => {
+          const d = document.createElement('div');
+          d.className = 'crit' + (hide ? ' hide-m' : '');
+          d.style.cssText = `width:${w}px;${pos}`;
+          d.innerHTML = art[k];
+          host.prepend(d);
+        });
+      });
+      safe(() => {
+        const sprig = '<svg viewBox="0 0 200 300" aria-hidden="true"><path d="M100 295C100 220 96 150 100 20"/>' +
+          [250, 200, 150, 100, 55].map((y, i) => `<ellipse cx="${72 - i * 2}" cy="${y}" rx="${30 - i * 3}" ry="11" transform="rotate(-32 ${72 - i * 2} ${y})"/><ellipse cx="${128 + i * 2}" cy="${y - 18}" rx="${30 - i * 3}" ry="11" transform="rotate(32 ${128 + i * 2} ${y - 18})"/>`).join('') +
+          '<ellipse cx="100" cy="14" rx="9" ry="16"/></svg>';
+        const rings = '<svg viewBox="0 0 400 400" aria-hidden="true">' + [40, 80, 120, 160, 195].map(r => `<circle cx="200" cy="200" r="${r}"/>`).join('') + '</svg>';
+        const waves = '<svg viewBox="0 0 1200 120" preserveAspectRatio="none" aria-hidden="true">' + [0, 22, 44, 66].map(o => `<path d="M0 ${40 + o}C150 ${o} 300 ${80 + o} 450 ${40 + o}S750 ${o} 900 ${40 + o}S1100 ${70 + o} 1200 ${40 + o}"/>`).join('') + '</svg>';
+        const place = (sel, html, css, cls = '') => {
+          const host = document.querySelector(sel); if (!host) return;
+          const d = document.createElement('div');
+          d.className = 'deco ' + cls; d.innerHTML = html; d.style.cssText = css;
+          host.prepend(d);
+        };
+        place('#beranda', sprig, 'width:260px;top:40px;right:-50px;transform:rotate(18deg)', 'big');
+        place('#beranda', rings, 'width:340px;bottom:40px;left:-110px');
+        place('#tentang', sprig, 'width:200px;top:60px;left:-60px;transform:rotate(-24deg)', 'big');
+        place('#tentang', rings, 'width:300px;bottom:40px;right:-90px');
+        place('#cara', sprig, 'width:220px;bottom:30px;right:-40px;transform:rotate(-14deg)', 'big');
+        place('#cara', rings, 'width:280px;top:40px;left:-90px');
+        place('#faq', sprig, 'width:220px;top:50px;right:-50px;transform:rotate(20deg)', 'big');
+        place('#faq', rings, 'width:300px;bottom:40px;left:-100px');
+        place('footer', waves, 'width:100%;left:0;bottom:0;height:90px', 'on-dark');
+      });
+      safe(() => {
+        const v = k => ({ a: 0, k });
+        const kf = a => ({ a: 1, k: a.map(([t, s]) => ({ t, s: [].concat(s), i: { x: [.5], y: [1] }, o: { x: [.5], y: [0] } })) });
+        const col = h => v([1, 3, 5].map(i => parseInt(h.slice(i, i + 2), 16) / 255).concat(1));
+        const layers = [];
+        // urutan: yang ditambahkan duluan tampil paling depan
+        const add = (shape, color, p, o = {}) => layers.push({
+          ty: 4, ind: layers.length + 1, ip: 0, op: 180, st: 0,
+          ks: { p: p.a ? p : v(p), a: v([0, 0]), s: o.s || v([100, 100]), r: o.r || v(0), o: o.o || v(100) },
+          shapes: [{ ty: 'gr', it: [shape,
+            o.line ? { ty: 'st', c: col(color), o: v(100), w: v(2.5), lc: 2, lj: 2 } : { ty: 'fl', c: col(color), o: v(100) },
+            { ty: 'tr', p: v([0, 0]), a: v([0, 0]), s: v([100, 100]), r: v(0), o: v(100) }] }]
+        });
+        const box = (w, h, r = 0, x = 0, y = 0) => ({ ty: 'rc', p: v([x, y]), s: v([w, h]), r: v(r) });
+        const el = (w, h = w, x = 0) => ({ ty: 'el', p: v([x, 0]), s: v([w, h]) });
+        const blink = (a, b) => kf([[0, 0], [a, 0], [a + 6, 100], [b - 6, 100], [b, 0]]);
+        // data: sensor -> ponsel
+        [0, 14, 28].forEach(d => add(el(7), '#2E7D5B', kf([[d, [168, 130]], [d + 36, [222, 108]]]), { o: blink(d, d + 36) }));
+        // layar ponsel: kelembapan naik, status merah -> hijau
+        add(box(16, 62, 8, 0, -31), '#2E7D5B', [262, 132], { s: kf([[0, [100, 25]], [80, [100, 25]], [135, [100, 100]], [165, [100, 100]], [179, [100, 25]]]) });
+        add(box(16, 62, 8), '#D6F7E8', [262, 101]);
+        add(el(12), '#2E7D5B', [262, 150], { o: kf([[0, 0], [110, 0], [125, 100], [165, 100], [179, 0]]) });
+        add(el(12), '#174D38', [262, 150]);
+        add(box(26, 5, 3), '#0E3B2E', [262, 58]);
+        add(box(62, 126, 9), '#FFFFFF', [262, 105]);
+        add(box(72, 142, 15), '#0E3B2E', [262, 105]);
+        // tetesan air otomatis
+        [55, 70, 85, 100].forEach(d => add(el(6, 10), '#5EBE97', kf([[d, [75, 56]], [d + 28, [75, 160]]]), { o: blink(d, d + 28) }));
+        // sensor tanah
+        add(el(7), '#5EBE97', [150, 130], { o: kf([[0, 100], [15, 25], [30, 100], [45, 25], [60, 100], [179, 100]]) });
+        add(box(28, 22, 6), '#174D38', [150, 130]);
+        add(box(6, 30, 3), '#0E3B2E', [150, 153]);
+        [0, 30].forEach(d => add(el(46), '#2E7D5B', [150, 130], { line: true, s: kf([[d, [50, 50]], [d + 45, [140, 140]]]), o: kf([[0, 0], [d, 80], [d + 45, 0]]) }));
+        // tanaman jadi segar setelah disiram
+        const droop = d => kf([[0, 28 * d], [90, 28 * d], [135, -22 * d], [165, -22 * d], [179, 28 * d]]);
+        add(el(34, 17, -17), '#2E7D5B', [75, 132], { r: droop(-1) });
+        add(el(34, 17, 17), '#5EBE97', [75, 122], { r: droop(1) });
+        add(box(5, 44, 3), '#2E7D5B', [75, 141]);
+        // pipa dan tanah
+        add(box(14, 9, 3), '#174D38', [75, 46]);
+        add(box(70, 6, 3), '#5EBE97', [45, 38]);
+        add(box(6, 128, 3), '#5EBE97', [13, 100]);
+        add(box(196, 22, 11), '#174D38', [105, 172]);
+        const box_ = document.getElementById('iot');
+        const anim = lottie.loadAnimation({ container: box_, renderer: 'svg', loop: true, autoplay: false, animationData: { v: '5.7.4', fr: 30, ip: 0, op: 180, w: 320, h: 200, layers } });
+        if (on) new IntersectionObserver(([e]) => e.isIntersecting ? anim.play() : anim.pause()).observe(box_);
+        else anim.addEventListener('DOMLoaded', () => anim.goToAndStop(130, true));
+      });
+      safe(() => {
+        if (!on) return;
+        lenis = new Lenis({ lerp: .08 });
+        const raf = t => {
+          lenis.raf(t);
+          requestAnimationFrame(raf);
+        };
+        requestAnimationFrame(raf);
+      });
+      $$('a[href^="#"]').forEach(a => a.onclick = e => {
+        e.preventDefault();
+        setMenu(false);
+        const el = document.querySelector(a.getAttribute('href'));
+        lenis ? lenis.scrollTo(el, { offset: -80 }) : el.scrollIntoView();
+      });
+      const spy = new IntersectionObserver(es => es.forEach(e => {
+        if (e.isIntersecting) $$('.menu a:not(.menu-cta)').forEach(a => a.classList.toggle('on', a.hash === '#' + e.target.id));
+      }), { rootMargin: '-40% 0px -55% 0px' });
+      $$('section').forEach(s => spy.observe(s));
+      safe(() => {
+        if (!on) return;
+        gsap.registerPlugin(ScrollTrigger);
+        lenis && lenis.on('scroll', ScrollTrigger.update);
+        $$('[data-title]').forEach(h => {
+          const text = h.textContent.trim(), key = h.dataset.key;
+          const at = text.indexOf(key);
+          const words = (str, parent) => str.split(/(\s+)/).forEach(w => {
+            if (!w.trim()) return parent.append(w);
+            const span = document.createElement('span');
+            span.className = 'word';
+            span.textContent = w;
+            parent.append(span);
+          });
+          const kw = document.createElement('span');
+          kw.className = 'kw';
+          h.textContent = '';
+          words(text.slice(0, at), h);
+          words(key, kw);
+          h.append(kw);
+          words(text.slice(at + key.length), h);
+          gsap.from(h.querySelectorAll('.word'), {
+            y: 30, opacity: 0, duration: .6, stagger: .1, ease: 'power3.out',
+            scrollTrigger: { trigger: h, start: 'top 85%', once: true },
+            onComplete: () => safe(() => RoughNotation.annotate(kw, { type: 'underline', color: '#5EBE97', strokeWidth: 4, padding: 2, animationDuration: 800, iterations: 2 }).show())
+          });
+        });
+        $$('.deco:not(.on-dark)').forEach((d, i) => gsap.to(d, {
+          y: i % 2 ? -24 : 24, rotation: '+=' + (i % 2 ? -10 : 10), ease: 'none',
+          scrollTrigger: { trigger: d.parentElement, start: 'top bottom', end: 'bottom top', scrub: .8 }
+        }));
+        $$('.crit').forEach((c, i) => {
+          const svg = c.firstElementChild;
+          gsap.from(c, { scale: 0, opacity: 0, duration: .9, ease: 'back.out(1.8)', scrollTrigger: { trigger: c, start: 'top 90%', once: true } });
+          gsap.to(svg, { y: i % 2 ? 12 : -12, rotation: i % 2 ? 5 : -5, duration: 2.4 + (i % 4) * .5, ease: 'sine.inOut', yoyo: true, repeat: -1 });
+          gsap.to(c, { y: (i % 3 - 1) * 90, ease: 'none', scrollTrigger: { trigger: '#cara', start: 'top bottom', end: 'bottom top', scrub: .8 } });
+        });
+        gsap.set('.crit .wing, .crit .spin', { transformOrigin: '50% 50%' });
+        gsap.to('.crit .wing', { scaleX: .55, duration: .22, ease: 'sine.inOut', yoyo: true, repeat: -1 });
+        gsap.to('.crit .spin', { rotation: 360, duration: 24, ease: 'none', repeat: -1 });
+        gsap.from('.tn', { opacity: 0, y: -18, stagger: .04, delay: .4, duration: .5, ease: 'back.out(2)' });
+        gsap.to('#kebun', { y: 20, ease: 'none', scrollTrigger: { trigger: '#beranda', start: 'top top', end: 'bottom top', scrub: true } });
+      });
+      safe(() => {
+        if (!on) return;
+        const { animate, inView } = Motion;
+        $$('.card, .step-card').forEach((c, i) => {
+          c.style.opacity = 0;
+          inView(c, () => {
+            animate(c, { opacity: [0, 1], y: [36, 0] }, { duration: .8, delay: (i % 3) * .12, ease: [.22, 1, .36, 1] });
+          }, { amount: .15 });
+          const naik = (y, scale) => animate(c, { y, scale }, { type: 'spring', stiffness: 300, damping: 22 });
+          c.addEventListener('pointerenter', e => e.pointerType === 'mouse' && naik(-8, 1.015));
+          c.addEventListener('pointerleave', () => naik(0, 1));
+        });
+      });
+      $$('.faq-list details').forEach(d => {
+        const body = d.querySelector('.faq-body');
+        d.querySelector('summary').addEventListener('click', e => {
+          e.preventDefault();
+          const open = !d.classList.contains('is-open');
+          d.classList.toggle('is-open', open);
+          if (!on || !window.gsap) { d.open = open; return; }
+          if (open && !d.open) { d.open = true; gsap.set(body, { height: 0, opacity: 0 }); }
+          gsap.to(body, {
+            height: open ? 'auto' : 0, opacity: open ? 1 : 0,
+            duration: .55, ease: 'power3.inOut', overwrite: true,
+            onComplete: () => {
+              d.open = open;
+              gsap.set(body, { clearProps: 'height,opacity' });
+              lenis && lenis.resize();
+              window.ScrollTrigger && ScrollTrigger.refresh();
+            }
+          });
+        });
+      });
+    })();
+  </script>
+</body>
+</html>
