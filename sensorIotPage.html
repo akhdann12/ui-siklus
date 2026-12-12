@@ -1,0 +1,566 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Sensor IoT — Siklus</title>
+<meta name="claude:search" content="Panduan memasang sensor IoT untuk kebun rumahan. Mulai dengan memilih tanaman yang belum punya sensor, lalu daftar belanja ESP32 dan sensor, cara pasang dengan tabel pin, tombol hubungkan ESP32 tanpa coding, dan pembuat aturan penyiraman dengan angka yang bisa diubah plus cerita animasi cara kerja sistem di langkah 6. Bergaya dashboard hijau mint terang.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light;--g:#2E7D5B;--soft:#D6F7E8;--d:#0E3B2E;--dm:#174D38;--mint:#5EBE97;--bg:#F2FBF7;--ink:#071D16;--muted:#3D5C50;--bd:#CBEFDD;--warn:#C27A1A;--warnbg:#FFF1D6;--fd:'Plus Jakarta Sans',system-ui,sans-serif;--fb:'Inter',system-ui,sans-serif}
+*{box-sizing:border-box}[hidden]{display:none!important}
+html{overflow-x:clip}
+body{margin:0;overflow-x:clip;font:400 1rem/1.5 var(--fb);color:var(--ink);-webkit-font-smoothing:antialiased;background:radial-gradient(rgba(46,125,91,.14) 1.3px,transparent 1.4px) 0 0/24px 24px,var(--bg)}
+button,input,select{font:inherit;color:inherit}button{cursor:pointer}h1,h2,h3,p{margin:0}
+:focus-visible{outline:3px solid var(--mint);outline-offset:2px}
+.i{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round;flex:none}
+main{max-width:1120px;margin:0 auto;padding:0 0 56px}
+.hero{position:relative;height:330px;border-radius:0 0 32px 32px;overflow:hidden;background:#AEE0D8}
+.hero>svg{position:absolute;inset:0;width:100%;height:100%}
+.hello{position:absolute;left:18px;right:18px;top:calc(env(safe-area-inset-top,0px) + 16px);display:flex;align-items:center;gap:12px}
+.back{flex:none;width:46px;height:46px;border-radius:50%;background:#fff;box-shadow:0 6px 16px rgba(14,59,46,.12);display:grid;place-items:center;text-decoration:none;color:var(--d);font-size:1.2rem}
+.hello small{display:block;color:var(--dm);font-size:.85rem}
+.hello h1{font:800 1.4rem var(--fd);letter-spacing:-.03em;color:var(--d)}
+.live{margin-left:auto;display:flex;align-items:center;gap:7px;padding:8px 14px;border-radius:999px;background:#fff;font:700 .76rem var(--fd);color:var(--warn);box-shadow:0 6px 16px rgba(14,59,46,.12)}
+.live::before{content:"";width:8px;height:8px;border-radius:50%;background:var(--warn)}
+.live.on{color:var(--g)}.live.on::before{background:var(--mint)}
+.pulse{animation:pl 1.6s ease-out 3}
+@keyframes pl{0%{opacity:0;transform:scale(.6)}40%{opacity:1}100%{opacity:0;transform:scale(1.25)}}
+.grid{padding:0 16px;margin-top:-34px;position:relative;display:grid;gap:16px}
+.steps{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.stp{text-align:left;background:#fff;border:1px solid var(--bd);border-radius:22px;padding:14px;box-shadow:0 10px 26px rgba(14,59,46,.06);display:flex;flex-direction:column;gap:10px;transition:transform .3s,box-shadow .3s}
+.stp:hover{transform:translateY(-4px)}
+.stp[aria-pressed=true]{border-color:var(--g);box-shadow:0 0 0 3px var(--soft),0 14px 30px rgba(14,59,46,.1)}
+.stp[aria-pressed=true] .ico{background:var(--g);color:#fff}
+.stp small{font-size:.74rem;color:var(--muted)}.stp b{display:block;font:800 1rem var(--fd);color:var(--d)}
+.ico{width:44px;height:44px;border-radius:14px;background:var(--soft);color:var(--g);display:grid;place-items:center;transition:.25s}
+.card{background:#fff;border:1px solid var(--bd);border-radius:24px;padding:18px;box-shadow:0 14px 34px rgba(14,59,46,.07)}
+.card h2{font:800 1.12rem var(--fd);letter-spacing:-.02em;color:var(--d)}
+.head{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:6px;flex-wrap:wrap}
+.sub{font-size:.86rem;color:var(--muted);margin-bottom:14px}
+.lbl{font-size:.78rem;color:var(--muted)}.val{font:800 1.05rem var(--fd);color:var(--d)}
+.cnt{display:flex;align-items:center;gap:10px;font-size:.85rem;color:var(--muted)}
+.cnt button{width:32px;height:32px;border-radius:50%;border:1px solid var(--bd);background:#fff;font:800 1rem var(--fd);color:var(--g)}
+.cnt b{font:800 1rem var(--fd);color:var(--d);min-width:16px;text-align:center}
+.it{display:flex;gap:12px;align-items:center;padding:13px 0;border-top:1px solid var(--bd)}
+.it:first-of-type{border:0}
+.it .ico{width:40px;height:40px;border-radius:13px}
+.it .t{flex:1;min-width:0}.it .t b{display:block;font:700 .93rem var(--fd);color:var(--d)}.it .t span{font-size:.8rem;color:var(--muted)}
+.it .pr{text-align:right;font:800 .9rem var(--fd);color:var(--d);white-space:nowrap}.it .pr button{display:block;margin:4px 0 0 auto;border:1px solid var(--bd);background:#fff;border-radius:999px;padding:3px 10px;font:600 .72rem var(--fd);color:var(--muted)}
+.it.have{opacity:.55}.it.have .pr b{text-decoration:line-through}.it .pr button[aria-pressed=true]{background:var(--soft);color:var(--g);border-color:var(--soft)}
+.opt{font:700 .68rem var(--fd);color:var(--g);background:var(--soft);padding:2px 8px;border-radius:999px;margin-left:6px}
+.tot{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-top:8px;padding:14px 16px;border-radius:18px;background:var(--bg);border:1px solid var(--bd)}
+.tot .big{font:800 1.5rem var(--fd);letter-spacing:-.03em;color:var(--d)}
+.note{display:flex;gap:10px;padding:12px 14px;border-radius:16px;background:var(--warnbg);color:#7A4A0B;font-size:.84rem;font-weight:500;margin-top:14px}
+.note .i{width:20px;height:20px;color:var(--warn)}
+.two{display:grid;gap:16px}
+.tbl{border:1px solid var(--bd);border-radius:18px;overflow:hidden;font-size:.84rem}
+.tbl div{display:grid;grid-template-columns:1.3fr 1fr 1fr;gap:8px;padding:10px 14px;border-top:1px solid var(--bd)}
+.tbl div:first-child{border:0;background:var(--soft);font:700 .76rem var(--fd);color:var(--dm)}
+.tbl code{font:600 .8rem var(--fb);background:var(--bg);padding:1px 7px;border-radius:8px;color:var(--d)}
+ol.how{list-style:none;counter-reset:s;margin:0;padding:0;display:grid;gap:14px}
+ol.how li{counter-increment:s;display:flex;gap:12px}
+ol.how li::before{content:counter(s);width:30px;height:30px;border-radius:50%;background:var(--g);color:#fff;font:800 .85rem var(--fd);display:grid;place-items:center;flex:none}
+ol.how b{display:block;font:700 .95rem var(--fd);color:var(--d)}ol.how span{font-size:.86rem;color:var(--muted)}
+label.f{display:block;font:600 .8rem var(--fd);color:var(--dm);margin-bottom:12px}
+.in{display:block;width:100%;margin-top:5px;padding:11px 14px;border:1px solid var(--bd);border-radius:14px;background:#fff;font-size:.92rem}
+.btn{display:flex;justify-content:center;align-items:center;gap:8px;width:100%;border:0;border-radius:16px;background:var(--g);color:#fff;padding:14px;font:700 .95rem var(--fd);box-shadow:0 8px 20px rgba(46,125,91,.25);transition:transform .2s,background .3s}
+.btn:hover{background:var(--dm)}.btn:active{transform:scale(.98)}.btn[disabled]{background:var(--soft);color:var(--g);box-shadow:none;cursor:default}
+.btn.alt{background:#fff;color:var(--g);border:1px solid var(--bd);box-shadow:none}
+.chk{list-style:none;margin:0 0 16px;padding:0;display:grid;gap:10px}
+.chk li{display:flex;align-items:center;gap:10px;font-size:.9rem;color:var(--muted);transition:color .3s}
+.chk li::before{content:"";width:22px;height:22px;border-radius:50%;border:2px solid var(--bd);flex:none;transition:.3s}
+.chk li.on{color:var(--d);font-weight:600}.chk li.on::before{background:var(--g) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='white' stroke-width='3.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6 12l4 4 8-9'/%3E%3C/svg%3E") center/14px no-repeat;border-color:var(--g)}
+.rd{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.rd div{padding:12px;border-radius:16px;background:var(--bg);border:1px solid var(--bd)}
+.msg{font-size:.82rem;color:var(--muted);margin-top:10px}
+.pre{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:14px}
+.chip{border:1px solid var(--bd);background:#fff;border-radius:999px;padding:7px 14px;font:700 .8rem var(--fd);color:var(--muted)}
+.chip:hover{background:var(--soft);color:var(--d)}
+.rule{display:flex;align-items:center;gap:8px;flex-wrap:wrap;padding:12px;border:1px solid var(--bd);border-radius:18px;margin-bottom:10px;background:#fff}
+.rule .w{font:800 .78rem var(--fd);color:var(--g);text-transform:uppercase;letter-spacing:.04em}
+.rule select,.rule input[type=number]{padding:8px 10px;border:1px solid var(--bd);border-radius:12px;background:var(--bg);font-size:.86rem}
+.rule input[type=number]{width:68px}
+.rule .u{font-size:.8rem;color:var(--muted)}
+.rule .x{margin-left:auto;width:34px;height:34px;border-radius:50%;border:0;background:var(--bg);color:var(--muted);display:grid;place-items:center}
+.rule.off{opacity:.5}
+.sw{position:relative;width:42px;height:24px;flex:none}.sw input{appearance:none;position:absolute;inset:0;margin:0;border-radius:24px;background:#BFD9CC;cursor:pointer;transition:.25s}
+.sw input::after{content:"";position:absolute;top:3px;left:3px;width:18px;height:18px;border-radius:50%;background:#fff;transition:.25s}
+.sw input:checked{background:var(--g)}.sw input:checked::after{transform:translateX(18px)}
+.lock{display:flex;gap:10px;align-items:center;padding:12px 14px;border-radius:16px;background:var(--soft);color:var(--dm);font-size:.84rem;font-weight:600;margin-bottom:14px}
+.lock .i{width:18px;height:18px}
+.sim .row{display:grid;grid-template-columns:90px 1fr 44px;gap:10px;align-items:center;font-size:.82rem;color:var(--muted);margin-bottom:8px}
+.sim input[type=range]{width:100%;accent-color:var(--g)}
+.res{list-style:none;margin:12px 0 0;padding:0;display:grid;gap:8px}
+.res li{padding:10px 12px;border-radius:14px;background:var(--soft);color:var(--dm);font-size:.84rem;font-weight:600}
+.res li.w{background:var(--warnbg);color:#7A4A0B}.res li.n{background:var(--bg);color:var(--muted);font-weight:500}
+.toast{position:fixed;left:50%;bottom:calc(env(safe-area-inset-bottom,0px) + 24px);transform:translate(-50%,30px);opacity:0;pointer-events:none;background:var(--d);color:#fff;padding:12px 20px;border-radius:999px;font:700 .86rem var(--fd);box-shadow:0 12px 30px rgba(14,59,46,.3);transition:.35s;z-index:50;max-width:calc(100% - 32px);text-align:center}
+.toast.show{opacity:1;transform:translate(-50%,0)}
+@media(min-width:700px){.grid{padding:0 28px}.two{grid-template-columns:1fr 1fr}.card{padding:22px}}
+@media(min-width:1000px){main{padding:24px 32px 56px}.hero{height:300px;border-radius:32px}.hello{left:30px;right:30px;top:28px}.grid{padding:0;margin-top:20px;gap:20px}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+.stk{display:grid;gap:16px}
+.steps{grid-template-columns:1fr 1fr}
+.stp{font:inherit}.stp:disabled{opacity:.5;cursor:not-allowed;transform:none;box-shadow:none}
+.pick{display:grid;gap:10px;grid-template-columns:1fr;margin:4px 0 16px}
+.pk{display:flex;align-items:center;gap:12px;text-align:left;padding:12px;border:1px solid var(--bd);border-radius:20px;background:#fff;transition:.25s}
+.pk:hover{transform:translateY(-3px);box-shadow:0 12px 24px rgba(14,59,46,.1)}
+.pk .ico{width:40px;height:40px;border-radius:13px}
+.pk .t{flex:1;min-width:0}.pk .t b{display:block;font:700 .95rem var(--fd);color:var(--d)}.pk .t>span{font-size:.78rem;color:var(--muted)}
+.pk .ck{width:26px;height:26px;border-radius:50%;border:2px solid var(--bd);flex:none;transition:.25s}
+.pk[aria-pressed=true]{border-color:var(--g);background:var(--bg);box-shadow:0 0 0 3px var(--soft)}
+.pk[aria-pressed=true] .ck{background:var(--g) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='white' stroke-width='3.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6 12l4 4 8-9'/%3E%3C/svg%3E") center/14px no-repeat;border-color:var(--g)}
+.pk[aria-pressed=true] .ico{background:var(--g);color:#fff}
+.nos{font:700 .64rem var(--fd);color:var(--warn);background:var(--warnbg);padding:2px 8px;border-radius:999px;margin-left:6px;white-space:nowrap;vertical-align:middle}
+.stk{align-items:start}
+.rule{display:block}.rr{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.sl{display:flex;align-items:center;gap:10px;margin-top:12px}.sl input{flex:1;accent-color:var(--g);min-width:0}
+.dfl{font-size:.74rem;color:var(--muted);white-space:nowrap;margin-left:4px}.dfl button{border:0;background:none;color:var(--g);font:700 .74rem var(--fd);padding:0;text-decoration:underline}
+.dfl.ch{color:var(--warn)}
+.pc{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:14px}
+.chip[aria-pressed=true]{background:var(--g);border-color:var(--g);color:#fff}
+.sel{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:12px}.sel span{padding:4px 12px;border-radius:999px;background:var(--soft);color:var(--dm);font:700 .78rem var(--fd)}
+@media(max-width:560px){.dfl{white-space:normal;flex-basis:100%;margin:0}.sl{flex-wrap:wrap}}
+@media(min-width:700px){.steps{grid-template-columns:repeat(3,1fr)}.pick{grid-template-columns:1fr 1fr}}
+@media(min-width:1000px){.pick{grid-template-columns:repeat(3,1fr)}.steps{grid-template-columns:repeat(6,1fr)}.story{grid-template-columns:1.35fr 1fr}}
+.story{display:grid;gap:16px;align-items:start}.story>*{min-width:0}
+.scene{border-radius:22px;overflow:hidden;border:1px solid var(--bd);background:#DCF3EC}
+.scene svg{display:block;width:100%;height:auto;font-family:'Plus Jakarta Sans',system-ui,sans-serif;font-weight:800}
+.act{transition:opacity .4s}.act.dim{opacity:.35}
+.wire{fill:none;stroke:#2E7D5B;stroke-width:2.5;stroke-dasharray:4 7;stroke-linecap:round;opacity:.25;transition:opacity .3s}
+.wire.on{opacity:1;stroke-width:4;animation:run .7s linear infinite}
+@keyframes run{to{stroke-dashoffset:-22}}
+.water{fill:none;stroke:#3FAFC4;stroke-width:4;stroke-dasharray:8 8;stroke-linecap:round;opacity:0}
+.water.on{opacity:1;animation:run .5s linear infinite}
+.drop{opacity:0}.pour .drop{animation:fall .8s ease-in infinite}
+@keyframes fall{0%{opacity:1;transform:translateY(0)}100%{opacity:.2;transform:translateY(48px)}}
+.leaves{transform-origin:320px 212px;transition:transform .9s}
+.lf{transform-box:fill-box;transition:transform .9s,fill .9s;fill:#2E7D5B}
+.lf.l{transform-origin:100% 50%}.lf.r{transform-origin:0 50%}
+.sad .lf{fill:#8A9A4E}.sad .lf.l{transform:rotate(-38deg)}.sad .lf.r{transform:rotate(38deg)}
+#soil,#tankw{transition:fill .9s,y .9s,height .9s}
+#lever{transform-origin:166px 190px;transform:rotate(-28deg);transition:transform .25s}#lever.on{transform:none}
+.meter{display:flex;align-items:center;gap:10px;margin:12px 0;font:700 .8rem var(--fd);color:var(--dm)}
+.bar{position:relative;flex:1;height:14px;border-radius:99px;background:var(--soft)}
+.bar i{display:block;height:100%;border-radius:99px;background:var(--g);transition:width .9s,background .4s}
+.bar.dry i{background:var(--warn)}
+.bar em{position:absolute;top:-4px;bottom:-4px;width:3px;margin-left:-1px;border-radius:3px;background:var(--d)}
+.meter b{min-width:42px;text-align:right}
+.track{display:grid;grid-template-columns:repeat(5,1fr);gap:6px}
+.track button{border:0;background:none;padding:0;font:700 .68rem var(--fd);color:var(--muted)}
+.track button::before{content:"";display:block;height:6px;border-radius:9px;background:var(--bd);margin-bottom:6px;transition:.3s}
+.track button.done::before{background:var(--g)}.track button[aria-current=step]{color:var(--d)}
+.ctl{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px}
+.chat{border:1px solid var(--bd);border-radius:22px;background:var(--bg);overflow:hidden}
+.chat h3{font:800 .9rem var(--fd);color:var(--d);padding:12px 16px;background:var(--soft)}
+#log{height:380px;overflow-y:auto;padding:14px;display:flex;flex-direction:column;gap:10px}
+.bub{display:flex;gap:8px;align-items:flex-end;animation:pop .35s ease-out}
+.bub>i{font-style:normal;width:32px;height:32px;border-radius:50%;background:#fff;border:1px solid var(--bd);display:grid;place-items:center;flex:none}
+.bub div{background:#fff;border:1px solid var(--bd);border-radius:16px 16px 16px 4px;padding:8px 12px;font-size:.84rem;min-width:0}
+.bub b{display:block;font:700 .72rem var(--fd);color:var(--g)}
+.bub.w div{background:var(--warnbg);border-color:var(--warnbg)}.bub.w b{color:#7A4A0B}
+@keyframes pop{from{opacity:0;transform:translateY(10px) scale(.96)}}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+<symbol id="chev" viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></symbol>
+<symbol id="cart" viewBox="0 0 24 24"><path d="M3 10h18l-2 10H5zM8 10l3-6M16 10l-3-6"/></symbol>
+<symbol id="tool" viewBox="0 0 24 24"><path d="M14 7a4 4 0 0 0 5 5l-9 9a2.1 2.1 0 0 1-3-3z"/></symbol>
+<symbol id="wifi" viewBox="0 0 24 24"><path d="M2 9a15 15 0 0 1 20 0M5 12.5a10 10 0 0 1 14 0M8.5 16a5 5 0 0 1 7 0M12 19.5v.1"/></symbol>
+<symbol id="sl" viewBox="0 0 24 24"><path d="M4 7h10M18 7h2M4 17h2M10 17h10M14 5v4M6 15v4"/></symbol>
+<symbol id="chip" viewBox="0 0 24 24"><rect x="7" y="7" width="10" height="10" rx="2"/><path d="M10 3v4M14 3v4M10 17v4M14 17v4M3 10h4M3 14h4M17 10h4M17 14h4"/></symbol>
+<symbol id="drop" viewBox="0 0 24 24"><path d="M12 3s6 6.5 6 11a6 6 0 0 1-12 0c0-4.5 6-11 6-11z"/></symbol>
+<symbol id="bolt" viewBox="0 0 24 24"><path d="M13 3L5 14h6l-1 7 8-11h-6z"/></symbol>
+<symbol id="box" viewBox="0 0 24 24"><path d="M3 7l9-4 9 4v10l-9 4-9-4zM3 7l9 4 9-4M12 11v10"/></symbol>
+<symbol id="warn" viewBox="0 0 24 24"><path d="M12 4l9 16H3zM12 10v4M12 17v.5"/></symbol>
+<symbol id="lock" viewBox="0 0 24 24"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></symbol>
+<symbol id="trash" viewBox="0 0 24 24"><path d="M4 7h16M9 7V4h6v3M6 7l1 13h10l1-13"/></symbol>
+<symbol id="plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
+<symbol id="sprout" viewBox="0 0 24 24"><path d="M12 21v-9M12 12C12 8 9 6 5 6c0 4 2 6 7 6zM12 14c0-3 2-5 6-5 0 3-2 5-6 5z"/></symbol>
+</svg>
+
+<main>
+<section class="hero" aria-label="Sensor IoT">
+<svg viewBox="0 0 1200 300" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+<defs><linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#AEE0D8"/><stop offset=".75" stop-color="#DCF3EC"/><stop offset="1" stop-color="#F2FBF7"/></linearGradient>
+<symbol id="cl" overflow="visible"><path d="M0 16a10 10 0 0 1 10-10 13 13 0 0 1 25-3 11 11 0 0 1 3 22H9A9 9 0 0 1 0 16z" fill="#fff" opacity=".95"/></symbol>
+<symbol id="pt" overflow="visible"><path d="M-13 0H13L10 18H-10z" fill="#C98B5E"/><rect x="-14" y="-3" width="28" height="5" rx="2" fill="#B87548"/><circle cy="-12" r="11" fill="#2E7D5B"/><circle cx="-4" cy="-14" r="2" fill="#E8B866"/><circle cx="5" cy="-9" r="2" fill="#E8B866"/></symbol></defs>
+<rect width="1200" height="300" fill="url(#sky)"/>
+<circle cx="860" cy="90" r="30" fill="#FFF3C4" opacity=".6"/><circle cx="860" cy="90" r="17" fill="#F6DD8B"/>
+<use href="#cl" transform="translate(150 60) scale(1.2)"/><use href="#cl" transform="translate(470 96) scale(.9)"/><use href="#cl" transform="translate(1000 54) scale(1.1)"/>
+<path d="M0 200Q150 140 300 190T600 176T900 186T1200 168V300H0z" fill="#CBEBDD"/>
+<path d="M0 232Q200 198 400 226T800 220T1200 214V300H0z" fill="#A9DCC6"/>
+<path d="M0 262H1200V300H0z" fill="#8FD3AF"/><path d="M0 272H1200M0 286H1200" stroke="#5EBE97" stroke-width="5" opacity=".5"/>
+<use href="#pt" transform="translate(300 250)"/><use href="#pt" transform="translate(900 250)"/>
+<g transform="translate(620 232)"><path d="M-30 0H30L25 30H-25z" fill="#C98B5E"/><rect x="-32" y="-4" width="64" height="7" rx="3" fill="#B87548"/><circle cy="-16" r="15" fill="#2E7D5B"/><circle cx="-6" cy="-19" r="2.5" fill="#E8B866"/><circle cx="7" cy="-12" r="2.5" fill="#E8B866"/>
+<rect x="24" y="-6" width="9" height="40" rx="2" fill="#174D38"/><rect x="26" y="-2" width="5" height="10" fill="#9ADFC0"/></g>
+<path d="M653 244Q700 270 740 244" fill="none" stroke="#174D38" stroke-width="3" stroke-linecap="round"/>
+<g transform="translate(740 206)"><rect x="8" y="30" width="5" height="26" fill="#C9B49A"/><rect width="64" height="38" rx="8" fill="#fff" stroke="#8FAAA0" stroke-width="2"/><rect x="18" y="9" width="28" height="20" rx="4" fill="#0E3B2E"/><path d="M24 14h16M24 19h16M24 24h10" stroke="#9ADFC0" stroke-width="2"/>
+<g fill="none" stroke="#2E7D5B" stroke-width="3" stroke-linecap="round"><path d="M16 -8Q32 -22 48 -8"/><path d="M23 -2Q32 -10 41 -2"/><circle class="pulse" cx="32" cy="-14" r="22" stroke-width="2"/></g></g>
+</svg>
+<div class="hello">
+  <a class="back" href="dashboardPage.html" aria-label="Kembali">←</a>
+  <div><small>Pilih tanaman, lalu pasang</small><h1>Sensor IoT</h1></div>
+  <span class="live" id="live">ESP32 belum terhubung</span>
+</div>
+</section>
+
+<div class="grid">
+  <div class="steps" id="steps">
+    <button class="stp" type="button" data-p="0" aria-pressed="true"><div class="ico"><svg class="i"><use href="#sprout"/></svg></div><div><small>Langkah 1</small><b>Pilih tanaman</b></div></button>
+    <button class="stp" type="button" data-p="1" aria-pressed="false" disabled><div class="ico"><svg class="i"><use href="#cart"/></svg></div><div><small>Langkah 2</small><b>Belanja</b></div></button>
+    <button class="stp" type="button" data-p="2" aria-pressed="false" disabled><div class="ico"><svg class="i"><use href="#tool"/></svg></div><div><small>Langkah 3</small><b>Pasang</b></div></button>
+    <button class="stp" type="button" data-p="3" aria-pressed="false" disabled><div class="ico"><svg class="i"><use href="#wifi"/></svg></div><div><small>Langkah 4</small><b>Hubungkan</b></div></button>
+    <button class="stp" type="button" data-p="4" aria-pressed="false" disabled><div class="ico"><svg class="i"><use href="#sl"/></svg></div><div><small>Langkah 5</small><b>Atur logika</b></div></button>
+    <button class="stp" type="button" data-p="5" aria-pressed="false"><div class="ico"><svg class="i"><use href="#bolt"/></svg></div><div><small>Langkah 6</small><b>Cara kerja</b></div></button>
+  </div>
+
+  <div class="stk" id="p0">
+    <section class="card">
+      <div class="head"><h2>Pilih Tanaman</h2><span class="lbl" id="pc">0 dipilih</span></div>
+      <p class="sub">Ini tanaman di rumahmu yang belum punya sensor. Pilih yang mau dipasangi dulu, lalu kami tunjukkan apa yang perlu dibeli dan cara pasangnya. Satu ESP32 cukup untuk maksimal 5 tanaman.</p>
+      <div class="pick" id="pick"></div>
+      <button class="btn" type="button" id="go" disabled>Pilih minimal 1 tanaman</button>
+    </section>
+  </div>
+
+  <section class="card" id="p1" hidden>
+    <div class="head"><h2>Daftar Belanja</h2><button class="chip" type="button" data-go="0">Ubah pilihan</button></div>
+    <div class="sel" id="sel1"></div>
+    <p class="sub">Sensor, relay, dan pompa dihitung per tanaman. Sisanya dipakai bersama.</p>
+    <div id="items"></div>
+    <div class="tot"><div><div class="lbl">Perkiraan total belanja</div><div class="big" id="tot">Rp0</div></div><span class="lbl" style="max-width:190px;text-align:right">Estimasi harga marketplace, bisa berbeda. Tandai yang sudah kamu punya.</span></div>
+  </section>
+
+  <section class="card" id="p2" hidden>
+    <h2>Cara Memasang</h2><p class="sub">Sekitar 30 menit, tanpa solder. Tabel pin menyesuaikan tanaman yang kamu pilih.</p>
+    <div class="two">
+      <ol class="how">
+        <li><div><b>Siapkan tempat ESP32</b><span>Taruh ESP32 dan relay di kotak waterproof, di tempat teduh dekat colokan (misalnya di bawah atap teras).</span></div></li>
+        <li><div><b>Sambungkan sensor ke ESP32</b><span>Pakai kabel jumper sesuai tabel pin. Sensor tanah, sensor air, dan sensor suhu masing-masing punya pin sendiri.</span></div></li>
+        <li><div><b>Pasang relay dan pompa</b><span>Pompa disambung lewat relay (kabel + pompa ke terminal COM dan NO). Jangan sambung pompa langsung ke pin ESP32.</span></div></li>
+        <li><div><b>Pasang sensor air di tangki</b><span>Taruh sensor ultrasonik di tutup tangki, menghadap permukaan air. Pompa dan selang masuk ke tangki.</span></div></li>
+        <li><div><b>Tancapkan sensor tanah</b><span>Tancap sampai batas garis, sekitar 5 cm dari batang, hindari akar. Jangan sampai bagian elektroniknya basah. Arahkan ujung selang ke pangkal tanaman.</span></div></li>
+        <li><div><b>Nyalakan dan lanjut ke Hubungkan</b><span>Colok adaptor 5V, lalu buka langkah 4.</span></div></li>
+      </ol>
+      <div>
+        <div class="tbl" id="tbl" role="table" aria-label="Tabel pin"></div>
+        <div class="note"><svg class="i"><use href="#warn"/></svg><span>Pakai daya 5V DC saja dan jauhkan sambungan dari air. Jangan menyentuh listrik 220V. Kalau pompamu butuh 12V, pakai adaptor terpisah lewat relay.</span></div>
+        <div class="note" style="background:var(--soft);color:var(--dm)"><svg class="i" style="color:var(--g)"><use href="#drop"/></svg><span>Nomor pin adalah contoh umum ESP32 DevKit 30 pin. Cek lagi sesuai papan yang kamu beli.</span></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="card" id="p3" hidden>
+    <h2>Hubungkan ESP32</h2><p class="sub">Colok ESP32 ke komputer lewat kabel USB, lalu klik tombol. Tanpa coding.</p>
+    <div class="two">
+      <div>
+        <div class="sel" id="sel3"></div>
+        <label class="f">Nama WiFi rumah<input class="in" id="ssid" placeholder="mis. WiFi-Rumah" autocomplete="off"></label>
+        <label class="f">Kata sandi WiFi<input class="in" id="pw" type="password" placeholder="••••••••" autocomplete="off"></label>
+        <button class="btn" type="button" id="conn"><svg class="i"><use href="#chip"/></svg><span>Hubungkan ESP32</span></button>
+        <p class="msg" id="cmsg">Butuh Chrome atau Edge di komputer. Kalau browser tidak mengizinkan, kamu bisa coba mode simulasi.</p>
+        <button class="btn alt" type="button" id="demo" hidden style="margin-top:10px">Coba mode simulasi</button>
+      </div>
+      <div>
+        <ul class="chk" id="chk"><li>Port USB terbuka</li><li>Membaca info board</li><li>Memasang program Siklus</li><li>Menyambung ke WiFi</li><li>Sensor terdeteksi</li></ul>
+        <div class="rd" id="rd" hidden></div>
+        <p class="msg" id="rmsg" hidden></p>
+      </div>
+    </div>
+  </section>
+
+  <section class="card" id="p4" hidden>
+    <h2>Atur Logika Tanamanmu</h2><p class="sub">Susun aturan seperti kalimat. Angka bawaan sudah disesuaikan tiap tanaman dan bisa kamu ubah sesukamu pakai slider atau ketik langsung.</p>
+    <div class="pc" id="ptabs"></div>
+    <div class="two">
+      <div>
+        <div id="rules"></div>
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px"><button class="btn alt" type="button" id="add"><svg class="i"><use href="#plus"/></svg>Tambah aturan</button><button class="btn alt" type="button" id="rst">Kembalikan bawaan</button></div>
+        <div class="lock" style="margin-top:14px"><svg class="i"><use href="#lock"/></svg>Aturan pengaman: pompa selalu mati kalau air tangki di bawah 10%.</div>
+        <button class="btn" type="button" id="save"><svg class="i"><use href="#bolt"/></svg><span>Simpan ke ESP32</span></button>
+        <button class="btn alt" type="button" data-go="5" style="margin-top:10px">Lanjut: lihat cara kerjanya ›</button>
+      </div>
+      <div class="card sim" style="box-shadow:none;background:var(--bg)">
+        <h2 style="font-size:1rem">Coba aturanmu</h2><p class="sub" style="margin-bottom:10px">Geser untuk melihat apa yang akan terjadi.</p>
+        <div class="row"><span>Tanah</span><input type="range" min="0" max="100" value="35" id="sS"><b id="vS">35%</b></div>
+        <div class="row"><span>Suhu</span><input type="range" min="10" max="60" value="32" id="sU"><b id="vU">32°C</b></div>
+        <div class="row"><span>Tangki</span><input type="range" min="0" max="100" value="60" id="sT"><b id="vT">60%</b></div>
+        <div class="row"><span>Jam</span><input type="range" min="0" max="23" value="7" id="sH"><b id="vH">7</b></div>
+        <ul class="res" id="res"></ul>
+      </div>
+    </div>
+  </section>
+
+  <section class="card" id="p5" hidden>
+    <div class="head"><h2>Sehari di Kebunmu</h2><span class="lbl" id="who"></span></div>
+    <p class="sub">Tanamanmu haus, lalu alat-alatnya kerja bareng. Tonton ceritanya, atau tap tahap mana saja.</p>
+    <div class="pc" id="stabs"></div>
+    <div class="story">
+      <div>
+        <div class="scene">
+        <svg id="sc" viewBox="0 0 400 300" role="img" aria-label="Animasi cara kerja penyiraman otomatis: sensor, ESP32, relay, pompa, dan tanaman">
+          <rect width="400" height="300" fill="#DCF3EC"/><circle cx="48" cy="46" r="22" fill="#F6DD8B"/><path d="M40 42v3M56 42v3M40 54q8 7 16 0" fill="none" stroke="#8A6414" stroke-width="2.5" stroke-linecap="round"/>
+          <path d="M0 230Q90 196 190 228T400 214V300H0z" fill="#BFE6D4"/><path d="M0 270H400V300H0z" fill="#8FD3AF"/>
+          <path class="wire" data-w="1" d="M354 222C390 150 300 108 232 92"/>
+          <path class="wire" data-w="2" d="M232 60Q280 30 326 48"/>
+          <path class="wire" data-w="4" d="M183 108V164"/>
+          <path class="wire" data-w="4" d="M148 190Q90 190 60 240"/>
+          <path d="M70 256H250V140Q250 128 262 128H304V148" fill="none" stroke="#174D38" stroke-width="9" stroke-linejoin="round"/>
+          <path class="water" id="pipe" d="M70 256H250V140Q250 128 262 128H304V148"/>
+          <g class="act" data-a="pump"><rect x="14" y="128" width="66" height="142" rx="12" fill="#fff" stroke="#8FAAA0" stroke-width="2.5"/><rect id="tankw" x="19" y="180" width="56" height="85" rx="8" fill="#9FD8DA"/><rect x="34" y="244" width="40" height="20" rx="6" fill="#174D38"/><text x="54" y="258" text-anchor="middle" font-size="11" fill="#fff">Pompa</text><text x="47" y="148" text-anchor="middle" font-size="13" fill="#0E3B2E">Tangki</text></g>
+          <g class="act" data-a="esp"><path d="M168 56q15-14 30 0M175 63q8-7 16 0" fill="none" stroke="#2E7D5B" stroke-width="3" stroke-linecap="round"/><rect x="134" y="68" width="98" height="42" rx="10" fill="#0E3B2E"/><text x="176" y="95" text-anchor="middle" font-size="16" fill="#fff">ESP32</text><circle id="led" cx="218" cy="89" r="5" fill="#5EBE97"><animate attributeName="opacity" values="1;.2;1" dur="1.2s" repeatCount="indefinite"/></circle></g>
+          <g class="act" data-a="hp"><rect x="326" y="14" width="56" height="94" rx="11" fill="#fff" stroke="#0E3B2E" stroke-width="3"/><path d="M345 20h18" stroke="#0E3B2E" stroke-width="3" stroke-linecap="round"/><text id="hpv" x="354" y="64" text-anchor="middle" font-size="18" fill="#0E3B2E">--</text><text id="hpt" x="354" y="84" text-anchor="middle" font-size="10" fill="#3D5C50">tanah</text></g>
+          <g class="act" data-a="relay"><rect x="148" y="166" width="72" height="48" rx="10" fill="#fff" stroke="#8FAAA0" stroke-width="2.5"/><circle cx="166" cy="190" r="4" fill="#0E3B2E"/><circle cx="202" cy="190" r="4" fill="#0E3B2E"/><path id="lever" d="M166 190H202" stroke="#2E7D5B" stroke-width="5" stroke-linecap="round"/><text x="184" y="209" text-anchor="middle" font-size="11" fill="#0E3B2E">Relay</text></g>
+          <g class="act" data-a="plant"><g id="plant" class="sad"><g class="leaves"><path d="M320 214V160" stroke="#2E7D5B" stroke-width="5" stroke-linecap="round"/><ellipse class="lf l" cx="298" cy="192" rx="22" ry="11"/><ellipse class="lf r" cx="342" cy="180" rx="22" ry="11"/><ellipse class="lf l" cx="299" cy="165" rx="22" ry="11"/><ellipse class="lf r" cx="341" cy="156" rx="22" ry="11"/></g>
+            <path d="M274 214H366L354 270H286z" fill="#C98B5E"/><rect id="soil" x="280" y="207" width="80" height="10" rx="4" fill="#B99A78"/><rect x="270" y="213" width="100" height="10" rx="4" fill="#B87548"/>
+            <circle cx="306" cy="240" r="4" fill="#0E3B2E"/><circle cx="334" cy="240" r="4" fill="#0E3B2E"/><path id="mouth" d="M310 258q10-9 20 0" fill="none" stroke="#0E3B2E" stroke-width="3" stroke-linecap="round"/></g>
+            <rect x="350" y="192" width="9" height="34" rx="3" fill="#0E3B2E"/><rect x="352" y="196" width="5" height="9" fill="#9ADFC0"/></g>
+          <g id="drops" fill="#3FAFC4"><circle class="drop" cx="304" cy="154" r="4"/><circle class="drop" style="animation-delay:.27s" cx="298" cy="154" r="3"/><circle class="drop" style="animation-delay:.54s" cx="310" cy="154" r="3"/></g>
+        </svg>
+        </div>
+        <div class="meter"><span>Basah tanah</span><div class="bar" id="bar"><i></i><em></em></div><b id="mv"></b></div>
+        <div class="track" id="track"><button type="button">Baca</button><button type="button">Kirim</button><button type="button">Cek</button><button type="button">Relay</button><button type="button">Siram</button></div>
+        <div class="ctl"><button class="chip" type="button" id="play">Jeda</button><button class="chip" type="button" id="next">Lanjut ›</button><button class="chip" type="button" id="empty" aria-pressed="false">Gimana kalau tangki kosong?</button></div>
+      </div>
+      <div class="chat"><h3>💬 Grup Chat Kebun</h3><div id="log" aria-live="polite"></div></div>
+    </div>
+  </section>
+</div>
+</main>
+<div class="toast" id="toast" role="status"></div>
+
+<script>
+(() => {
+  const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)];
+  const rp = n => 'Rp' + n.toLocaleString('id-ID');
+  const toast = t => { const e = $('#toast'); e.textContent = t; e.classList.add('show'); clearTimeout(toast.t); toast.t = setTimeout(() => e.classList.remove('show'), 2800); };
+  const P = [
+    {id:'bayam', n:'Bayam', l:'Pot panjang · teras belakang', soil:60},
+    {id:'sawi', n:'Sawi Pakcoy', l:'Polybag · halaman depan', soil:60},
+    {id:'seledri', n:'Seledri', l:'Pot gantung · pagar', soil:55},
+    {id:'stroberi', n:'Stroberi', l:'Pot gantung · teras depan', soil:50},
+    {id:'lidah', n:'Lidah Buaya', l:'Pot tanah liat · halaman samping', soil:25},
+    {id:'bawang', n:'Bawang Daun', l:'Ember bekas · dapur luar', soil:45},
+    {id:'mint', n:'Mint', l:'Pot kecil · jendela dapur', soil:55}
+  ];
+  const by = id => P.find(p => p.id === id);
+  let sel = [], ok = false;
+
+  // navigasi langkah
+  function go(k) {
+    if (k > 0 && k < 5 && !sel.length) return;
+    $$('.stp').forEach(b => b.setAttribute('aria-pressed', b.dataset.p == k));
+    for (let i = 0; i < 6; i++) $('#p' + i).hidden = i !== k;
+    if (k === 5) openStory(); else stopPlay();
+  }
+  $$('.stp').forEach(b => b.addEventListener('click', () => go(+b.dataset.p)));
+  document.addEventListener('click', e => { const b = e.target.closest('[data-go]'); if (b) go(+b.dataset.go); });
+
+  // pilih tanaman
+  $('#pick').innerHTML = P.map(p => '<button class="pk" type="button" data-id="' + p.id + '" aria-pressed="false"><span class="ico"><svg class="i"><use href="#sprout"/></svg></span><span class="t"><b>' + p.n + '<em class="nos" style="font-style:normal">Belum ada sensor</em></b><span>' + p.l + '</span></span><span class="ck"></span></button>').join('');
+  $('#pick').addEventListener('click', e => {
+    const b = e.target.closest('.pk'); if (!b) return; const id = b.dataset.id;
+    if (sel.includes(id)) sel = sel.filter(x => x !== id);
+    else { if (sel.length >= 5) { toast('Satu ESP32 maksimal untuk 5 tanaman'); return; } sel.push(id); }
+    b.setAttribute('aria-pressed', sel.includes(id)); changed();
+  });
+  $('#go').addEventListener('click', () => go(1));
+  function changed() {
+    const n = sel.length;
+    $('#pc').textContent = n + ' dipilih';
+    $('#go').disabled = !n; $('#go').textContent = n ? 'Lanjut ke belanja (' + n + ' tanaman)' : 'Pilih minimal 1 tanaman';
+    $$('.stp').forEach(b => { if (b.dataset.p > 0 && b.dataset.p < 5) b.disabled = !n; });
+    const chips = sel.map(id => '<span>' + by(id).n + '</span>').join('');
+    $('#sel1').innerHTML = chips; $('#sel3').innerHTML = chips;
+    shop(); wiring(); tabs();
+  }
+
+  // belanja
+  const I = [
+    {n:'ESP32 DevKit (30 pin)', w:'Otak sistem, ada WiFi bawaan', p:65000, ic:'chip'},
+    {n:'Sensor kelembapan tanah kapasitif', w:'Ukur basah tanah, anti karat', p:20000, ic:'drop', per:1},
+    {n:'Relay 1 channel 5V', w:'Saklar listrik untuk pompa', p:12000, ic:'bolt', per:1},
+    {n:'Pompa air mini 5V', w:'Menyiram tanaman dari tangki', p:25000, ic:'drop', per:1},
+    {n:'Selang silikon 5 mm (1 m)', w:'Alirkan air dari pompa ke pot', p:8000, ic:'tool', per:1},
+    {n:'Sensor suhu & kelembapan udara DHT22', w:'Dipakai untuk aturan berbasis suhu', p:30000, ic:'drop'},
+    {n:'Sensor level air ultrasonik waterproof', w:'Baca sisa air tangki dalam persen. Pilih yang 3.3V–5V', p:65000, ic:'drop'},
+    {n:'Adaptor 5V 2A', w:'Sumber daya (bisa power bank). Lebih dari 2 tanaman, pilih 3A', p:30000, ic:'bolt'},
+    {n:'Kabel jumper + breadboard mini', w:'Penyambung antar komponen, tanpa solder', p:20000, ic:'tool'},
+    {n:'Kotak waterproof IP65', w:'Lindungi ESP32 dari hujan dan cipratan', p:35000, ic:'box', opt:1}
+  ];
+  I.forEach(x => x.have = false);
+  function shop() {
+    const n = sel.length || 1;
+    $('#items').innerHTML = I.map((x, k) => { const q = x.per ? n : 1;
+      return '<div class="it' + (x.have ? ' have' : '') + '"><div class="ico"><svg class="i"><use href="#' + x.ic + '"/></svg></div><div class="t"><b>' + x.n + (x.opt ? '<em class="opt" style="font-style:normal">disarankan</em>' : '') + '</b><span>' + x.w + '</span></div><div class="pr"><b>' + q + '× · ' + rp(x.p * q) + '</b><button type="button" data-k="' + k + '" aria-pressed="' + x.have + '">Sudah punya</button></div></div>'; }).join('');
+    $('#tot').textContent = rp(I.reduce((a, x) => a + (x.have ? 0 : x.p * (x.per ? n : 1)), 0));
+  }
+  $('#items').addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return; I[b.dataset.k].have = !I[b.dataset.k].have; shop(); });
+
+  // tabel pin
+  const SP = [34, 35, 32, 33, 36], RL = [26, 25, 27, 14, 13];
+  function wiring() {
+    const rows = [['Komponen', 'Pin alat', 'Pin ESP32']].concat(
+      sel.flatMap((id, i) => [['Sensor tanah · ' + by(id).n, 'AOUT', 'GPIO' + SP[i]], ['Relay · ' + by(id).n, 'IN', 'GPIO' + RL[i]]]),
+      [['Semua sensor tanah', 'VCC / GND', '3V3 / GND'], ['Semua relay', 'VCC / GND', 'VIN / GND'], ['Sensor air tangki', 'TRIG / ECHO', 'GPIO5 / GPIO18'], ['Sensor suhu DHT22', 'DATA', 'GPIO4'], ['Sensor suhu DHT22', 'VCC / GND', '3V3 / GND']]);
+    $('#tbl').innerHTML = rows.map((r, i) => '<div>' + r.map((c, j) => i && j ? '<span><code>' + c + '</code></span>' : '<span>' + c + '</span>').join('') + '</div>').join('');
+  }
+
+  // hubungkan
+  let tmr;
+  const steps = $$('#chk li');
+  const live = on => { const e = $('#live'); e.classList.toggle('on', on); e.textContent = on ? 'ESP32 terhubung' : 'ESP32 belum terhubung'; };
+  function run(sim) {
+    steps.forEach(li => li.classList.remove('on'));
+    $('#conn').disabled = true; $('#demo').hidden = true;
+    $('#cmsg').textContent = sim ? 'Mode simulasi: langkah di bawah hanya contoh, belum ada alat sungguhan.' : 'Port terbuka, sedang menyiapkan…';
+    steps.forEach((li, k) => setTimeout(() => {
+      li.classList.add('on');
+      if (k === steps.length - 1) {
+        ok = true; live(true);
+        $('#rd').hidden = false; $('#rmsg').hidden = false;
+        $('#rd').innerHTML = sel.map(id => '<div><div class="lbl">Tanah · ' + by(id).n + '</div><div class="val" data-r="s">-</div></div>').join('') + '<div><div class="lbl">Air di tangki</div><div class="val" data-r="t">-</div></div><div><div class="lbl">Suhu</div><div class="val" data-r="u">-</div></div>';
+        $('#rmsg').textContent = 'Pembacaan di atas hanya contoh. Pemasangan program sungguhan butuh layanan Siklus di sisi server.';
+        $('#conn span').textContent = 'Terhubung'; $('#cmsg').textContent = 'ESP32 siap memantau ' + sel.length + ' tanaman.';
+        const upd = () => { $$('[data-r=s]').forEach(e => e.textContent = (30 + Math.round(Math.random() * 40)) + '%'); $('[data-r=t]').textContent = (55 + Math.round(Math.random() * 10)) + '%'; $('[data-r=u]').textContent = (28 + Math.round(Math.random() * 6)) + '°C'; };
+        upd(); clearInterval(tmr); tmr = setInterval(upd, 3000); toast('ESP32 terhubung');
+      }
+    }, 700 * (k + 1)));
+  }
+  $('#conn').addEventListener('click', async () => {
+    try {
+      if (!('serial' in navigator)) throw new Error('nosupport');
+      const port = await navigator.serial.requestPort(); await port.open({baudRate:115200}); run(false);
+    } catch (e) {
+      if (e && e.name === 'NotFoundError') { $('#cmsg').textContent = 'Tidak ada port yang dipilih. Coba lagi setelah ESP32 dicolok.'; return; }
+      $('#cmsg').textContent = 'Browser ini tidak mengizinkan akses USB dari halaman ini. Coba buka di Chrome/Edge komputer, atau pakai mode simulasi.'; $('#demo').hidden = false;
+    }
+  });
+  $('#demo').addEventListener('click', () => run(true));
+
+  // logika
+  const RG = {soil:[0, 100], temp:[10, 60], tank:[0, 100], hour:[0, 23]}, DF = {soil:40, temp:45, tank:20, hour:18};
+  const S = {soil:['Kelembapan tanah', '%'], temp:['Suhu', '°C'], tank:['Air di tangki', '%'], hour:['Jam', ' jam']};
+  const A = {water:'Siram', notif:'Kirim notifikasi', stop:'Hentikan penyiraman'};
+  const defs = p => [{on:true, s:'soil', op:'<', v:p.soil, dv:p.soil, a:'water', d:20}, {on:true, s:'temp', op:'>', v:45, dv:45, a:'water', d:10}, {on:true, s:'tank', op:'<', v:20, dv:20, a:'notif', d:0}];
+  const RP = {}; let cur = null;
+  const opt = (o, c) => Object.entries(o).map(([k, v]) => '<option value="' + k + '"' + (k === c ? ' selected' : '') + '>' + (Array.isArray(v) ? v[0] : v) + '</option>').join('');
+  const badge = r => r.v === r.dv ? 'Bawaan sistem: ' + r.dv + S[r.s][1] : 'Diubah dari ' + r.dv + S[r.s][1] + ' · <button type="button" data-rs>Kembalikan</button>';
+  const cond = r => S[r.s][0].toLowerCase() + (r.op === '<' ? ' kurang dari ' : ' lebih dari ') + r.v + S[r.s][1];
+  function tabs() {
+    sel.forEach(id => { if (!RP[id]) RP[id] = defs(by(id)); });
+    if (!sel.includes(cur)) cur = sel[0] || null;
+    $('#ptabs').innerHTML = sel.map(id => '<button class="chip" type="button" data-pt="' + id + '" aria-pressed="' + (id === cur) + '">' + by(id).n + '</button>').join('');
+    rules();
+  }
+  $('#ptabs').addEventListener('click', e => { const b = e.target.closest('[data-pt]'); if (b) { cur = b.dataset.pt; tabs(); } });
+  function rules() {
+    const R = cur ? RP[cur] : [];
+    $('#rules').innerHTML = R.map((r, k) => { const [lo, hi] = RG[r.s];
+      return '<div class="rule' + (r.on ? '' : ' off') + '" data-k="' + k + '"><div class="rr"><label class="sw"><input type="checkbox" data-f="on"' + (r.on ? ' checked' : '') + ' aria-label="Aktifkan aturan"></label><span class="w">Jika</span><select data-f="s">' + opt(S, r.s) + '</select><select data-f="op"><option value="<"' + (r.op === '<' ? ' selected' : '') + '>kurang dari</option><option value=">"' + (r.op === '>' ? ' selected' : '') + '>lebih dari</option></select><input type="number" data-f="v" value="' + r.v + '" min="' + lo + '" max="' + hi + '" aria-label="Angka batas"><span class="u">' + S[r.s][1] + '</span><span class="w">Maka</span><select data-f="a">' + opt(A, r.a) + '</select><span' + (r.a === 'water' ? '' : ' hidden') + '><input type="number" data-f="d" value="' + r.d + '" min="1" max="300" aria-label="Durasi detik"> <span class="u">detik</span></span><button class="x" type="button" data-x aria-label="Hapus aturan"><svg class="i" style="width:16px;height:16px"><use href="#trash"/></svg></button></div><div class="sl"><span class="u">' + lo + '</span><input type="range" data-f="v" min="' + lo + '" max="' + hi + '" value="' + r.v + '" aria-label="Geser angka batas"><span class="u">' + hi + '</span><span class="dfl' + (r.v === r.dv ? '' : ' ch') + '">' + badge(r) + '</span></div></div>'; }).join('') || '<p class="msg">Belum ada aturan. Tambah satu.</p>';
+    sim();
+  }
+  $('#rules').addEventListener('input', e => {
+    const row = e.target.closest('.rule'), f = e.target.dataset.f; if (!row || !f) return;
+    const r = RP[cur][row.dataset.k];
+    if (f === 'on') { r.on = e.target.checked; rules(); return; }
+    if (f === 's') { r.s = e.target.value; r.v = r.dv = DF[r.s]; rules(); return; }
+    if (f === 'a') { r.a = e.target.value; rules(); return; }
+    if (f === 'op') { r.op = e.target.value; sim(); return; }
+    let x = +e.target.value; if (f === 'v') { const [lo, hi] = RG[r.s]; x = Math.min(hi, Math.max(lo, x)); r.v = x; $$('[data-f=v]', row).forEach(i => { if (i !== e.target) i.value = x; }); const d = $('.dfl', row); d.innerHTML = badge(r); d.classList.toggle('ch', r.v !== r.dv); } else r.d = x;
+    sim();
+  });
+  $('#rules').addEventListener('click', e => {
+    const row = e.target.closest('.rule'); if (!row) return; const r = RP[cur][row.dataset.k];
+    if (e.target.closest('[data-x]')) { RP[cur].splice(+row.dataset.k, 1); rules(); }
+    else if (e.target.closest('[data-rs]')) { r.v = r.dv; rules(); }
+  });
+  $('#add').onclick = () => { if (!cur) return; RP[cur].push({on:true, s:'soil', op:'<', v:40, dv:40, a:'water', d:20}); rules(); };
+  $('#rst').onclick = () => { if (!cur) return; RP[cur] = defs(by(cur)); rules(); toast('Angka dikembalikan ke bawaan'); };
+  function sim() {
+    const v = {soil:+$('#sS').value, temp:+$('#sU').value, tank:+$('#sT').value, hour:+$('#sH').value};
+    $('#vS').textContent = v.soil + '%'; $('#vU').textContent = v.temp + '°C'; $('#vT').textContent = v.tank + '%'; $('#vH').textContent = v.hour;
+    const out = [];
+    (cur ? RP[cur] : []).filter(r => r.on && (r.op === '<' ? v[r.s] < r.v : v[r.s] > r.v)).forEach(r => {
+      if (r.a === 'water') out.push(v.tank < 10 ? ['w', 'Penyiraman ditahan: air tangki di bawah 10%'] : ['', 'Menyiram ' + r.d + ' detik (karena ' + cond(r) + ')']);
+      else if (r.a === 'notif') out.push(['', 'Kirim notifikasi: ' + cond(r)]);
+      else out.push(['', 'Penyiraman dihentikan (karena ' + cond(r) + ')']);
+    });
+    $('#res').innerHTML = out.length ? out.map(o => '<li class="' + o[0] + '">' + o[1] + '</li>').join('') : '<li class="n">Tidak ada aturan yang terpicu. Tanaman dibiarkan.</li>';
+  }
+  ['#sS', '#sU', '#sT', '#sH'].forEach(s => $(s).addEventListener('input', sim));
+  $('#save').addEventListener('click', () => {
+    if (!ok) { toast('Hubungkan ESP32 dulu di langkah 4'); return; }
+    toast(sel.reduce((a, id) => a + RP[id].filter(r => r.on).length, 0) + ' aturan dikirim ke ESP32 (simulasi)');
+  });
+
+  // cerita cara kerja
+  let st = 0, pt, playing = false, kosong = false, sid = null, C;
+  const still = matchMedia('(prefers-reduced-motion:reduce)').matches;
+  function ctx() {
+    if (!sel.includes(sid)) sid = sel[0] || null;
+    const p = sid ? by(sid) : null;
+    const r = sid && (RP[sid] || []).find(r => r.on && r.s === 'soil' && r.op === '<' && r.a === 'water' && r.v >= 5);
+    const t = r ? r.v : p ? p.soil : 40;
+    return {n: p ? p.n : 'Tanaman', t, d: r ? r.d : 20, dry: Math.max(0, t - 12), wet: Math.min(100, t + 18)};
+  }
+  function lines(k) {
+    const {n, t, d, dry, wet} = C;
+    const a = [
+      ['🌡️', 'Sensor tanah', 'Lapor! Tanah ' + n + ' tinggal ' + dry + '%. Kering nih.'],
+      ['🧠', 'ESP32', 'Diterima. Aku kirim angkanya ke HP kamu lewat WiFi rumah.'],
+      ['🧠', 'ESP32', 'Cek aturan: "kalau tanah kurang dari ' + t + '%, siram ' + d + ' detik". ' + dry + '% itu di bawah ' + t + '%. Kena!']
+    ];
+    if (kosong) a.push(['🧠', 'ESP32', 'Tunggu, tangki di bawah 10%. Pompa aku tahan biar nggak jalan kering.', 1], ['📱', 'HP kamu', 'Ting! Air tangki hampir habis, isi dulu ya.', 1]);
+    else a.push(['⚡', 'Relay', 'Klik! Saklar nyambung, pompa jalan. ESP32 tetap aman dari arus besar.'], ['🌱', n, 'Glek glek… seger! Tanahku sekarang ' + wet + '%. Makasih ya.']);
+    return a[k - 1];
+  }
+  function bubble(k) {
+    const [ic, who, txt, w] = lines(k);
+    $('#log').insertAdjacentHTML('beforeend', '<div class="bub' + (w ? ' w' : '') + '"><i>' + ic + '</i><div><b>' + who + '</b>' + txt + '</div></div>');
+  }
+  function stage(k) {
+    st = k;
+    $('#log').innerHTML = ''; for (let i = 1; i <= k; i++) bubble(i);
+    $('#log').scrollTop = $('#log').scrollHeight;
+    const pour = k === 5 && !kosong, val = pour ? C.wet : C.dry;
+    const focus = [[], ['plant'], ['esp', 'hp'], ['esp'], kosong ? ['esp', 'pump'] : ['relay', 'pump'], kosong ? ['hp'] : ['pump', 'plant']][k];
+    $$('#sc .act').forEach(e => e.classList.toggle('dim', k > 0 && !focus.includes(e.dataset.a)));
+    $$('#sc .wire').forEach(e => e.classList.toggle('on', +e.dataset.w === k && !(kosong && k === 4)));
+    $('#pipe').classList.toggle('on', pour); $('#drops').classList.toggle('pour', pour);
+    $('#lever').classList.toggle('on', !kosong && k >= 4);
+    $('#plant').classList.toggle('sad', !pour);
+    $('#mouth').setAttribute('d', pour ? 'M310 252q10 11 20 0' : 'M310 258q10-9 20 0');
+    $('#soil').style.fill = pour ? '#5A3D28' : '#B99A78';
+    $('#tankw').setAttribute('y', kosong ? 257 : pour ? 200 : 180); $('#tankw').setAttribute('height', kosong ? 8 : pour ? 65 : 85);
+    $('#hpv').textContent = k < 2 ? '--' : kosong && k === 5 ? '⚠️' : val + '%';
+    $('#hpt').textContent = kosong && k === 5 ? 'isi air!' : 'tanah';
+    $('#bar i').style.width = val + '%'; $('#bar').classList.toggle('dry', val < C.t); $('#bar em').style.left = C.t + '%'; $('#mv').textContent = val + '%';
+    $$('#track button').forEach((b, i) => { b.classList.toggle('done', i < k); b.setAttribute('aria-current', i === k - 1 ? 'step' : 'false'); });
+  }
+  function stopPlay() { clearTimeout(pt); playing = false; $('#play').textContent = 'Putar'; }
+  function startPlay() {
+    clearTimeout(pt); playing = true; $('#play').textContent = 'Jeda';
+    const tick = () => { stage(st >= 5 ? 0 : st + 1); pt = setTimeout(tick, st === 5 ? 5000 : st === 0 ? 1200 : 2800); };
+    pt = setTimeout(tick, st ? 2800 : 900);
+  }
+  function openStory() {
+    stopPlay(); C = ctx();
+    $('#stabs').innerHTML = sel.length > 1 ? sel.map(id => '<button class="chip" type="button" data-s="' + id + '" aria-pressed="' + (id === sid) + '">' + by(id).n + '</button>').join('') : '';
+    $('#who').textContent = sid ? C.n + ' · batas ' + C.t + '%' : 'Contoh · batas ' + C.t + '%';
+    stage(0); if (still) stage(1); else startPlay();
+  }
+  $('#stabs').addEventListener('click', e => { const b = e.target.closest('[data-s]'); if (b) { sid = b.dataset.s; openStory(); } });
+  $('#play').addEventListener('click', () => playing ? stopPlay() : startPlay());
+  $('#next').addEventListener('click', () => { stopPlay(); stage(st >= 5 ? 1 : st + 1); });
+  $('#track').addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return; stopPlay(); stage($$('#track button').indexOf(b) + 1); });
+  $('#empty').addEventListener('click', () => { kosong = !kosong; $('#empty').setAttribute('aria-pressed', kosong); openStory(); });
+  changed();
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,248 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Cuaca — Siklus</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root{--g:#2E7D5B;--soft:#D6F7E8;--d:#0E3B2E;--dm:#174D38;--mint:#5EBE97;--bg:#F2FBF7;--ink:#071D16;--muted:#3D5C50;--bd:#CBEFDD;--fd:'Plus Jakarta Sans',system-ui,sans-serif;--fb:'Inter',system-ui,sans-serif}
+    *{box-sizing:border-box}
+    html{overflow-x:clip}
+    body{margin:0;overflow-x:clip;font:400 1rem/1.5 var(--fb);color:var(--ink);-webkit-font-smoothing:antialiased;background:radial-gradient(rgba(46,125,91,.14) 1.3px,transparent 1.4px) 0 0/24px 24px,var(--bg)}
+    button{font:inherit;color:inherit;cursor:pointer}
+    h1,h2,h3,p{margin:0}
+    :focus-visible{outline:3px solid var(--mint);outline-offset:2px}
+    .i{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round;flex:none}
+    .app{display:block}
+
+    /* sidebar (desktop) */
+    .side{display:none}
+    .logo{display:flex;align-items:center;gap:10px;font:800 1.45rem var(--fd);letter-spacing:-.03em;color:var(--d)}
+    .logo svg{width:30px;height:23px;fill:var(--g)}
+    .nav a{display:flex;align-items:center;gap:12px;padding:12px 16px;border-radius:16px;color:var(--muted);font:600 .96rem var(--fd);text-decoration:none;transition:background .25s,color .25s}
+    .nav a:hover{background:var(--soft);color:var(--d)}
+    .nav a[aria-current]{background:var(--g);color:#fff;box-shadow:0 8px 20px rgba(46,125,91,.25)}
+
+    main{padding:0 0 110px}
+    /* hero */
+    .hero{position:relative;height:330px;border-radius:0 0 32px 32px;overflow:hidden;background:#AEE0D8}
+    .hero>svg{position:absolute;inset:0;width:100%;height:100%}
+    .hello{position:absolute;left:18px;right:18px;top:calc(env(safe-area-inset-top,0px) + 16px);display:flex;align-items:center;gap:12px}
+    .av{width:48px;height:48px;border-radius:50%;background:var(--g);color:#fff;display:grid;place-items:center;font:800 1.1rem var(--fd);border:3px solid #fff;box-shadow:0 6px 16px rgba(14,59,46,.15);flex:none}
+    .hello small{display:block;color:#174D38;font-size:.85rem}
+    .farm{display:flex;align-items:center;gap:6px;border:0;background:none;padding:0;font:800 1.2rem var(--fd);color:#0E3B2E;letter-spacing:-.02em}
+    .farm .i{width:18px;height:18px}
+    .bell{margin-left:auto;position:relative;width:46px;height:46px;border-radius:50%;border:0;background:#fff;color:var(--d);display:grid;place-items:center;box-shadow:0 6px 16px rgba(14,59,46,.12)}
+    .bell b{position:absolute;top:10px;right:11px;width:9px;height:9px;border-radius:50%;background:var(--g);border:2px solid #fff}
+
+    .grid{display:grid;grid-template-columns:repeat(12,1fr);gap:16px;padding:0 16px;margin-top:-34px;position:relative}
+    .card{background:#fff;border:1px solid var(--bd);border-radius:24px;padding:18px;box-shadow:0 14px 34px rgba(14,59,46,.07)}
+    .card h2,.sec{font:800 1.12rem var(--fd);letter-spacing:-.02em;color:var(--d)}
+    .head{display:flex;justify-content:space-between;align-items:center;margin-bottom:14px}
+    .head a{color:var(--g);font:700 .86rem var(--fd);text-decoration:none;display:flex;align-items:center;gap:2px}
+    .head .i{width:16px;height:16px}
+    .span6{grid-column:span 6}.span12{grid-column:span 12}
+
+    .health{display:flex;align-items:center;gap:12px}
+    .ring{position:relative;width:62px;height:62px;flex:none}
+    .ring svg{width:100%;height:100%;transform:rotate(-90deg)}
+    .ring b{position:absolute;inset:0;display:grid;place-items:center;font:800 .95rem var(--fd);color:var(--d)}
+    .lbl{font-size:.78rem;color:var(--muted)}
+    .val{font:800 1.18rem var(--fd);color:var(--d);letter-spacing:-.02em}
+    .ok{display:flex;align-items:center;gap:6px;font-size:.78rem;color:var(--g);font-weight:600}
+    .ok::before{content:"";width:7px;height:7px;border-radius:50%;background:var(--mint)}
+    .wx{display:flex;gap:10px;align-items:center}
+    .wx .i{width:40px;height:40px;color:var(--mint)}
+    .wx small{display:flex;gap:10px;font-size:.78rem;color:var(--muted);margin-top:4px}
+
+    .chart{display:none}
+    .chart svg{width:100%;height:auto;display:block}
+    .chart .ax{display:flex;justify-content:space-between;font-size:.72rem;color:var(--muted);margin-top:4px}
+
+    .sec{grid-column:span 12;margin-top:8px}
+    .stats{grid-column:span 12;display:grid;grid-template-columns:1fr 1fr;gap:14px}
+    .stat{position:relative;padding:16px;border-radius:22px;background:#fff;border:1px solid var(--bd);box-shadow:0 10px 26px rgba(14,59,46,.06);transition:transform .3s,box-shadow .3s}
+    .stat:hover{transform:translateY(-4px);box-shadow:0 18px 34px rgba(14,59,46,.12)}
+    .ico{width:44px;height:44px;border-radius:14px;background:var(--soft);color:var(--g);display:grid;place-items:center}
+    .stat .go{position:absolute;top:16px;right:16px;width:30px;height:30px;border-radius:50%;background:var(--bg);color:var(--muted);display:grid;place-items:center}
+    .stat .go .i{width:14px;height:14px}
+    .stat b{display:block;margin-top:14px;font:800 1.8rem/1 var(--fd);color:var(--d);letter-spacing:-.03em}
+    .stat span{font-size:.88rem;color:var(--muted)}
+
+    .qa{display:grid;grid-template-columns:repeat(4,1fr);gap:16px 6px}
+    .qa a{display:flex;flex-direction:column;align-items:center;gap:8px;text-decoration:none;color:var(--ink);font-size:.78rem;font-weight:500;text-align:center;position:relative}
+    .qa .ico{width:56px;height:56px;border-radius:18px;position:relative;transition:transform .3s,background .3s,color .3s}
+    .qa a:hover .ico{transform:translateY(-4px) scale(1.05);background:var(--g);color:#fff}
+    .qa .bd{position:absolute;top:-6px;right:-6px;min-width:20px;height:20px;padding:0 5px;border-radius:999px;background:var(--d);color:#fff;font:700 .68rem/20px var(--fd);text-align:center}
+
+    .prog{height:7px;border-radius:7px;background:var(--soft);overflow:hidden;width:90px}
+    .prog i{display:block;height:100%;width:0;background:var(--g);border-radius:7px;transition:width .5s cubic-bezier(.2,.8,.2,1)}
+    .tasks{list-style:none;margin:0;padding:0}
+    .tasks li{border-top:1px solid var(--bd)}
+    .tasks li:first-child{border:0}
+    .tasks label{display:flex;align-items:center;gap:12px;padding:13px 0;cursor:pointer}
+    .tasks input{appearance:none;width:28px;height:28px;flex:none;border-radius:50%;border:2px solid var(--bd);display:grid;place-content:center;cursor:pointer;transition:.25s;margin:0}
+    .tasks input::after{content:"";width:12px;height:7px;border:solid #fff;border-width:0 0 2.5px 2.5px;transform:rotate(-45deg) scale(0);margin-top:-2px;transition:transform .25s}
+    .tasks input:checked{background:var(--g);border-color:var(--g)}
+    .tasks input:checked::after{transform:rotate(-45deg) scale(1)}
+    .tasks .t{flex:1;font-weight:600;font-size:.93rem;transition:color .25s}
+    .tasks input:checked~.t{color:#8DAA9C;text-decoration:line-through}
+    .tasks time{font-size:.8rem;color:var(--muted)}
+    .tasks .i{width:18px;height:18px;color:var(--g)}
+
+    .fields{grid-column:span 12;display:flex;gap:14px;overflow-x:auto;scroll-snap-type:x mandatory;padding:2px 2px 14px;margin:0 -16px;padding-inline:16px;scrollbar-width:none}
+    .fields::-webkit-scrollbar{display:none}
+    .fld{flex:0 0 74%;max-width:300px;scroll-snap-align:start;background:#fff;border:1px solid var(--bd);border-radius:24px;overflow:hidden;box-shadow:0 12px 28px rgba(14,59,46,.07);transition:transform .3s,box-shadow .3s}
+    .fld:hover{transform:translateY(-5px);box-shadow:0 20px 38px rgba(14,59,46,.13)}
+    .fld .pic{position:relative;height:130px}
+    .fld .pic svg{width:100%;height:100%;display:block}
+    .fld .pill{position:absolute;top:12px;right:12px;padding:5px 12px;border-radius:999px;background:#fff;font:800 .82rem var(--fd);color:var(--d);box-shadow:0 4px 12px rgba(14,59,46,.12)}
+    .fld div.in{padding:14px 16px 16px}
+    .fld h3{font:700 1rem var(--fd);color:var(--d)}
+    .fld p{font-size:.82rem;color:var(--muted)}
+
+    /* tab bawah (mobile) */
+    .tabs{position:fixed;left:0;right:0;bottom:0;z-index:30;display:grid;grid-template-columns:repeat(5,1fr);padding:8px 8px calc(env(safe-area-inset-bottom,0px) + 8px);background:rgba(255,255,255,.95);backdrop-filter:blur(14px);border-top:1px solid var(--bd);border-radius:24px 24px 0 0;box-shadow:0 -10px 30px rgba(14,59,46,.08)}
+    .tabs a{display:flex;flex-direction:column;align-items:center;gap:3px;padding:6px 0;color:#7A9A8B;font:600 .7rem var(--fd);text-decoration:none;transition:color .25s}
+    .tabs a[aria-current]{color:var(--g)}
+    .tabs a[aria-current] .i{stroke-width:2.4;transform:translateY(-2px)}
+
+    .more{display:none}
+    @media(max-width:699px){.wide{display:none}}
+    @media(min-width:700px){
+      .grid{padding:0 28px}
+      .stats{grid-template-columns:repeat(4,1fr)}
+      .qa-c{grid-column:span 7}.tk-c{grid-column:span 5}
+      .fields{display:grid;grid-template-columns:repeat(3,1fr);overflow:visible;margin:0;padding:0}
+      .fld{max-width:none}
+      .chart{display:block;grid-column:span 12}
+      .span6{grid-column:span 6}
+    }
+    @media(min-width:1024px){
+      .app{display:grid;grid-template-columns:260px minmax(0,1fr)}
+      .side{display:flex;flex-direction:column;gap:28px;position:sticky;top:0;height:100dvh;padding:28px 20px;background:#fff;border-right:1px solid var(--bd)}
+      .nav{display:grid;gap:6px}
+      .promo{margin-top:auto;padding:18px;border-radius:22px;color:#fff;background:linear-gradient(160deg,var(--d),var(--dm))}
+      .promo b{display:block;font:800 1rem var(--fd);margin-bottom:4px}
+      .promo p{font-size:.84rem;color:#D6F7E8;margin-bottom:14px}
+      .promo a{display:inline-block;padding:9px 16px;border-radius:999px;background:#fff;color:var(--d);font:700 .84rem var(--fd);text-decoration:none}
+      main{padding:24px 32px 48px}
+      .hero{height:300px;border-radius:32px}
+      .hello{left:30px;right:30px;top:28px}
+      .grid{padding:0;margin-top:20px}
+      .span6{grid-column:span 4}
+      .chart{grid-column:span 4}
+      .health,.wx{flex-wrap:wrap;align-content:space-between}
+      .more{display:grid;width:100%;border-top:1px solid var(--bd);padding-top:14px;font-size:.8rem;color:var(--muted)}
+      .tabs{display:none}
+    }
+    .bars{gap:10px}.bars div{display:grid;grid-template-columns:80px 1fr 34px;gap:8px;align-items:center}
+    .bars i{height:7px;border-radius:7px;background:var(--soft);overflow:hidden}.bars b{display:block;height:100%;background:var(--g)}.bars em{font-style:normal;text-align:right}
+    .days{grid-template-columns:repeat(4,1fr);text-align:center}.days div{display:grid;justify-items:center;gap:6px}.wx .days .i{width:22px;height:22px}.days b{color:var(--d)}
+    @media(min-width:1400px){.grid{gap:20px}}
+    @media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+  </style>
+<style>
+.tabs{overflow:visible}
+.tabs a.scan{color:var(--g);justify-content:flex-end;padding-top:0;position:relative}
+.tabs a.scan span{position:absolute;bottom:22px;display:grid;place-items:center;width:60px;height:60px;border-radius:50%;background:var(--g);color:#fff;border:5px solid #fff;box-sizing:border-box;box-shadow:0 8px 20px rgba(46,125,91,.35);transition:transform .2s}
+.tabs a.scan:active span{transform:scale(.93)}
+.tabs a.scan span .i{width:28px;height:28px;transform:none}
+</style>
+<style>
+.cw{max-width:1080px;margin:auto;padding:18px 16px 130px;color:var(--d)}.cw *{box-sizing:border-box}.cw h1{margin:0;font-size:1.55rem;letter-spacing:-.02em}.cw p{margin:3px 0;font-size:.82rem;color:var(--muted)}.cw header{display:flex;gap:12px;align-items:center}.cw header a{flex:none;width:46px;height:46px;border-radius:50%;background:#fff;box-shadow:0 6px 16px rgba(14,59,46,.12);display:grid;place-items:center;text-decoration:none;color:var(--d);font-size:1.2rem}.cw h2{font-size:1.02rem;margin:0 0 10px}.cw-h{margin:22px 0 10px!important}
+.cw-badge{display:inline-block;border-radius:99px;padding:3px 10px;font-size:.7rem;font-weight:700;background:var(--soft);color:var(--g);margin-left:4px}.cw-badge.demo{background:#FBF3DC;color:#8A6D2F}.cw-badge:empty{display:none}
+.cw-grid{display:grid;gap:14px;grid-template-columns:minmax(0,1fr);margin-top:16px}@media(min-width:1024px){.cw-grid{grid-template-columns:minmax(0,6fr) minmax(0,5fr);align-items:start}}
+.cw-hero{display:grid;grid-template-columns:1fr auto;align-items:center;gap:8px;color:#fff;border-radius:28px;padding:22px;background:linear-gradient(135deg,#0E3B2E,#2E7D5B);position:relative;overflow:hidden}.cw-hero::after{content:"";position:absolute;right:-60px;top:-70px;width:230px;height:230px;border-radius:50%;background:#ffffff12}.cw-hero>*{position:relative;z-index:1}.cw-hero small{color:#CDEFE0;display:block}.cw-hero b{display:block;font-size:1.1rem;margin:2px 0}.cw-3 b{font-size:1rem!important;margin:0!important}.cw-t{font-size:4.2rem;font-weight:800;letter-spacing:-.04em;line-height:1}.cw-big svg{filter:drop-shadow(0 6px 14px #0004)}
+.cw-3{grid-column:1/-1;display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:10px}.cw-3 div{background:#ffffff1f;border-radius:16px;padding:10px;font-size:.7rem}.cw-3 b{display:block;font-size:1rem}.cw-3.dark div{background:var(--soft);color:var(--muted)}.cw-3.dark b{color:var(--d)}
+.cw-strip{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:6px;margin-top:12px}.cw .cw-strip button{display:grid;justify-items:center;gap:3px;border:2px solid transparent;background:#fff;border-radius:18px;padding:10px 2px;font-family:inherit;color:var(--d);box-shadow:0 4px 14px #0e3b2e0d;cursor:pointer}.cw .cw-strip [aria-pressed=true]{border-color:var(--g);background:var(--soft)}.cw-strip span{font-size:.68rem;font-weight:700}.cw-strip b{font-size:.9rem}.cw-strip small{color:var(--muted);font-size:.72rem}.cw-strip em{font-style:normal;font-size:.66rem;color:#4F9FB0;font-weight:700}
+.cw-card{background:#fff;border-radius:24px;padding:18px;box-shadow:0 6px 24px #0e3b2e0f;margin-bottom:14px}.cw-card svg{width:100%;display:block}.cw-ax{display:flex;font-size:.7rem;color:var(--muted)}.cw-ax span{flex:1;text-align:center}.cw-note{font-size:.72rem!important;display:flex;gap:6px;align-items:center;flex-wrap:wrap}.cw-note i{display:inline-block;width:10px;height:10px;border-radius:50%}
+.cw-bars{display:flex;gap:8px;align-items:flex-end;height:100px}.cw-bars div{flex:1;height:100%;display:flex;align-items:flex-end;background:var(--soft);border-radius:10px;overflow:hidden}.cw-bars i{display:block;width:100%;background:#4F9FB0;border-radius:10px 10px 0 0}
+.cw-tips{display:grid;gap:12px;grid-template-columns:minmax(0,1fr)}@media(min-width:700px){.cw-tips{grid-template-columns:1fr 1fr}}.cw-tip{background:#fff;border-radius:20px;padding:16px;box-shadow:0 6px 24px #0e3b2e0f;border-left:5px solid var(--g)}.cw-tip b{font-size:.92rem}
+</style><style>
+/* tanpa navbar: konten penuh & rata tengah, sama seperti halaman detail lain */
+.app{display:block}
+main{padding:0}
+.cw,.kc,.tl,.tm{max-width:1080px;margin:auto;padding:calc(env(safe-area-inset-top,0px) + 18px) 16px calc(env(safe-area-inset-bottom,0px) + 40px)}
+@media(min-width:700px){.cw,.kc,.tl,.tm{padding-inline:28px}}
+</style>
+</head>
+<body>
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+    <symbol id="scan" viewBox="0 0 24 24"><path d="M4 8V6a2 2 0 0 1 2-2h2M16 4h2a2 2 0 0 1 2 2v2M20 16v2a2 2 0 0 1-2 2h-2M8 20H6a2 2 0 0 1-2-2v-2M8 15c0-4 3-7 8-7 0 5-3 8-8 7zM8 16l5-5"/></symbol>
+    <symbol id="home" viewBox="0 0 24 24"><path d="M3 11l9-8 9 8v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/></symbol>
+    <symbol id="sprout" viewBox="0 0 24 24"><path d="M12 21v-9M12 12C12 8 9 6 5 6c0 4 2 6 7 6zM12 14c0-3 2-5 6-5 0 3-2 5-6 5z"/></symbol>
+    <symbol id="chartI" viewBox="0 0 24 24"><path d="M5 20V11M12 20V4M19 20v-6M3 20h18"/></symbol>
+    <symbol id="basket" viewBox="0 0 24 24"><path d="M3 10h18l-2 10H5zM8 10l3-6M16 10l-3-6"/></symbol>
+    <symbol id="user" viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 4-6 8-6s8 2 8 6"/></symbol>
+    <symbol id="drop" viewBox="0 0 24 24"><path d="M12 3s6 6.500 6 11a6 6 0 0 1-12 0c0-4.500 6-11 6-11z"/></symbol>
+    <symbol id="sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M2 12h2M20 12h2M5 5l1.500 1.500M17.500 17.500L19 19M5 19l1.500-1.500M17.500 6.500L19 5"/></symbol>
+    <symbol id="calc" viewBox="0 0 24 24"><rect x="5" y="3" width="14" height="18" rx="2"/><path d="M8 7h8M8 12h2M12 12h2M8 16h2M12 16h2"/></symbol>
+    <symbol id="clip" viewBox="0 0 24 24"><rect x="6" y="4" width="12" height="17" rx="2"/><path d="M9 4h6v3H9zM9 12h6M9 16h4"/></symbol>
+    <symbol id="chip" viewBox="0 0 24 24"><rect x="7" y="7" width="10" height="10" rx="2"/><path d="M10 3v4M14 3v4M10 17v4M14 17v4M3 10h4M3 14h4M17 10h4M17 14h4"/></symbol>
+    <symbol id="box" viewBox="0 0 24 24"><path d="M3 7l9-4 9 4v10l-9 4-9-4zM3 7l9 4 9-4M12 11v10"/></symbol>
+    <symbol id="wallet" viewBox="0 0 24 24"><rect x="3" y="6" width="18" height="14" rx="3"/><path d="M3 10h18M16 15h2"/></symbol>
+    <symbol id="bell" viewBox="0 0 24 24"><path d="M6 16v-5a6 6 0 0 1 12 0v5l2 2H4zM10 21h4"/></symbol>
+    <symbol id="chev" viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></symbol>
+    <symbol id="down" viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></symbol>
+    <symbol id="logo" viewBox="415 45 386 300"><path d="M603 52Q608 48 613 52L674 112Q676 117 671 117H621A12 12 0 0 0 621 141H705L794 230Q799 237 791 238L728 248C722 300 672 340 608 340S495 300 489 248L426 238Q418 237 423 230L461 191H596A12.500 12.500 0 0 0 596 166H494Q489 164 493 160Z"/></symbol>
+  </svg>
+
+  <div class="app">
+
+    <main style="display:block"><div class="cw">
+<header><a href="dashboardPage.html" aria-label="Kembali">←</a><div><h1>Cuaca</h1><p>Prakiraan 7 hari untuk kebunmu <span id="c_badge" class="cw-badge"></span></p></div></header>
+<div class="cw-grid"><div><section class="cw-hero" id="c_hero"></section><div class="cw-strip" id="c_strip"></div></div>
+<div><section class="cw-card"><h2>Ringkasan minggu ini</h2><div id="c_sum"></div></section><section class="cw-card"><h2>Suhu 7 hari</h2><div id="c_chart"></div></section><section class="cw-card"><h2>Curah hujan</h2><div id="c_rain"></div></section></div></div>
+<h2 class="cw-h">Saran untuk kebunmu</h2><div class="cw-tips" id="c_tips"></div></div></main>
+
+  </div>
+
+  <script>
+// DATA: cuaca langsung dari Open-Meteo (gratis, tanpa key) untuk titik kebun; jika gagal dipakai data contoh.
+let ob={};try{ob=JSON.parse(localStorage.getItem('siklus-onboarding'))||{}}catch(e){}
+const LOK=ob.lokasi||['-6.81','107.62'];
+const HN=['Min','Sen','Sel','Rab','Kam','Jum','Sab'],HF=['Minggu','Senin','Selasa','Rabu','Kamis','Jumat','Sabtu'];
+const $=i=>document.getElementById(i);
+const KOD=c=>c===0?['Cerah','sun']:c<=2?['Cerah berawan','part']:c<=3?['Berawan','cloud']:c<=48?['Berkabut','cloud']:c<=67?['Hujan','rain']:c<=82?['Hujan lokal','rain']:['Badai petir','storm'];
+function contoh(){const t=new Date(),k=[[2,27,17,4,35,12,4],[3,26,17,2,25,10,6],[61,24,16,14,80,14,5],[80,24,16,9,70,16,5],[0,28,17,0,10,9,9],[2,28,18,1,20,8,8],[95,25,17,22,90,20,5]];
+return{ok:false,now:{t:22,h:78,c:2},days:k.map((x,i)=>({d:new Date(t.getFullYear(),t.getMonth(),t.getDate()+i),c:x[0],max:x[1]-4,min:x[2]-3,r:x[3],p:x[4],w:x[5],uv:x[6]}))}}
+async function ambil(){try{const a=new AbortController(),tm=setTimeout(()=>a.abort(),8000),[la,lo]=LOK;
+const r=await fetch(`https://api.open-meteo.com/v1/forecast?latitude=${la}&longitude=${lo}&current=temperature_2m,relative_humidity_2m,weather_code&daily=weather_code,temperature_2m_max,temperature_2m_min,precipitation_sum,precipitation_probability_max,wind_speed_10m_max,uv_index_max&timezone=auto&forecast_days=7`,{signal:a.signal});clearTimeout(tm);if(!r.ok)throw 0;const j=await r.json(),D=j.daily;
+return{ok:true,now:{t:j.current.temperature_2m,h:j.current.relative_humidity_2m,c:j.current.weather_code},days:D.time.map((s,i)=>({d:new Date(s+'T12:00'),c:D.weather_code[i],max:D.temperature_2m_max[i],min:D.temperature_2m_min[i],r:D.precipitation_sum[i],p:D.precipitation_probability_max[i]??0,w:D.wind_speed_10m_max[i],uv:D.uv_index_max[i]}))}}catch(e){return contoh()}}
+const IC={
+sun:'<circle cx="32" cy="32" r="12" fill="#F6C945"/><g stroke="#F6C945" stroke-width="4" stroke-linecap="round"><path d="M32 8v6M32 50v6M8 32h6M50 32h6M15 15l4 4M45 45l4 4M49 15l-4 4M19 45l-4 4"/></g>',
+cloud:'<path d="M18 46a11 11 0 0 1 2-21 14 14 0 0 1 27 4 9 9 0 0 1-1 17z" fill="#C5D9D2"/>',
+part:'<circle cx="24" cy="24" r="10" fill="#F6C945"/><path d="M20 50a10 10 0 0 1 1-19 13 13 0 0 1 25 4 8 8 0 0 1-1 15z" fill="#fff" stroke="#C5D9D2" stroke-width="2"/>',
+rain:'<path d="M18 38a10 10 0 0 1 1-19 13 13 0 0 1 25 4 8 8 0 0 1-1 15z" fill="#B7CCC4"/><g stroke="#4F9FB0" stroke-width="3.5" stroke-linecap="round"><path d="M22 46l-3 8M33 46l-3 8M44 46l-3 8"/></g>',
+storm:'<path d="M18 36a10 10 0 0 1 1-19 13 13 0 0 1 25 4 8 8 0 0 1-1 15z" fill="#8FA39B"/><path d="M33 38l-7 10h6l-3 9 10-13h-6z" fill="#F6C945"/>'};
+const ico=(k,s=44)=>`<svg viewBox="0 0 64 64" width="${s}" height="${s}" aria-hidden="true">${IC[k]}</svg>`;
+let W,sel=0;
+const f1=n=>(Math.round(n*10)/10).toString().replace('.',','),r0=Math.round;
+function pilih(){const D=W.days,x=D[sel],[nm,ik]=KOD(x.c),hari=sel===0?'Hari ini':HF[x.d.getDay()];
+const hasil=sel===0?{t:W.now.t,h:W.now.h,k:KOD(W.now.c)}:null;
+$('c_hero').innerHTML=`<div><small>${hari} · ${x.d.getDate()}/${x.d.getMonth()+1}</small><div class="cw-t">${r0(hasil?hasil.t:(x.max+x.min)/2)}°</div><b>${hasil?hasil.k[0]:nm}</b><small>Tertinggi ${r0(x.max)}° · Terendah ${r0(x.min)}°</small></div><div class="cw-big">${ico(hasil?hasil.k[1]:ik,96)}</div>
+<div class="cw-3"><div>Peluang hujan<b>${r0(x.p)}%</b></div><div>Curah hujan<b>${f1(x.r)} mm</b></div><div>${hasil?'Kelembapan':'Angin'}<b>${hasil?r0(hasil.h)+'%':r0(x.w)+' km/j'}</b></div></div>`;
+$('c_strip').innerHTML=D.map((d,i)=>`<button data-i="${i}" aria-pressed="${i===sel}"><span>${i?HN[d.d.getDay()]:'Hari ini'}</span>${ico(KOD(d.c)[1],34)}<b>${r0(d.max)}°</b><small>${r0(d.min)}°</small><em>${r0(d.p)}%</em></button>`).join('')}
+function grafik(){const D=W.days,lo=Math.min(...D.map(d=>d.min))-2,hi=Math.max(...D.map(d=>d.max))+2,mr=Math.max(...D.map(d=>d.r),5),w=320,h=120,X=i=>20+i*(w-40)/6,Y=v=>10+(hi-v)/(hi-lo)*(h-20);
+const cv=a=>a.map((v,i)=>{const[x,y]=[X(i),Y(v)];if(!i)return`M${x} ${y}`;const m=(X(i-1)+x)/2;return`C${m} ${Y(a[i-1])} ${m} ${y} ${x} ${y}`}).join('');
+const mx=D.map(d=>d.max),mn=D.map(d=>d.min);
+$('c_chart').innerHTML=`<svg viewBox="0 0 ${w} ${h}"><path d="${cv(mx)}L${X(6)} ${h}L${X(0)} ${h}z" fill="#F6C945" opacity=".14"/><path d="${cv(mx)}" fill="none" stroke="#E0A526" stroke-width="3" stroke-linecap="round"/><path d="${cv(mn)}" fill="none" stroke="#4F9FB0" stroke-width="3" stroke-linecap="round"/>${D.map((d,i)=>`<circle cx="${X(i)}" cy="${Y(d.max)}" r="3.5" fill="#E0A526"/><circle cx="${X(i)}" cy="${Y(d.min)}" r="3.5" fill="#4F9FB0"/>`).join('')}</svg><div class="cw-ax">${D.map(d=>`<span>${HN[d.d.getDay()]}</span>`).join('')}</div><p class="cw-note"><i style="background:#E0A526"></i>Suhu tertinggi <i style="background:#4F9FB0"></i>Suhu terendah</p>`;
+$('c_rain').innerHTML=`<div class="cw-bars">${D.map(d=>`<div><i style="height:${Math.max(d.r/mr*100,d.r>0?6:2)}%"></i></div>`).join('')}</div><div class="cw-ax">${D.map(d=>`<span>${f1(d.r)}</span>`).join('')}</div><p class="cw-note">Curah hujan (mm) per hari</p>`}
+function saran(){const D=W.days,n=d=>HN[d.d.getDay()],tot=D.reduce((a,d)=>a+d.r,0),panas=D.reduce((a,d)=>d.max>a.max?d:a),
+sprayDays=D.filter(d=>d.p<35&&d.w<20&&d.r<2),hemat=D.filter(d=>d.r>=8),sinar=D.filter(d=>d.uv>=8);
+const L=[['Hari terbaik menyemprot & memupuk',sprayDays.length?sprayDays.map(n).join(', ')+' (cerah dan angin pelan)':'Belum ada hari yang ideal, tunggu cuaca lebih kering.'],
+['Hemat air siram',hemat.length?hemat.map(n).join(', ')+': hujan cukup deras, tidak perlu menyiram.':'Tidak ada hujan deras, siram sesuai jadwal.'],
+['Waspada panas',panas.max>=31?`${n(panas)} bisa ${r0(panas.max)}°. Beri naungan dan siram pagi.`:`Suhu aman, tertinggi ${r0(panas.max)}° di hari ${n(panas)}.`]];
+if(sinar.length)L.push(['Sinar UV tinggi',sinar.map(n).join(', ')+': hindari bekerja siang hari.']);
+$('c_sum').innerHTML=`<div class="cw-3 dark"><div>Total hujan<b>${f1(tot)} mm</b></div><div>Hari hujan<b>${D.filter(d=>d.r>=1).length} hari</b></div><div>Terpanas<b>${r0(panas.max)}°</b></div></div>`;
+$('c_tips').innerHTML=L.map(([a,b])=>`<div class="cw-tip"><b>${a}</b><p>${b}</p></div>`).join('')}
+(async()=>{W=await ambil();$('c_badge').className='cw-badge'+(W.ok?'':' demo');$('c_badge').textContent=W.ok?'Prakiraan langsung · Open-Meteo':'Data contoh · belum tersambung';pilih();grafik();saran()})();
+$('c_strip').onclick=e=>{const b=e.target.closest('button');if(b){sel=+b.dataset.i;pilih()}};
+
+</script>
+</body>
+</html>

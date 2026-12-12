@@ -1,0 +1,301 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Keuangan — Siklus</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root{--g:#2E7D5B;--soft:#D6F7E8;--d:#0E3B2E;--dm:#174D38;--mint:#5EBE97;--bg:#F2FBF7;--ink:#071D16;--muted:#3D5C50;--bd:#CBEFDD;--fd:'Plus Jakarta Sans',system-ui,sans-serif;--fb:'Inter',system-ui,sans-serif}
+    *{box-sizing:border-box}
+    html{overflow-x:clip}
+    body{margin:0;overflow-x:clip;font:400 1rem/1.5 var(--fb);color:var(--ink);-webkit-font-smoothing:antialiased;background:radial-gradient(rgba(46,125,91,.14) 1.3px,transparent 1.4px) 0 0/24px 24px,var(--bg)}
+    button,input,select{font:inherit;color:inherit}button{cursor:pointer}
+    h1,h2,h3,p{margin:0}
+    :focus-visible{outline:3px solid var(--mint);outline-offset:2px}
+    .i{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round;flex:none}
+
+    .wrap{max-width:1080px;margin:auto;padding:calc(env(safe-area-inset-top,0px) + 18px) 16px calc(env(safe-area-inset-bottom,0px) + 40px)}
+    header{display:flex;gap:12px;align-items:center;margin-bottom:16px}
+    header a{flex:none;width:46px;height:46px;border-radius:50%;background:#fff;box-shadow:0 6px 16px rgba(14,59,46,.12);display:grid;place-items:center;text-decoration:none;color:var(--d);font-size:1.2rem}
+    header h1{font:800 1.45rem var(--fd);letter-spacing:-.03em;color:var(--d)}
+    .badge{display:inline-flex;border-radius:99px;padding:4px 11px;font:700 .72rem var(--fd);background:var(--soft);color:var(--g)}
+    .badge.demo{background:#FBF3DC;color:#8A6D2F}
+
+    .grid{display:grid;grid-template-columns:repeat(12,1fr);gap:16px}
+    .card{background:#fff;border:1px solid var(--bd);border-radius:24px;padding:18px;box-shadow:0 14px 34px rgba(14,59,46,.07);grid-column:span 12;min-width:0}
+    .card h2{font:800 1.12rem var(--fd);letter-spacing:-.02em;color:var(--d)}
+    .head{display:flex;justify-content:space-between;align-items:center;margin-bottom:14px;gap:10px}
+    .lbl{font-size:.78rem;color:var(--muted)}
+    .val{font:800 1.18rem var(--fd);color:var(--d);letter-spacing:-.02em}
+    .note{font-size:.78rem;color:var(--muted);margin-top:14px}
+    .note a{color:var(--g);font-weight:700;text-decoration:none}
+
+    .seg{display:flex;gap:4px;padding:4px;border-radius:999px;background:var(--bg);border:1px solid var(--bd)}
+    .seg button{border:0;background:none;padding:6px 12px;border-radius:999px;font:700 .78rem var(--fd);color:var(--muted);transition:background .25s,color .25s}
+    .seg button[aria-pressed=true]{background:var(--g);color:#fff;box-shadow:0 6px 14px rgba(46,125,91,.25)}
+    .btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;border:0;border-radius:16px;padding:12px 16px;background:var(--g);color:#fff;font:700 .88rem var(--fd);text-decoration:none;box-shadow:0 8px 20px rgba(46,125,91,.25)}
+    .btn.soft{background:var(--soft);color:var(--d);box-shadow:none}
+
+    .total b{display:block;font:800 2rem/1.1 var(--fd);color:var(--d);letter-spacing:-.03em;margin:4px 0 8px}
+    .delta{display:inline-flex;padding:4px 10px;border-radius:999px;background:var(--soft);color:var(--dm);font:700 .78rem var(--fd)}
+    .mini{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:16px;padding-top:14px;border-top:1px solid var(--bd)}
+    .cta{display:flex;gap:10px;flex-wrap:wrap;margin-top:16px}.cta .btn{flex:1;white-space:nowrap}
+
+    .bars{display:flex;align-items:flex-end;gap:10px;height:130px}
+    .bars div{flex:1;height:100%;display:flex;flex-direction:column;justify-content:flex-end;align-items:center;gap:6px}
+    .bars i{display:block;width:100%;max-width:38px;border-radius:10px 10px 6px 6px;background:var(--mint);min-height:4px;transition:height .5s cubic-bezier(.2,.8,.2,1)}
+    .bars div.top i{background:var(--g)}
+    .bars em{font:700 .66rem var(--fd);font-style:normal;color:var(--d);white-space:nowrap}
+    .ax{display:flex;gap:10px;margin-top:6px}.ax span{flex:1;text-align:center;font-size:.72rem;color:var(--muted)}
+
+    .donut{display:flex;align-items:center;gap:16px;margin-bottom:16px}
+    .donut .c{position:relative;flex:none}
+    .donut svg{width:132px;height:132px;transform:rotate(-90deg);display:block}
+    .donut circle{fill:none;stroke-width:14}
+    .donut .c div{position:absolute;inset:0;display:grid;place-content:center;text-align:center}
+    .donut .c b{font:800 1.2rem var(--fd);color:var(--d)}
+    .cats{list-style:none;margin:0;padding:0;display:grid;gap:12px}
+    .cats li{display:grid;grid-template-columns:36px 1fr auto;gap:2px 12px;align-items:center}
+    .ico,.pi{width:36px;height:36px;border-radius:12px;background:var(--soft);color:var(--g);display:grid;place-items:center;flex:none}
+    .ico .i{width:18px;height:18px}.pi svg{width:24px;height:24px}
+    .cats .ico,.cats .pi{grid-row:span 2}
+    .cats .n{font:600 .9rem var(--fd)}.cats .a{font:800 .9rem var(--fd);color:var(--d)}
+    .cats i{grid-column:2/4;height:7px;border-radius:7px;background:var(--soft);overflow:hidden}
+    .cats i b{display:block;height:100%;border-radius:7px;transition:width .5s cubic-bezier(.2,.8,.2,1)}
+
+    .chips{display:flex;gap:8px;overflow-x:auto;margin:0 -18px 6px;padding:2px 18px 8px;scrollbar-width:none}
+    .chips::-webkit-scrollbar{display:none}
+    .chips button{flex:none;padding:7px 14px;border-radius:999px;border:1px solid var(--bd);background:#fff;font:700 .8rem var(--fd);color:var(--muted);transition:.25s}
+    .chips button:hover{background:var(--soft);color:var(--d)}
+    .chips button[aria-pressed=true]{background:var(--g);border-color:var(--g);color:#fff}
+    .day{font:700 .78rem var(--fd);color:var(--muted);margin:14px 0 2px}
+    .tx{list-style:none;margin:0;padding:0}
+    .tx li{display:flex;align-items:center;gap:12px;padding:12px 0;border-top:1px solid var(--bd)}
+    .tx li:first-child{border:0}
+    .tx .ico,.tx .pi{width:40px;height:40px;border-radius:13px}
+    .tx .t{flex:1;min-width:0}
+    .tx .t b{display:block;font:600 .93rem var(--fd);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+    .tx .t span{font-size:.78rem;color:var(--muted)}
+    .tx .p{font:800 .93rem var(--fd);color:var(--d);white-space:nowrap}
+    .del{border:0;background:var(--bg);color:var(--muted);width:28px;height:28px;border-radius:50%;line-height:1;font-size:1.1rem}
+    .del:hover{background:var(--soft);color:var(--d)}
+    .empty{padding:24px 0;text-align:center;color:var(--muted);font-size:.9rem}
+
+    dialog{border:1px solid var(--bd);border-radius:24px;padding:18px;width:calc(100% - 32px);max-width:420px;box-shadow:0 24px 60px rgba(14,59,46,.25);color:var(--ink)}
+    dialog::backdrop{background:rgba(7,29,22,.4)}
+    dialog label{display:block;font:700 .78rem var(--fd);margin:14px 0 6px;color:var(--d)}
+    dialog select,dialog .tin,.nom{width:100%;border:0;border-radius:12px;background:var(--soft);padding:12px;font-weight:600;font-size:.92rem}
+    .nom{display:flex;align-items:center;gap:6px;padding:0 12px}.nom span{color:var(--muted);font-size:.85rem}.nom input{border:0;background:none;width:100%;padding:12px 0;font-weight:700;text-align:right;outline:0}
+    .nom:focus-within{box-shadow:0 0 0 2px var(--g)}
+    .x{border:0;background:var(--bg);width:34px;height:34px;border-radius:50%;font-size:1.2rem;line-height:1}
+
+    @media(min-width:700px){.wrap{padding-inline:28px}.donut svg{width:150px;height:150px}}
+    @media(min-width:1024px){.s5{grid-column:span 5}.s7{grid-column:span 7}}
+    @media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+  </style>
+</head>
+<body>
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+    <symbol id="sprout" viewBox="0 0 24 24"><path d="M12 21v-9M12 12C12 8 9 6 5 6c0 4 2 6 7 6zM12 14c0-3 2-5 6-5 0 3-2 5-6 5z"/></symbol>
+    <symbol id="basket" viewBox="0 0 24 24"><path d="M3 10h18l-2 10H5zM8 10l3-6M16 10l-3-6"/></symbol>
+    <symbol id="drop" viewBox="0 0 24 24"><path d="M12 3s6 6.500 6 11a6 6 0 0 1-12 0c0-4.500 6-11 6-11z"/></symbol>
+    <symbol id="pot" viewBox="0 0 24 24"><path d="M6 10h12l-1.500 10h-9zM4 10h16M9 10C9 6 11 4 12 4s3 2 3 6"/></symbol>
+    <symbol id="tool" viewBox="0 0 24 24"><path d="M14 6l4 4-9 9H5v-4zM12 8l4 4"/></symbol>
+    <symbol id="wallet" viewBox="0 0 24 24"><rect x="3" y="6" width="18" height="14" rx="3"/><path d="M3 10h18M16 15h2"/></symbol>
+  </svg>
+
+  <div class="wrap">
+    <header>
+      <a href="dashboardPage.html" aria-label="Kembali">←</a>
+      <div><h1>Keuangan Kebun</h1><span id="bdg"></span></div>
+    </header>
+
+    <div class="grid">
+      <section class="card total s5">
+        <div class="head">
+          <span class="lbl">Total pengeluaran</span>
+          <div class="seg" role="group" aria-label="Periode">
+            <button type="button" data-p="7" aria-pressed="false">7 hari</button>
+            <button type="button" data-p="30" aria-pressed="true">30 hari</button>
+            <button type="button" data-p="90" aria-pressed="false">90 hari</button>
+          </div>
+        </div>
+        <b id="tot">Rp0</b>
+        <span class="delta" id="dl"></span>
+        <div class="mini">
+          <div><div class="lbl">Rata-rata per hari</div><div class="val" id="avg">Rp0</div></div>
+          <div><div class="lbl">Jumlah catatan</div><div class="val" id="cnt">0</div></div>
+        </div>
+        <div class="cta">
+          <button class="btn" type="button" id="add">+ Catat pengeluaran</button>
+          <a class="btn soft" href="kalkulatorPage.html">Buka kalkulator</a>
+        </div>
+      </section>
+
+      <section class="card s7">
+        <div class="head"><h2>Tren Pengeluaran</h2><span class="lbl" id="trl"></span></div>
+        <div class="bars" id="bars" aria-label="Grafik pengeluaran per periode"></div>
+        <div class="ax" id="ax"></div>
+      </section>
+
+      <section class="card s5">
+        <div class="head"><h2>Per Kategori</h2></div>
+        <div class="donut">
+          <div class="c"><svg viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="40" stroke="#D6F7E8"/><g id="seg"></g></svg><div><b id="dn">0</b><span class="lbl">kategori</span></div></div>
+          <div class="lbl" id="top" style="flex:1"></div>
+        </div>
+        <ul class="cats" id="cats"></ul>
+      </section>
+
+      <section class="card s7">
+        <div class="head"><h2>Per Tanaman</h2></div>
+        <ul class="cats" id="plants"></ul>
+        <p class="note">Total per tanaman ini bisa kamu bandingkan dengan perkiraan modal wajar di mode Totalkan. <a href="kalkulatorPage.html">Buka kalkulator</a></p>
+      </section>
+
+      <section class="card">
+        <div class="head"><h2>Riwayat Pengeluaran</h2></div>
+        <div class="chips" id="chips" role="group" aria-label="Filter kategori"></div>
+        <div id="list"></div>
+      </section>
+    </div>
+  </div>
+
+  <dialog id="dlg">
+    <form id="f">
+      <div class="head" style="margin:0"><h2 style="font:800 1.12rem var(--fd);color:var(--d)">Catat pengeluaran</h2><button class="x" type="button" id="cl" aria-label="Tutup">×</button></div>
+      <label for="ft">Untuk tanaman</label><select id="ft"></select>
+      <label for="fc">Kategori</label><select id="fc"></select>
+      <label for="fa">Nominal</label><div class="nom"><span>Rp</span><input id="fa" type="number" min="1" inputmode="numeric" placeholder="0" required></div>
+      <label for="fn">Catatan</label><input id="fn" class="tin" maxlength="60" placeholder="Contoh: pupuk NPK kemasan kecil">
+      <label for="fd">Tanggal</label><input id="fd" class="tin" type="date" required>
+      <button class="btn" type="submit" style="width:100%;margin-top:18px">Simpan</button>
+    </form>
+  </dialog>
+
+  <script>
+    (() => {
+      const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)];
+      const rp = n => 'Rp' + Math.round(n).toLocaleString('id-ID');
+      const short = n => n >= 1e6 ? (n / 1e6).toFixed(1).replace('.', ',') + ' jt' : Math.round(n / 1e3) + ' rb';
+      const esc = s => String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+      const KEY = 'siklus-keuangan'; // dibaca juga oleh kalkulatorPage
+
+      // kategori sama persis dengan KAT di kalkulator (+ lain-lain 'l')
+      const CAT = {
+        b: { n: 'Bibit / benih', i: 'sprout', c: '#2E7D5B' }, p: { n: 'Pot / polibag', i: 'pot', c: '#9ADFC0' },
+        m: { n: 'Media tanam', i: 'basket', c: '#0E3B2E' }, u: { n: 'Pupuk', i: 'drop', c: '#5EBE97' },
+        a: { n: 'Alat kecil', i: 'tool', c: '#174D38' }, l: { n: 'Lain-lain', i: 'wallet', c: '#BFE8D6' }
+      };
+      // tanaman sama dengan C di kalkulator
+      const P = {
+        tomat: { n: 'Tomat', w: '#FCEBE8', s: '<circle cx="16" cy="18" r="10" fill="#E0594A"/><path d="M16 11l-6-3 5 0 1-4 1 4 5 0z" fill="#2E7D5B"/>' },
+        cabai_rawit: { n: 'Cabai Rawit', w: '#FAE7E5', s: '<path d="M21 9C25 18 19 27 6 27C14 22 14 17 15 10Q18 7 21 9z" fill="#D9503F"/><path d="M18 9q0-5 5-6" fill="none" stroke="#2E7D5B" stroke-width="3" stroke-linecap="round"/>' },
+        cabai_merah: { n: 'Cabai Merah', w: '#FAE7E5', s: '<path d="M21 9C25 18 19 27 6 27C14 22 14 17 15 10Q18 7 21 9z" fill="#B8332B"/><path d="M18 9q0-5 5-6" fill="none" stroke="#2E7D5B" stroke-width="3" stroke-linecap="round"/>' },
+        kangkung: { n: 'Kangkung', w: '#E4F4E3', s: '<path d="M16 28V12M16 20C9 20 6 15 6 9c6 0 10 4 10 11zM16 16c0-6 4-9 10-9 0 6-4 9-10 9z" fill="#3F9470"/>' },
+        selada: { n: 'Selada', w: '#E8F5E6', s: '<g fill="#5FAE62"><circle cx="10" cy="18" r="7"/><circle cx="22" cy="18" r="7"/><circle cx="16" cy="11" r="8"/><circle cx="16" cy="21" r="8"/></g><circle cx="16" cy="17" r="7" fill="#9BD07C"/>' },
+        jagung: { n: 'Jagung', w: '#FCF3DC', s: '<ellipse cx="16" cy="14" rx="6" ry="11" fill="#EBB93C"/><path d="M13 7v15M19 7v15M11 12h10M11 17h10" stroke="#F8DC83"/><path d="M16 29Q4 24 8 12Q16 19 16 29Q16 19 24 12Q28 24 16 29z" fill="#4E9A58"/>' }
+      };
+      const pi = k => `<span class="pi" style="background:${P[k].w}"><svg viewBox="0 0 32 32">${P[k].s}</svg></span>`;
+      const ci = k => `<div class="ico"><svg class="i"><use href="#${CAT[k].i}"/></svg></div>`;
+
+      const iso = d => { const x = new Date(); x.setDate(x.getDate() - d); return new Date(x - x.getTimezoneOffset() * 6e4).toISOString().slice(0, 10); };
+      const ago = s => Math.round((new Date(iso(0) + 'T00:00') - new Date(s + 'T00:00')) / 864e5);
+      const dstr = d => { const x = new Date(); x.setDate(x.getDate() - d); return x.toLocaleDateString('id-ID', { day: 'numeric', month: 'short' }); };
+      const dlabel = d => d === 0 ? 'Hari ini' : d === 1 ? 'Kemarin' : dstr(d);
+
+      // data contoh (skala kebun rumahan) sampai user mencatat pengeluaran pertama
+      const DEMO = [
+        [0, 'Pupuk NPK kemasan kecil', 'tomat', 'u', 18000], [1, 'Media tanam 2 karung', 'cabai_rawit', 'm', 36000],
+        [2, 'Benih kangkung sachet', 'kangkung', 'b', 8000], [3, 'Polibag 30x30 isi 10', '', 'p', 15000],
+        [5, 'Bibit tomat 6 pcs', 'tomat', 'b', 9000], [6, 'Pupuk kandang 1 karung', 'tomat', 'u', 12000],
+        [8, 'Sekop kecil & gembor', '', 'a', 45000], [12, 'Benih cabai rawit', 'cabai_rawit', 'b', 10000],
+        [15, 'Cocopeat 5 kg', 'selada', 'm', 24000], [20, 'Pot plastik 6 pcs', 'selada', 'p', 30000],
+        [27, 'Pupuk organik cair', '', 'u', 28000], [35, 'Benih jagung', 'jagung', 'b', 12000],
+        [41, 'Semprotan hama', '', 'l', 22000], [55, 'Tray semai', '', 'a', 20000], [70, 'Bibit cabai merah', 'cabai_merah', 'b', 14000]
+      ];
+      let TX = null, demo = false;
+      try { const s = localStorage.getItem(KEY); if (s) TX = JSON.parse(s); } catch (e) {}
+      if (!Array.isArray(TX)) { demo = true; TX = DEMO.map(([d, n, t, c, a], k) => ({ id: 'd' + k, d: iso(d), n, t, c, a })); }
+      const save = () => { try { localStorage.setItem(KEY, JSON.stringify(TX)); } catch (e) {} };
+
+      let per = 30, cat = 'all';
+      const sum = a => a.reduce((s, x) => s + x.a, 0);
+      const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+      function count(el, to) {
+        if (reduce) return el.textContent = rp(to);
+        const t0 = performance.now();
+        const tick = t => { const p = Math.min((t - t0) / 900, 1); el.textContent = rp(to * (1 - Math.pow(1 - p, 3))); if (p < 1) requestAnimationFrame(tick); };
+        requestAnimationFrame(tick);
+      }
+
+      function render() {
+        const all = TX.map(x => ({ ...x, dd: ago(x.d) })).filter(x => x.dd >= 0).sort((a, z) => a.dd - z.dd);
+        const cur = all.filter(x => x.dd < per), prev = all.filter(x => x.dd >= per && x.dd < per * 2);
+        const total = sum(cur), pv = sum(prev);
+        $('#bdg').innerHTML = demo ? '<span class="badge demo">Data contoh · catatan pertamamu menggantikannya</span>' : `<span class="badge">${TX.length} catatan tersimpan</span>`;
+        count($('#tot'), total);
+        $('#avg').textContent = rp(total / per);
+        $('#cnt').textContent = cur.length + ' catatan';
+        $('#dl').textContent = pv ? (total >= pv ? 'Naik ' : 'Turun ') + Math.abs(Math.round((total - pv) / pv * 100)) + '% dari periode sebelumnya' : 'Belum ada pembanding periode sebelumnya';
+
+        const n = per === 7 ? 7 : 6, size = per / n, b = Array.from({ length: n }, () => 0);
+        cur.forEach(x => { b[n - 1 - Math.min(Math.floor(x.dd / size), n - 1)] += x.a; });
+        const mx = Math.max(...b, 1);
+        $('#trl').textContent = per === 7 ? 'Per hari' : 'Per ' + Math.round(size) + ' hari';
+        $('#bars').innerHTML = b.map(v => `<div class="${v && v === mx ? 'top' : ''}"><em>${v ? short(v) : ''}</em><i style="height:${v / mx * 78}%"></i></div>`).join('');
+        $('#ax').innerHTML = b.map((_, k) => `<span>${dstr(Math.round((n - 1 - k) * size))}</span>`).join('');
+
+        const by = {}, bt = {};
+        cur.forEach(x => { by[x.c] = (by[x.c] || 0) + x.a; const k = P[x.t] ? x.t : ''; bt[k] = (bt[k] || 0) + x.a; });
+        const rows = Object.entries(by).sort((a, z) => z[1] - a[1]);
+        $('#dn').textContent = rows.length;
+        const C = 2 * Math.PI * 40; let off = 0;
+        $('#seg').innerHTML = rows.map(([k, v]) => { const len = v / total * C, s = `<circle cx="50" cy="50" r="40" stroke="${CAT[k].c}" stroke-dasharray="${Math.max(len - 1.5, 0)} ${C}" stroke-dashoffset="${-off}"/>`; off += len; return s; }).join('');
+        $('#top').textContent = rows.length ? `Terbesar: ${CAT[rows[0][0]].n}, ${Math.round(rows[0][1] / total * 100)}% dari total pengeluaran.` : 'Belum ada pengeluaran di periode ini.';
+        $('#cats').innerHTML = rows.map(([k, v]) => `<li>${ci(k)}<span class="n">${CAT[k].n}</span><span class="a">${rp(v)}</span><i><b style="width:${v / rows[0][1] * 100}%;background:${CAT[k].c}"></b></i></li>`).join('');
+
+        const pr = Object.entries(bt).sort((a, z) => z[1] - a[1]);
+        $('#plants').innerHTML = pr.length ? pr.map(([k, v]) => `<li>${k ? pi(k) : `<div class="ico"><svg class="i"><use href="#wallet"/></svg></div>`}<span class="n">${k ? P[k].n : 'Umum (belum dikaitkan tanaman)'}</span><span class="a">${rp(v)}</span><i><b style="width:${v / pr[0][1] * 100}%;background:var(--g)"></b></i></li>`).join('') : '<p class="empty">Belum ada pengeluaran di periode ini.</p>';
+
+        $('#chips').innerHTML = [['all', 'Semua'], ...Object.entries(CAT).map(([k, v]) => [k, v.n])].map(([k, t]) => `<button type="button" data-c="${k}" aria-pressed="${k === cat}">${t}</button>`).join('');
+        const li = cur.filter(x => cat === 'all' || x.c === cat);
+        let html = '', last = -1;
+        li.forEach(x => {
+          if (x.dd !== last) { html += (last >= 0 ? '</ul>' : '') + `<div class="day">${dlabel(x.dd)}</div><ul class="tx">`; last = x.dd; }
+          html += `<li>${P[x.t] ? pi(x.t) : ci(x.c)}<div class="t"><b>${esc(x.n)}</b><span>${P[x.t] ? P[x.t].n + ' · ' : ''}${CAT[x.c].n}</span></div><span class="p">-${rp(x.a)}</span>${demo ? '' : `<button class="del" type="button" data-id="${esc(x.id)}" aria-label="Hapus ${esc(x.n)}">×</button>`}</li>`;
+        });
+        $('#list').innerHTML = li.length ? html + '</ul>' : '<p class="empty">Belum ada pengeluaran di kategori ini pada periode ini.</p>';
+      }
+
+      // form catat pengeluaran
+      const dlg = $('#dlg');
+      $('#ft').innerHTML = '<option value="">Umum (semua tanaman)</option>' + Object.entries(P).map(([k, v]) => `<option value="${k}">${v.n}</option>`).join('');
+      $('#fc').innerHTML = Object.entries(CAT).map(([k, v]) => `<option value="${k}">${v.n}</option>`).join('');
+      $('#add').addEventListener('click', () => { $('#f').reset(); $('#fd').value = iso(0); $('#fd').max = iso(0); dlg.showModal(); $('#fa').focus(); });
+      $('#cl').addEventListener('click', () => dlg.close());
+      $('#f').addEventListener('submit', e => {
+        e.preventDefault();
+        const a = Math.round(+$('#fa').value);
+        if (!(a > 0)) return $('#fa').focus();
+        if (demo) { TX = []; demo = false; }
+        const c = $('#fc').value;
+        TX.push({ id: 'x' + Date.now(), d: $('#fd').value || iso(0), n: $('#fn').value.trim() || CAT[c].n, t: $('#ft').value, c, a });
+        save(); dlg.close(); render();
+      });
+      $('#list').addEventListener('click', e => {
+        const b = e.target.closest('.del');
+        if (!b || !confirm('Hapus catatan ini?')) return;
+        TX = TX.filter(x => x.id !== b.dataset.id); save(); render();
+      });
+
+      $$('.seg button').forEach(b => b.addEventListener('click', () => { per = +b.dataset.p; $$('.seg button').forEach(x => x.setAttribute('aria-pressed', x === b)); render(); }));
+      $('#chips').addEventListener('click', e => { const b = e.target.closest('button'); if (b) { cat = b.dataset.c; render(); } });
+      render();
+    })();
+  </script>
+</body>
+</html>

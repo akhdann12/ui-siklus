@@ -1,0 +1,268 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Tugas — Siklus</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root{--g:#2E7D5B;--soft:#D6F7E8;--d:#0E3B2E;--dm:#174D38;--mint:#5EBE97;--bg:#F2FBF7;--ink:#071D16;--muted:#3D5C50;--bd:#CBEFDD;--fd:'Plus Jakarta Sans',system-ui,sans-serif;--fb:'Inter',system-ui,sans-serif}
+    *{box-sizing:border-box}
+    html{overflow-x:clip;scroll-behavior:smooth}
+    body{margin:0;overflow-x:clip;font:400 1rem/1.5 var(--fb);color:var(--ink);-webkit-font-smoothing:antialiased;background:radial-gradient(rgba(46,125,91,.14) 1.3px,transparent 1.4px) 0 0/24px 24px,var(--bg)}
+    button,input,select{font:inherit;color:inherit}button{cursor:pointer}
+    h1,h2,h3,p{margin:0}
+    :focus-visible{outline:3px solid var(--mint);outline-offset:2px}
+    .i{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round;flex:none}
+
+    .wrap{max-width:1080px;margin:auto;padding:calc(env(safe-area-inset-top,0px) + 18px) 16px calc(env(safe-area-inset-bottom,0px) + 40px)}
+    header{display:flex;gap:12px;align-items:center;margin-bottom:16px}
+    header a{flex:none;width:46px;height:46px;border-radius:50%;background:#fff;box-shadow:0 6px 16px rgba(14,59,46,.12);display:grid;place-items:center;text-decoration:none;color:var(--d);font-size:1.2rem}
+    header h1{font:800 1.6rem/1.2 var(--fd);letter-spacing:-.03em;color:var(--d)}
+    .badge{display:inline-flex;border-radius:99px;padding:4px 11px;font:700 .72rem var(--fd);background:#FBF3DC;color:#8A6D2F}
+
+    .grid{display:grid;grid-template-columns:repeat(12,1fr);gap:16px}
+    .card{background:#fff;border:1px solid var(--bd);border-radius:24px;padding:18px;box-shadow:0 14px 34px rgba(14,59,46,.07);grid-column:span 12;min-width:0}
+    .card h2{font:800 1.12rem var(--fd);letter-spacing:-.02em;color:var(--d)}
+    .head{display:flex;justify-content:space-between;align-items:center;margin-bottom:14px;gap:10px}
+    .lbl{font-size:.78rem;color:var(--muted)}
+    .btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;border:0;border-radius:16px;padding:12px 16px;background:var(--g);color:#fff;font:700 .88rem var(--fd);text-decoration:none;box-shadow:0 8px 20px rgba(46,125,91,.25)}
+    .btn.w{background:#fff;color:var(--d);box-shadow:none}
+    .btn.g{background:rgba(255,255,255,.16);color:#fff;box-shadow:none;border:1px solid rgba(255,255,255,.28)}
+    .btn.rm{background:#FAE7E5;color:#8A2F25;box-shadow:none}
+    .cta{display:flex;gap:10px;flex-wrap:wrap;margin-top:16px}.cta .btn{flex:1;white-space:nowrap}
+
+    .hero{grid-column:span 12;position:relative;overflow:hidden;border-radius:28px;padding:22px;color:#fff;background:linear-gradient(135deg,#0E3B2E,#2E7D5B);box-shadow:0 18px 40px rgba(14,59,46,.22)}
+    .hero::before{content:"";position:absolute;right:-50px;top:-60px;width:200px;height:200px;border-radius:50%;background:rgba(255,255,255,.08)}
+    .hero::after{content:"";position:absolute;left:-40px;bottom:-70px;width:160px;height:160px;border-radius:50%;background:rgba(255,255,255,.06)}
+    .hero>*{position:relative;z-index:1}
+    .hero .top{display:flex;justify-content:space-between;align-items:center;gap:14px}
+    .hl{font:600 .82rem var(--fd);color:#CDEFE0}
+    .num{display:flex;align-items:baseline;gap:8px;margin-top:2px;flex-wrap:wrap}.num b{font:800 3.4rem/1 var(--fd);letter-spacing:-.04em}.num span{font:700 .95rem var(--fd);color:#CDEFE0}
+    .ring{position:relative;width:88px;height:88px;flex:none}.ring svg{width:100%;height:100%;transform:rotate(-90deg);display:block}.ring circle{fill:none;stroke:rgba(255,255,255,.18);stroke-width:8}.ring .pg{stroke:#9ADFC0;stroke-linecap:round;transition:stroke-dasharray .6s}
+    .ring div{position:absolute;inset:0;display:grid;place-content:center;text-align:center}.ring b{font:800 1.15rem/1.1 var(--fd)}.ring small{font-size:.62rem;color:#CDEFE0}
+    .tiles{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:18px}.tiles div{background:rgba(255,255,255,.12);border-radius:16px;padding:10px 12px;font-size:.74rem;color:#E3F6EC}.tiles b{display:block;font:800 1.35rem var(--fd);color:#fff}
+
+    .prog{height:8px;width:90px;background:var(--soft);border-radius:8px;overflow:hidden}.prog i{display:block;height:100%;width:0;background:var(--g);border-radius:8px;transition:width .5s cubic-bezier(.2,.8,.2,1)}
+    .tasks{list-style:none;margin:0;padding:0}
+    .tasks li{border-top:1px solid var(--bd);display:flex;align-items:center}
+    .tasks li:first-child{border:0}
+    .tasks label{flex:1;min-width:0;display:flex;align-items:center;gap:12px;padding:13px 0;cursor:pointer}
+    .tasks input{appearance:none;width:28px;height:28px;flex:none;border-radius:50%;border:2px solid var(--bd);display:grid;place-content:center;cursor:pointer;transition:.25s;margin:0}
+    .tasks input::after{content:"";width:12px;height:7px;border:solid #fff;border-width:0 0 2.5px 2.5px;transform:rotate(-45deg) scale(0);margin-top:-2px;transition:transform .25s}
+    .tasks input:checked{background:var(--g);border-color:var(--g)}
+    .tasks input:checked::after{transform:rotate(-45deg) scale(1)}
+    .tasks .t{flex:1;min-width:0;font-weight:600;font-size:.93rem;transition:color .25s}
+    .tasks input:checked~.t{color:#8DAA9C;text-decoration:line-through}
+    .tasks time{font-size:.8rem;color:var(--muted)}
+    .tasks .i{width:18px;height:18px;color:var(--g)}
+    .tasks .ed{border:0;background:var(--bg);color:var(--muted);width:32px;height:32px;border-radius:50%;display:grid;place-items:center;margin-left:8px;flex:none}
+    .tasks .ed .i{color:inherit;width:16px;height:16px}
+    .tasks .tag{font:700 .64rem var(--fd);background:var(--soft);color:var(--dm);border-radius:99px;padding:1px 8px;margin-left:6px;vertical-align:middle;text-decoration:none;display:inline-block}
+    .empty{padding:24px 0;text-align:center;color:var(--muted);font-size:.9rem}
+
+    .seg{display:flex;gap:4px;padding:4px;border-radius:999px;background:var(--bg);border:1px solid var(--bd)}
+    .seg button{border:0;background:none;padding:6px 12px;border-radius:999px;font:700 .78rem var(--fd);color:var(--muted);transition:background .25s,color .25s}
+    .seg button[aria-pressed=true]{background:var(--g);color:#fff;box-shadow:0 6px 14px rgba(46,125,91,.25)}
+    .big b{display:block;font:800 2.6rem/1.05 var(--fd);color:var(--d);letter-spacing:-.04em;margin:2px 0 8px}
+    .delta{display:inline-flex;padding:4px 10px;border-radius:999px;background:var(--soft);color:var(--dm);font:700 .78rem var(--fd)}
+    .mini{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:16px 0}.mini div{background:var(--bg);border:1px solid var(--bd);border-radius:16px;padding:10px 12px}.mini b{display:block;font:800 1.1rem var(--fd);color:var(--d)}
+    .bars{display:flex;align-items:flex-end;gap:8px;height:130px}
+    .bars div{flex:1;height:100%;display:flex;flex-direction:column;justify-content:flex-end;align-items:center;gap:6px;min-width:0}
+    .bars i{display:block;width:100%;max-width:38px;border-radius:10px 10px 6px 6px;background:var(--mint);min-height:4px;transition:height .5s cubic-bezier(.2,.8,.2,1)}
+    .bars div.top i{background:var(--g)}.bars div.no i{background:var(--soft)}
+    .bars em{font:700 .62rem var(--fd);font-style:normal;color:var(--d);white-space:nowrap}
+    .ax{display:flex;gap:8px;margin-top:6px}.ax span{flex:1;text-align:center;font-size:.7rem;color:var(--muted);min-width:0;white-space:nowrap}
+
+    .cats{list-style:none;margin:0;padding:0;display:grid;gap:12px}
+    .cats li{display:grid;grid-template-columns:36px 1fr auto;gap:2px 12px;align-items:center}
+    .cats .ico{grid-row:span 2;width:36px;height:36px;border-radius:12px;background:var(--soft);color:var(--g);display:grid;place-items:center}
+    .cats .ico .i{width:18px;height:18px}
+    .cats .n{font:600 .9rem var(--fd);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.cats .a{font:800 .9rem var(--fd);color:var(--d)}
+    .cats i{grid-column:2/4;height:7px;border-radius:7px;background:var(--soft);overflow:hidden}
+    .cats i b{display:block;height:100%;border-radius:7px;background:var(--g);transition:width .5s cubic-bezier(.2,.8,.2,1)}
+
+    dialog{border:1px solid var(--bd);border-radius:24px;padding:18px;width:calc(100% - 32px);max-width:420px;box-shadow:0 24px 60px rgba(14,59,46,.25);color:var(--ink)}
+    dialog::backdrop{background:rgba(7,29,22,.4)}
+    dialog label{display:block;font:700 .78rem var(--fd);margin:14px 0 6px;color:var(--d)}
+    dialog select,dialog .tin{width:100%;border:0;border-radius:12px;background:var(--soft);padding:12px;font-weight:600;font-size:.92rem}
+    dialog .two{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+    dialog .hint{font-size:.72rem;color:var(--muted);margin-top:6px}
+    .x{border:0;background:var(--bg);width:34px;height:34px;border-radius:50%;font-size:1.2rem;line-height:1}
+
+    @media(min-width:700px){.wrap{padding-inline:28px}}
+    @media(min-width:1024px){.s5{grid-column:span 5}.s7{grid-column:span 7}}
+    @media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important;scroll-behavior:auto!important}}
+  </style>
+</head>
+<body>
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+    <symbol id="drop" viewBox="0 0 24 24"><path d="M12 3s6 6.500 6 11a6 6 0 0 1-12 0c0-4.500 6-11 6-11z"/></symbol>
+    <symbol id="sprout" viewBox="0 0 24 24"><path d="M12 21v-9M12 12C12 8 9 6 5 6c0 4 2 6 7 6zM12 14c0-3 2-5 6-5 0 3-2 5-6 5z"/></symbol>
+    <symbol id="chip" viewBox="0 0 24 24"><rect x="7" y="7" width="10" height="10" rx="2"/><path d="M10 3v4M14 3v4M10 17v4M14 17v4M3 10h4M3 14h4M17 10h4M17 14h4"/></symbol>
+    <symbol id="basket" viewBox="0 0 24 24"><path d="M3 10h18l-2 10H5zM8 10l3-6M16 10l-3-6"/></symbol>
+    <symbol id="tool" viewBox="0 0 24 24"><path d="M14 6l4 4-9 9H5v-4zM12 8l4 4"/></symbol>
+    <symbol id="clip" viewBox="0 0 24 24"><rect x="6" y="4" width="12" height="17" rx="2"/><path d="M9 4h6v3H9zM9 12h6M9 16h4"/></symbol>
+  </svg>
+
+  <div class="wrap">
+    <header>
+      <a href="dashboardPage.html" aria-label="Kembali">←</a>
+      <div><h1>Tugas</h1><span id="bdg"></span></div>
+    </header>
+
+    <div class="grid">
+      <section class="hero s5">
+        <div class="top">
+          <div><span class="hl">Tugas hari ini</span><div class="num"><b id="dn">0</b><span id="of">dari 0 tugas</span></div></div>
+          <div class="ring"><svg viewBox="0 0 80 80" aria-hidden="true"><circle cx="40" cy="40" r="34"/><circle id="rg" class="pg" cx="40" cy="40" r="34" stroke-dasharray="0 214"/></svg><div><b id="pct">0%</b><small>selesai</small></div></div>
+        </div>
+        <div class="tiles"><div><b id="ok">0</b>Selesai</div><div><b id="lf">0</b>Tersisa</div><div><b id="sk">0</b>Hari beruntun</div></div>
+        <div class="cta"><button class="btn w" type="button" id="add">+ Tambah tugas</button><a class="btn g" href="#rekap">Lihat rekap</a></div>
+      </section>
+
+      <section class="card s7">
+        <div class="head"><h2>Tugas Hari Ini</h2><div class="prog"><i id="bar"></i></div></div>
+        <ul class="tasks" id="list"></ul>
+      </section>
+
+      <section class="card s7" id="rekap">
+        <div class="head">
+          <h2>Rekap Penyelesaian</h2>
+          <div class="seg" role="group" aria-label="Periode">
+            <button type="button" data-p="w" aria-pressed="true">Minggu</button>
+            <button type="button" data-p="m" aria-pressed="false">Bulan</button>
+            <button type="button" data-p="y" aria-pressed="false">Tahun</button>
+          </div>
+        </div>
+        <div class="big"><span class="lbl" id="pl"></span><b id="pp">0%</b><span class="delta" id="dl"></span></div>
+        <div class="mini"><div><span class="lbl">Selesai</span><b id="rd">0</b></div><div><span class="lbl">Terlewat</span><b id="rm">0</b></div><div><span class="lbl">Hari sempurna</span><b id="rp">0</b></div></div>
+        <div class="bars" id="bars" aria-label="Grafik persentase penyelesaian"></div>
+        <div class="ax" id="ax"></div>
+      </section>
+
+      <section class="card s5">
+        <div class="head"><h2>Per Tugas</h2></div>
+        <ul class="cats" id="per"></ul>
+      </section>
+    </div>
+  </div>
+
+  <dialog id="dlg">
+    <form id="f">
+      <div class="head" style="margin:0"><h2 id="dt" style="font:800 1.12rem var(--fd);color:var(--d)">Tambah tugas</h2><button class="x" type="button" id="cl" aria-label="Tutup">×</button></div>
+      <label for="fn">Nama tugas</label><input id="fn" class="tin" maxlength="60" placeholder="Contoh: siram bedengan tomat" required>
+      <div class="two">
+        <div><label for="fi">Jenis</label><select id="fi"></select></div>
+        <div><label for="ft">Jam</label><input id="ft" class="tin" type="time" value="07:00" required></div>
+      </div>
+      <label for="fr">Pengulangan</label><select id="fr"><option value="d">Setiap hari</option><option value="o">Hari ini saja</option></select>
+      <p class="hint" id="rh" hidden>Pengulangan tidak bisa diubah supaya rekap tetap akurat.</p>
+      <div class="cta"><button class="btn" type="submit">Simpan</button><button class="btn rm" type="button" id="rmv" hidden>Hapus</button></div>
+    </form>
+  </dialog>
+
+  <script>
+    (() => {
+      const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)];
+      const esc = s => String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+      const KEY = 'siklus-tugas'; // { t: daftar tugas, d: { 'YYYY-MM-DD': [id tugas selesai] } }
+      const ICN = { drop: 'Penyiraman', sprout: 'Tanaman', chip: 'Sensor & alat', basket: 'Panen', tool: 'Perawatan', clip: 'Lainnya' };
+      const iso = k => { const x = new Date(); x.setDate(x.getDate() - k); return new Date(x - x.getTimezoneOffset() * 6e4).toISOString().slice(0, 10); };
+      const t00 = new Date(iso(0) + 'T00:00');
+      const agoOf = dt => Math.round((t00 - dt) / 864e5);
+      const dstr = k => { const x = new Date(); x.setDate(x.getDate() - k); return x.toLocaleDateString('id-ID', { day: 'numeric', month: 'short' }); };
+      const TODAY = iso(0);
+
+      // data contoh sampai user menambah tugas pertamanya
+      const rnd = s => { let h = 2166136261; for (const c of s) { h ^= c.charCodeAt(0); h = Math.imul(h, 16777619); } return ((h >>> 0) % 1000) / 1000; };
+      let T = null, D = null, demo = false;
+      try { const s = JSON.parse(localStorage.getItem(KEY)); if (s && Array.isArray(s.t)) { T = s.t; D = s.d || {}; } } catch (e) {}
+      if (!T) {
+        demo = true;
+        T = [['Siram bedengan tomat', 'drop', '07:00'], ['Cek pertumbuhan jagung', 'sprout', '09:30'], ['Cek baterai sensor tanah', 'chip', '11:00'], ['Siapkan panen sore', 'basket', '15:00']].map(([n, i, tm], k) => ({ id: 'd' + k, n, i, tm, r: 'd', d: iso(400) }));
+        D = {};
+        for (let k = 1; k <= 400; k++) {
+          const s = iso(k), p = .62 + .3 * (1 - k / 400) - (new Date(s + 'T00:00').getDay() === 0 ? .12 : 0);
+          D[s] = T.filter(t => k <= 5 || rnd(s + t.id) < p).map(t => t.id);
+        }
+      }
+      const save = () => { if (demo) return; try { localStorage.setItem(KEY, JSON.stringify({ t: T, d: D })); } catch (e) {} };
+
+      const sched = s => T.filter(t => t.r === 'd' ? t.d <= s : t.d === s);
+      const isDone = (s, id) => (D[s] || []).includes(id);
+      const day = k => { const s = iso(k), L = sched(s); return { sc: L.length, dn: L.filter(t => isDone(s, t.id)).length }; };
+      function range(a, b) { let sc = 0, dn = 0, pf = 0; for (let k = a; k >= b; k--) { const r = day(k); sc += r.sc; dn += r.dn; if (r.sc && r.sc === r.dn) pf++; } return { sc, dn, pf, pct: sc ? Math.round(dn / sc * 100) : null }; }
+      function streak() { let n = 0; for (let k = day(0).sc && day(0).sc === day(0).dn ? 0 : 1; k < 800; k++) { const r = day(k); if (!r.sc) continue; if (r.sc !== r.dn) break; n++; } return n; }
+
+      let per = 'w';
+      function periods() {
+        const now = new Date();
+        if (per === 'w') return { b: [6, 5, 4, 3, 2, 1, 0].map(k => [k, k]), prev: [13, 7], lbl: b => ['Min', 'Sen', 'Sel', 'Rab', 'Kam', 'Jum', 'Sab'][new Date(iso(b[0]) + 'T00:00').getDay()], name: '7 hari terakhir' };
+        if (per === 'm') return { b: [0, 1, 2, 3, 4, 5].map(j => [29 - 5 * j, 25 - 5 * j]), prev: [59, 30], lbl: b => dstr(b[0]), name: '30 hari terakhir' };
+        const b = []; for (let i = 11; i >= 0; i--) { const f = new Date(now.getFullYear(), now.getMonth() - i, 1), l = i ? new Date(now.getFullYear(), now.getMonth() - i + 1, 0) : t00; b.push([agoOf(f), agoOf(l)]); }
+        const pf = new Date(now.getFullYear(), now.getMonth() - 23, 1);
+        return { b, prev: [agoOf(pf), b[0][0] + 1], lbl: x => new Date(now.getFullYear(), now.getMonth() - (11 - b.indexOf(x)), 1).toLocaleDateString('id-ID', { month: 'short' }), name: '12 bulan terakhir' };
+      }
+
+      function render() {
+        const L = sched(TODAY).sort((a, z) => a.tm.localeCompare(z.tm)), td = day(0), pct = td.sc ? Math.round(td.dn / td.sc * 100) : 0;
+        $('#bdg').innerHTML = demo ? '<span class="badge">Data contoh · tugas pertamamu menggantikannya</span>' : `<span class="lbl">${new Date().toLocaleDateString('id-ID', { weekday: 'long', day: 'numeric', month: 'long' })}</span>`;
+        $('#dn').textContent = td.dn; $('#of').textContent = 'dari ' + td.sc + ' tugas'; $('#pct').textContent = pct + '%';
+        $('#ok').textContent = td.dn; $('#lf').textContent = td.sc - td.dn; $('#sk').textContent = streak();
+        const C = 2 * Math.PI * 34; $('#rg').setAttribute('stroke-dasharray', `${C * pct / 100} ${C}`);
+        $('#bar').style.width = pct + '%';
+        $('#list').innerHTML = L.length ? L.map(t => `<li><label><input type="checkbox" data-id="${esc(t.id)}" ${isDone(TODAY, t.id) ? 'checked' : ''}><svg class="i"><use href="#${t.i}"/></svg><span class="t">${esc(t.n)}${t.r === 'o' ? '<i class="tag">Sekali</i>' : ''}</span><time>${t.tm.replace(':', '.')}</time></label><button class="ed" type="button" data-edit="${esc(t.id)}" aria-label="Ubah ${esc(t.n)}"><svg class="i"><use href="#tool"/></svg></button></li>`).join('') : '<p class="empty">Belum ada tugas hari ini. Ketuk Tambah tugas.</p>';
+
+        // rekap
+        const P = periods(), bk = P.b.map(b => ({ ...range(b[0], b[1]), b })), tot = range(P.b[0][0], 0), pv = range(P.prev[0], P.prev[1]);
+        $$('.seg button').forEach(x => x.setAttribute('aria-pressed', x.dataset.p === per));
+        $('#pl').textContent = P.name;
+        $('#pp').textContent = (tot.pct ?? 0) + '%';
+        $('#dl').textContent = pv.pct == null || tot.pct == null ? 'Belum ada pembanding periode sebelumnya' : tot.pct === pv.pct ? 'Sama dengan periode sebelumnya' : (tot.pct > pv.pct ? 'Naik ' : 'Turun ') + Math.abs(tot.pct - pv.pct) + ' poin dari periode sebelumnya';
+        $('#rd').textContent = tot.dn; $('#rm').textContent = tot.sc - tot.dn; $('#rp').textContent = tot.pf + ' hari';
+        const best = Math.max(...bk.map(x => x.pct ?? -1));
+        $('#bars').innerHTML = bk.map(x => `<div class="${x.pct == null ? 'no' : x.pct === best ? 'top' : ''}"><em>${x.pct == null ? '' : x.pct + '%'}</em><i style="height:${(x.pct || 0) * .78}%"></i></div>`).join('');
+        $('#ax').innerHTML = bk.map(x => `<span>${P.lbl(x.b)}</span>`).join('');
+
+        const rows = T.map(t => { let sc = 0, dn = 0; for (let k = P.b[0][0]; k >= 0; k--) { const s = iso(k); if (t.r === 'd' ? t.d <= s : t.d === s) { sc++; if (isDone(s, t.id)) dn++; } } return { t, sc, dn, p: sc ? Math.round(dn / sc * 100) : 0 }; }).filter(r => r.sc).sort((a, z) => z.p - a.p);
+        $('#per').innerHTML = rows.length ? rows.map(r => `<li><div class="ico"><svg class="i"><use href="#${r.t.i}"/></svg></div><span class="n">${esc(r.t.n)}</span><span class="a">${r.p}%</span><i><b style="width:${r.p}%"></b></i></li>`).join('') : '<p class="empty">Belum ada data di periode ini.</p>';
+      }
+
+      // centang tugas hari ini
+      $('#list').addEventListener('change', e => {
+        const id = e.target.dataset.id; if (!id) return;
+        const a = D[TODAY] || (D[TODAY] = []), k = a.indexOf(id);
+        if (e.target.checked && k < 0) a.push(id); else if (!e.target.checked && k >= 0) a.splice(k, 1);
+        save(); render();
+      });
+
+      // tambah / ubah / hapus
+      const dlg = $('#dlg'); let editId = null;
+      $('#fi').innerHTML = Object.entries(ICN).map(([k, v]) => `<option value="${k}">${v}</option>`).join('');
+      function open(t) {
+        editId = t ? t.id : null; $('#f').reset();
+        $('#dt').textContent = t ? 'Ubah tugas' : 'Tambah tugas'; $('#rmv').hidden = !t; $('#fr').disabled = !!t; $('#rh').hidden = !t;
+        if (t) { $('#fn').value = t.n; $('#fi').value = t.i; $('#ft').value = t.tm; $('#fr').value = t.r; }
+        dlg.showModal(); $('#fn').focus();
+      }
+      $('#add').addEventListener('click', () => open());
+      $('#cl').addEventListener('click', () => dlg.close());
+      $('#f').addEventListener('submit', e => {
+        e.preventDefault();
+        const v = { n: $('#fn').value.trim(), i: $('#fi').value, tm: $('#ft').value || '07:00' };
+        if (!v.n) return $('#fn').focus();
+        if (editId) Object.assign(T.find(t => t.id === editId), v);
+        else { if (demo) { T = []; D = {}; demo = false; } T.push({ id: 'x' + Date.now(), ...v, r: $('#fr').value, d: TODAY }); }
+        save(); dlg.close(); render();
+      });
+      $('#rmv').addEventListener('click', () => { if (!confirm('Hapus tugas ini? Riwayatnya ikut hilang dari rekap.')) return; T = T.filter(t => t.id !== editId); save(); dlg.close(); render(); });
+      $('#list').addEventListener('click', e => { const b = e.target.closest('.ed'); if (b) open(T.find(t => t.id === b.dataset.edit)); });
+      $$('.seg button').forEach(b => b.addEventListener('click', () => { per = b.dataset.p; render(); }));
+      render();
+    })();
+  </script>
+</body>
+</html>
