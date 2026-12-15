@@ -1,0 +1,211 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Siklus · Guide tanaman</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--g:#2E7D5B;--soft:#D6F7E8;--d:#0E3B2E;--dm:#174D38;--mint:#5EBE97;--bg:#F2FBF7;--ink:#071D16;--muted:#3D5C50;--bd:#CBEFDD;--amb:#FBF3DC;--ambt:#6B5320;--fd:'Plus Jakarta Sans',system-ui,sans-serif;--fb:'Inter',system-ui,sans-serif}
+*{box-sizing:border-box}
+html{overflow-x:clip;scroll-behavior:smooth}
+body{margin:0;overflow-x:clip;font:400 1rem/1.5 var(--fb);color:var(--ink);-webkit-font-smoothing:antialiased;background:radial-gradient(rgba(46,125,91,.14) 1.3px,transparent 1.4px) 0 0/24px 24px,var(--bg)}
+button{font:inherit;color:inherit;cursor:pointer}
+h1,h2,h3,p{margin:0}
+:focus-visible{outline:3px solid var(--mint);outline-offset:2px}
+.gp{max-width:860px;margin:auto;padding:calc(env(safe-area-inset-top,0px) + 18px) 16px calc(env(safe-area-inset-bottom,0px) + 110px)}
+.gp-top{display:flex;gap:12px;align-items:center}
+.gp-top a{flex:none;width:46px;height:46px;border-radius:50%;background:#fff;box-shadow:0 6px 16px rgba(14,59,46,.12);display:grid;place-items:center;text-decoration:none;color:var(--d);font-size:1.2rem}
+.gp-top h1{font:800 1.5rem var(--fd);letter-spacing:-.02em;color:var(--d)}
+.gp-top p{font-size:.82rem;color:var(--muted)}
+
+/* daftar */
+.tl-q{width:100%;border:1.5px solid #CFE6DB;border-radius:99px;padding:11px 18px;font:inherit;font-size:.9rem;background:#fff;color:var(--ink);margin:16px 0 12px}
+.tl-chips{display:flex;gap:8px;overflow-x:auto;scrollbar-width:none;margin-bottom:14px}
+.tl-chips button{flex:none;border:1.5px solid #CFE6DB;background:#fff;border-radius:99px;padding:9px 16px;font-weight:600;font-size:.84rem;color:var(--d)}
+.tl-chips [aria-pressed=true]{background:var(--d);border-color:var(--d);color:#fff}
+.gd-grid{display:grid;gap:12px;grid-template-columns:repeat(2,minmax(0,1fr))}@media(min-width:620px){.gd-grid{grid-template-columns:repeat(3,minmax(0,1fr))}}@media(min-width:900px){.gd-grid{grid-template-columns:repeat(4,minmax(0,1fr))}}
+.gd{display:block;background:#fff;border-radius:24px;padding:10px;box-shadow:0 6px 20px #0e3b2e0f;text-decoration:none;color:var(--d);transition:transform .2s,box-shadow .2s}.gd:hover{transform:translateY(-4px);box-shadow:0 12px 28px #0e3b2e1c}
+.gd-art{position:relative;aspect-ratio:1;border-radius:18px;overflow:hidden;margin-bottom:8px}.gd-art svg{position:absolute;inset:0;width:100%;height:100%}
+.gd b{display:block;font:700 .95rem var(--fd);padding:0 4px}.gd small{display:block;font-size:.72rem;color:var(--muted);padding:0 4px 2px}
+.tl-none{grid-column:1/-1;text-align:center;color:var(--muted);padding:18px;font-size:.88rem}
+.src{font-size:.76rem;color:var(--muted);margin-top:18px;text-align:center}
+
+/* guide per tanaman */
+.hero{display:grid;grid-template-columns:120px 1fr;gap:16px;align-items:center;border-radius:30px;padding:14px 18px 14px 14px;margin-top:16px}
+@media(min-width:620px){.hero{grid-template-columns:170px 1fr}}
+.hero-art{position:relative;aspect-ratio:1;border-radius:24px;background:#ffffffaa;overflow:hidden}.hero-art svg{position:absolute;inset:0;width:100%;height:100%}
+.hero p{font-size:.92rem;color:var(--d);line-height:1.45}
+.pills{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}.pills span{background:#fff;border-radius:99px;padding:4px 11px;font-size:.74rem;font-weight:700;color:var(--d)}
+.nav{position:sticky;top:env(safe-area-inset-top,0px);z-index:6;display:flex;gap:8px;overflow-x:auto;scrollbar-width:none;padding:12px 0 10px;margin-top:6px;background:linear-gradient(var(--bg) 78%,transparent)}
+.nav a{flex:none;border:1.5px solid #CFE6DB;background:#fff;border-radius:99px;padding:7px 14px;font:600 .8rem var(--fd);color:var(--d);text-decoration:none}
+.warn{background:var(--amb);color:var(--ambt);border-radius:18px;padding:12px 14px;font-size:.84rem;margin-top:6px}
+.s{margin-top:28px;scroll-margin-top:70px}
+.s>h2{font:800 1.2rem var(--fd);letter-spacing:-.02em;color:var(--d)}
+.lead{font-size:.88rem;color:var(--muted);margin:2px 0 14px}
+.jg{border:0;background:none;padding:0;font:inherit;color:inherit;font-weight:inherit;border-bottom:2px dotted var(--mint);cursor:help;border-radius:2px}.jg:hover{background:var(--soft)}
+
+/* jalur 4 tahap */
+.path{display:grid;gap:14px}
+.stn{display:grid;grid-template-columns:72px minmax(0,1fr);gap:14px;position:relative}
+.stn:not(:last-child)::before{content:"";position:absolute;left:35px;top:78px;bottom:-14px;border-left:3px dashed #9FD3B8}
+.stn-art{position:relative;width:72px;height:72px;border-radius:24px}.stn-art svg{position:absolute;inset:0;width:100%;height:100%;border-radius:24px}
+.stn-n{position:absolute;left:-6px;top:-6px;width:26px;height:26px;border-radius:50%;background:var(--d);color:#fff;font:800 .8rem/26px var(--fd);text-align:center;border:2px solid var(--bg)}
+.stn-b{background:#fff;border:1px solid var(--bd);border-radius:22px;padding:14px 16px;min-width:0}
+.stn-b h3{font:800 1.02rem var(--fd);color:var(--d)}
+.stn-b em{display:block;font-style:normal;font-size:.8rem;color:var(--muted);margin:2px 0 8px}
+.stn-b ul{margin:0;padding-left:18px;display:grid;gap:5px;font-size:.92rem}
+.stn-b .none{font-size:.86rem;color:var(--muted)}
+.stn-b .pill{display:inline-block;margin-top:10px;background:var(--soft);border-radius:99px;padding:4px 12px;font-size:.76rem;font-weight:700;color:var(--d)}
+
+/* ubin */
+.tiles{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.tile{background:#fff;border:1px solid var(--bd);border-radius:20px;padding:14px;min-width:0}.tile.w2{grid-column:1/-1}.tile.amb{background:var(--amb);border-color:#EAD9A4}
+.tile small{display:block;font-size:.74rem;color:var(--muted)}
+.tile b{display:block;font:800 1.2rem var(--fd);color:var(--d);letter-spacing:-.02em;margin-top:2px}
+.tile p{font-size:.8rem;color:var(--muted);margin-top:4px;line-height:1.4}
+.tile .tag{display:inline-block;margin-top:6px;background:#fff;border-radius:99px;padding:2px 9px;font-size:.7rem;font-weight:700;color:var(--ambt)}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}.chips span{background:var(--soft);border-radius:99px;padding:4px 11px;font-size:.8rem;font-weight:600;color:var(--d)}
+.phb{position:relative;height:14px;border-radius:14px;margin:16px 0 6px;background:linear-gradient(90deg,#E8B84F,#9ED8B4 50%,#7DB4DE)}
+.phb i{position:absolute;top:-4px;bottom:-4px;border:3px solid var(--d);border-radius:12px;background:#ffffff55}
+.phl{position:relative;height:16px;font-size:.7rem;color:var(--muted)}.phl span{position:absolute;white-space:nowrap}
+.dots svg{width:100%;max-width:340px;display:block;margin:6px auto 0}
+
+/* jadwal */
+.tr{padding:12px 0;border-top:1px solid var(--bd)}.tr:first-child{border:0;padding-top:0}
+.tr div{display:flex;justify-content:space-between;gap:10px;font-size:.9rem}.tr b{font-weight:700;color:var(--d)}
+.trk{height:8px;border-radius:8px;background:var(--soft);position:relative;margin-top:10px}.trk i{position:absolute;top:-3px;height:14px;min-width:14px;border-radius:14px;background:var(--g)}
+.box{background:#fff;border:1px solid var(--bd);border-radius:22px;padding:16px}
+
+/* hama */
+.hm{display:grid;gap:10px}@media(min-width:620px){.hm{grid-template-columns:1fr 1fr}}
+.hm .col{background:#fff;border:1px solid var(--bd);border-radius:20px;padding:14px}.hm h3{font:700 .95rem var(--fd);color:var(--d)}.hm small{display:block;color:var(--muted);font-size:.76rem}
+.hm ul{list-style:none;margin:10px 0 0;padding:0;display:flex;flex-wrap:wrap;gap:6px}.hm li{background:var(--soft);border-radius:99px;padding:4px 12px;font-size:.82rem;font-weight:600}
+.hm .kosong{font-size:.84rem;color:var(--muted);margin-top:8px}
+.safe{background:var(--d);color:#E6F7EF;border-radius:22px;padding:16px;margin-top:10px;font-size:.88rem}.safe b{color:#fff}.safe .jg{border-color:#9FD3B8}
+
+details.lahan{background:#fff;border:1px solid var(--bd);border-radius:20px;margin-top:28px}
+details.lahan summary{cursor:pointer;list-style:none;padding:15px 16px;font:800 1rem var(--fd);color:var(--d);display:flex;justify-content:space-between;align-items:center}
+details.lahan summary::-webkit-details-marker{display:none}details.lahan summary::after{content:"+";width:26px;height:26px;border-radius:50%;background:var(--soft);color:var(--g);display:grid;place-items:center}details.lahan[open] summary::after{content:"–"}
+details.lahan .in{padding:0 16px 16px;font-size:.88rem}
+.kv{display:flex;justify-content:space-between;gap:12px;padding:8px 0;border-top:1px solid var(--bd)}.kv span{color:var(--muted)}.kv b{text-align:right}
+
+.kamus{display:grid;gap:8px;margin-top:10px}.kamus div{background:#fff;border:1px solid var(--bd);border-radius:16px;padding:10px 14px;font-size:.84rem}.kamus b{color:var(--d)}
+.about{font-size:.8rem;color:var(--muted);margin-top:10px;line-height:1.5}
+
+/* tombol bawah */
+.cta{position:fixed;left:0;right:0;bottom:0;z-index:20;padding:12px 16px calc(env(safe-area-inset-bottom,0px) + 12px);background:rgba(255,255,255,.94);backdrop-filter:blur(12px);border-top:1px solid var(--bd)}
+.cta a,.cta button{display:flex;justify-content:center;align-items:center;max-width:640px;margin:auto;width:100%;border:0;border-radius:99px;background:var(--g);color:#fff;padding:14px 28px;font:700 1rem var(--fd);text-decoration:none;box-shadow:0 10px 24px rgba(46,125,91,.3)}
+
+/* penjelas istilah */
+#gl{position:fixed;left:0;right:0;bottom:0;z-index:50;max-width:640px;margin:auto;transform:translateY(110%);transition:transform .25s;padding:18px 20px calc(env(safe-area-inset-bottom,0px) + 20px);background:#fff;border-radius:26px 26px 0 0;box-shadow:0 -14px 40px rgba(7,29,22,.22)}
+#gl.on{transform:none}#gl small{color:var(--g);font-weight:700;font-size:.74rem}#gl b{display:block;font:800 1.1rem var(--fd);color:var(--d);margin:2px 0 6px}#gl p{font-size:.95rem}
+#gl button{margin-top:14px;border:0;border-radius:99px;background:var(--soft);color:var(--d);font-weight:700;padding:10px 22px}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+<div class="gp" id="app"></div>
+<div id="gl" role="dialog" aria-live="polite" aria-label="Penjelasan istilah"><small>Apa artinya?</small><b id="gl_t"></b><p id="gl_p"></p><button type="button" id="gl_x">Mengerti</button></div>
+<script src="tanaman.js"></script>
+<script src="panduan.js"></script>
+<script>
+const $=i=>document.getElementById(i),cap=s=>s?s.charAt(0).toUpperCase()+s.slice(1):s;
+const art=(k,p)=>`<svg viewBox="35 30 230 260" preserveAspectRatio="xMidYMax meet">${gambarTanaman(k,p)}</svg>`;
+const q=new URLSearchParams(location.search).get('t'),k=PANDUAN[q]&&T[q]?q:null;
+let SEEN=new Set(),gf='semua';
+const J=(s,force)=>jelaskan(s,SEEN,force);
+
+/* ---------- daftar tanaman ---------- */
+function daftar(){
+  $('app').innerHTML=`<header class="gp-top"><a href="tanamankuPage.html" aria-label="Kembali">←</a><div><h1>Guide tanaman</h1><p>${Object.keys(T).length} tanaman, tanpa harus menanamnya dulu</p></div></header>
+  <input class="tl-q" type="search" id="g_q" placeholder="Cari tanaman…" aria-label="Cari tanaman"><div class="tl-chips" id="g_f"></div><div class="gd-grid" id="g_l"></div>
+  <p class="src">Sumber: Panduan Budidaya Sayuran dan Tanaman Obat di Pekarangan, Ditjen Hortikultura Kementan, 2022</p>`;
+  const isi=()=>{const s=$('g_q').value.trim().toLowerCase(),L=Object.keys(T).filter(x=>(gf==='semua'||T[x].j===gf)&&T[x].n.toLowerCase().includes(s));
+    $('g_f').innerHTML=[['semua','Semua'],...Object.entries(JENIS).map(([a,b])=>[a,cap(b.replace('Sayuran ',''))])].map(([a,b])=>`<button data-g="${a}" aria-pressed="${a===gf}">${b}</button>`).join('');
+    $('g_l').innerHTML=L.length?L.map(x=>`<a class="gd" href="guidePage.html?t=${x}"><div class="gd-art" style="background:${T[x].bg}">${art(x,.62)}</div><b>${T[x].n}</b><small>${JENIS[T[x].j]} · panen ±${T[x].max} hari</small></a>`).join(''):'<p class="tl-none">Tanaman tidak ditemukan.</p>'};
+  $('g_q').oninput=isi;$('g_f').onclick=e=>{const b=e.target.closest('[data-g]');if(b){gf=b.dataset.g;isi()}};isi();
+}
+
+/* ---------- guide satu tanaman ---------- */
+const num=s=>{const m=String(s).match(/^(\d+)(?:-(\d+))?$/);return m?[+m[1],+(m[2]||m[1])]:null};
+const f1=n=>n.toLocaleString('id-ID',{maximumFractionDigits:1});
+function per10(v){const n=num(v);return n?(n[0]===n[1]?f1(n[0]/10):f1(n[0]/10)+'–'+f1(n[1]/10)):null}
+const list=s=>'<ul>'+s.split(';').map(x=>x.trim()).filter(Boolean).map(x=>`<li>${J(cap(x))}</li>`).join('')+'</ul>';
+
+function guide(){
+  const t=T[k],P=PANDUAN[k],dtn=ambilTanam().some(r=>r.k===k),ref=document.referrer.includes('detailTanamanPage');
+  SEEN=new Set();
+  const perb=P.perb.toLowerCase();
+  /* tahap 1-4 */
+  const stn=(n,judul,p,intro,isi)=>`<div class="stn"><div class="stn-art" style="background:${t.bg}">${art(k,p)}<span class="stn-n">${n}</span></div><div class="stn-b"><h3>${judul}</h3><em>${intro}</em>${isi}</div></div>`;
+  const kosong=`<p class="none">Buku tidak merinci tahap ini (lihat halaman ${P.hal}).</p>`;
+  const path=[
+    stn(1,'Benih & semai',.06,`Tahap persiapan sebelum menyentuh tanah. Bahan tanam yang dipakai: ${J(perb)}.`,P.l1?list(P.l1):kosong),
+    stn(2,'Tanam',.25,'Memindahkan atau menaruh bahan tanam ke tempat tumbuhnya.',P.l2?list(P.l2):kosong),
+    stn(3,'Rawat',.55,'Pekerjaan rutin selama tanaman tumbuh, sampai siap dipanen.',P.l3?list(P.l3):kosong),
+    stn(4,'Panen',.95,`Waktu dan cara memetik hasil. Hasil yang dipanen: ${P.bentuk.toLowerCase()}.`,(P.l4?list(P.l4):`<p class="none">Buku tidak merinci cara panen di bab ini.</p>`)+`<span class="pill">Umur panen menurut tabel buku: ${rng(P.umur)}</span>`)
+  ].join('');
+  /* syarat tumbuh */
+  const rendah=/rendah/i.test(P.tinggi);
+  const ph=P.ph.replace(/,/g,'.').split('-').map(Number),pl=Math.max(0,(ph[0]-4)/4*100),pw=Math.max(6,((ph[1]||ph[0])-ph[0])/4*100);
+  const syarat=`<div class="tiles">
+    <div class="tile"><small>Suhu</small><b>${rng(P.suhu)} °C</b><p>Suhu udara yang paling nyaman untuk tanaman ini.</p></div>
+    <div class="tile"><small>Ketinggian tempat</small><b>${rendah?'Rendah sampai tinggi':rng(P.tinggi)+' mdpl'}</b><p>${rendah?J('Bisa tumbuh di dataran rendah sampai dataran tinggi. Ketinggian diukur dalam mdpl.'):J('Tinggi tempat dari permukaan laut (mdpl). Makin tinggi, makin sejuk.')}</p></div>
+    <div class="tile w2"><small>${J('pH',1)} tanah</small><b>${rng(P.ph)}</b><div class="phb"><i style="left:${pl}%;width:${pw}%"></i></div><div class="phl"><span style="left:0">4 · asam</span><span style="left:75%;transform:translateX(-50%)">7 · netral</span><span style="right:0">8 · basa</span></div><p>Kotak gelap adalah rentang pH yang cocok. Tanah di rentang ini paling bersahabat untuk ${t.n.toLowerCase()}.</p></div>
+    <div class="tile w2"><small>Jenis tanah yang cocok</small>${P.tanah.length?`<div class="chips">${P.tanah.map(x=>`<span>${J(x,1)}</span>`).join('')}</div>`:'<b>Tidak dicantumkan buku</b>'}<p>Ini acuan buku untuk lahan. Panduan khusus per ukuran pot belum tersedia.</p></div></div>`;
+  /* jarak tanam */
+  const jr=P.jarak.split('x').map(x=>num(x.trim().replace(/\s/g,''))),a=jr[0]?jr[0][0]:0,b=jr[1]?jr[1][0]:a,rg=/\d-\d/.test(P.jarak),sc=Math.min(190/(3*a||1),80/(2*b||1)),X=i=>40+i*a*sc,Y=j=>22+j*b*sc;
+  let dots='';for(let j=0;j<3;j++)for(let i=0;i<4;i++)dots+=`<circle cx="${X(i)}" cy="${Y(j)}" r="7" fill="#2E7D5B"/>`;
+  const jarak=a?`<div class="tile dots"><small>Jarak tanam</small><b>${rng(P.jarak)} cm</b><svg viewBox="0 0 280 130" role="img" aria-label="Denah jarak tanam">${dots}<path d="M${X(0)} 112H${X(1)}M${X(0)} 108v8M${X(1)} 108v8" stroke="#0E3B2E" stroke-width="2"/><text x="${(X(0)+X(1))/2}" y="127" text-anchor="middle" font-size="12" fill="#0E3B2E" font-weight="700">${a} cm</text><path d="M${X(3)+20} ${Y(0)}V${Y(1)}M${X(3)+16} ${Y(0)}h8M${X(3)+16} ${Y(1)}h8" stroke="#0E3B2E" stroke-width="2"/><text x="${X(3)+26}" y="${(Y(0)+Y(1))/2+4}" font-size="12" fill="#0E3B2E" font-weight="700">${b} cm</text></svg>
+      <p>Tiap titik adalah satu tanaman. Angka pertama (${a} cm) adalah jarak antar tanaman dalam satu baris, angka kedua (${b} cm) jarak antar baris.${rg?' Gambar memakai angka terkecil dari kisaran di buku.':''}</p></div>`:`<div class="tile"><small>Jarak tanam</small><b>${rng(P.jarak)||'Tidak dicantumkan'}</b></div>`;
+  /* jadwal bumbun & siang */
+  const rows=[['Bumbun',P.bumbun],['Siang I',P.s1],['Siang II',P.s2]].filter(r=>r[1]);
+  const ax=Math.max(10,...rows.map(r=>(num(r[1])||[0,0])[1]))*1.15;
+  const jadwal=rows.length?`<div class="box">${rows.map(([n,v])=>{const m=num(v),txt=m?'HST '+rng(v):rng(v)+(/minggu|bulan/.test(v)&&!/sekali/.test(v)?' setelah tanam':'');
+    return `<div class="tr"><div><b>${J(n,1)}</b><span>${J(txt)}</span></div>${m?`<div class="trk"><i style="left:${m[0]/ax*100}%;width:${Math.max(0,(m[1]-m[0])/ax*100)}%"></i></div>`:''}</div>`}).join('')}${rows.some(r=>num(r[1]))?'<p class="about">Garis menunjukkan kira-kira kapan pekerjaan itu dilakukan, dihitung sejak hari tanam.</p>':''}</div>`
+    :`<div class="box"><p class="about" style="margin:0">Buku tidak menjadwalkan bumbun atau siang khusus untuk tanaman ini. Lihat langkah “Rawat” di atas.</p></div>`;
+  /* pupuk */
+  const bad=x=>new RegExp(x,'i').test(P.cek);
+  const pk=[['Pupuk kandang',P.kdg,'ton/ha','kg'],['Urea',P.urea,'kg/ha','g'],['TSP',P.tsp,'kg/ha','g'],['KCl',P.kcl,'kg/ha','g'],['ZA',P.za,'kg/ha','g']].filter(r=>r[1]);
+  const pupuk=pk.length?`<div class="tiles">${pk.map(([n,v,u,s])=>{const w=n==='Urea'&&bad('urea'),m=!w&&per10(v);return `<div class="tile${w?' amb':''}"><small>${J(n,1)}</small><b>${rng(v)} ${num(v)?u:''}</b>${m?`<p>≈ ${m} ${s} per m²</p>`:''}${w?'<span class="tag">Perlu dicek ulang</span>':''}</div>`}).join('')}</div>
+    <p class="about">Angka buku di atas dihitung untuk 1 hektare (10.000 m², sekitar 1,4 lapangan sepak bola). Angka “per m²” hanyalah hitungan kasar dari tim kami, bukan anjuran buku. Buku belum menyediakan takaran khusus kebun rumahan atau pot, jadi untuk takaran pasti tanyakan ke penyuluh pertanian.</p>`
+    :`<div class="box"><p class="about" style="margin:0">Buku tidak mencantumkan takaran pupuk untuk tanaman ini.</p></div>`;
+  /* hama */
+  const H=P.hama,cl=(l)=>l.length?`<ul>${l.map(x=>`<li>${J(x,1)}</li>`).join('')}</ul>`:'<p class="kosong">Tidak disebut di ringkasan buku.</p>';
+  const hama=(H.h.length||H.p.length?`<div class="hm"><div class="col"><h3>Hama</h3><small>Serangga dan hewan kecil yang memakan atau menghisap tanaman</small>${cl(H.h)}</div><div class="col"><h3>Penyakit</h3><small>Gangguan akibat jamur atau bakteri</small>${cl(H.p)}</div></div>`:'')+(H.n?`<p class="about">${H.n}</p>`:'')
+    +`<div class="safe"><b>Tenang, jangan langsung menyemprot.</b> Mulai dari yang paling ringan: jaga kebun tetap bersih (${J('sanitasi')}), singkirkan hama dengan cara <i>mekanis</i> (diambil dengan tangan atau dijebak) atau <i>hayati</i> (memanfaatkan musuh alami hama), dan tanya penyuluh pertanian bila serangannya meluas. Aplikasi ini sengaja tidak memuat dosis maupun merek pestisida kimia.</div>`;
+  /* data lahan */
+  const lahan=`<details class="lahan"><summary>Angka skala lahan (per hektare)</summary><div class="in"><p class="about" style="margin:0 0 6px">Angka asli dari buku untuk kebun luas. Kebun rumahan tidak perlu mengikutinya persis.</p>
+    ${[['Kebutuhan benih / bahan tanam',P.benih],['Jumlah tanaman per hektare',P.pop?rng(P.pop)+' ribu':''],['Hasil panen',P.hasil?rng(P.hasil)+' ton':'']].filter(r=>r[1]).map(([a,v])=>`<div class="kv"><span>${a}</span><b>${J(rng(v))}</b></div>`).join('')}</div></details>`;
+  /* catatan data */
+  const cek=P.cek?`<div class="warn"><b>Catatan tim data:</b> “${P.cek}”. Artinya angka ini ditandai perlu dicek ulang, jadi jangan dijadikan patokan satu-satunya.</div>`:'';
+  const gab=P.gab?`<p class="about">Buku menggabungkan ${P.gab.toLowerCase()} dalam satu bab, jadi panduannya dipakai bersama.</p>`:'';
+  const body=`<section class="s" id="langkah"><h2>Empat tahap dari awal sampai panen</h2><p class="lead">Ikuti urutannya dari atas. Kata bergaris titik-titik bisa diketuk untuk dijelaskan.</p><div class="path">${path}</div></section>
+  <section class="s" id="syarat"><h2>Tanaman ini betah di mana?</h2><p class="lead">Semakin mirip kondisi tempatmu dengan ini, semakin mudah tanamannya tumbuh.</p>${syarat}</section>
+  <section class="s" id="jarak"><h2>Seberapa rapat menanamnya?</h2><p class="lead">Beri ruang supaya tiap tanaman kebagian cahaya, udara, dan makanan.</p>${jarak}</section>
+  <section class="s" id="jadwal"><h2>Kapan menimbun dan menyiangi?</h2><p class="lead">Dua pekerjaan perawatan yang dijadwalkan buku.</p>${jadwal}</section>
+  <section class="s" id="pupuk"><h2>Pupuk apa yang dipakai?</h2><p class="lead">Buku menyebut jenis pupuk berikut. Ketuk namanya untuk tahu gunanya.</p>${pupuk}</section>
+  <section class="s" id="hama"><h2>Siapa yang suka mengganggu?</h2><p class="lead">Hama dan penyakit utama untuk tanaman ini.</p>${hama}</section>
+  ${lahan}`;
+  const used=[...SEEN].sort((x,y)=>x-y);
+  $('app').innerHTML=`<header class="gp-top"><a href="${ref?'detailTanamanPage.html?t='+k:'guidePage.html'}" aria-label="Kembali">←</a><div><h1>${t.n}</h1><p>${P.kel} · buku halaman ${P.hal}</p></div></header>
+  <section class="hero" style="background:${t.bg}"><div class="hero-art">${art(k,.62)}</div><div><p>Singkatnya, kamu mulai dari ${J(perb)}, lalu memanen ${P.bentuk.toLowerCase()} sekitar ${rng(P.umur)} setelah tanam.</p><div class="pills"><span>${rng(P.umur)}</span><span>${rng(P.suhu)} °C</span><span>${JENIS[t.j]}</span></div></div></section>
+  <nav class="nav" aria-label="Isi guide">${[['langkah','4 tahap'],['syarat','Tempat'],['jarak','Jarak'],['jadwal','Jadwal'],['pupuk','Pupuk'],['hama','Hama']].map(([a,b])=>`<a href="#${a}">${b}</a>`).join('')}</nav>
+  ${cek}${gab}${body}
+  <section class="s"><h2>Istilah di halaman ini</h2><div class="kamus">${used.map(i=>`<div><b>${GL[i][1]}</b><br>${GL[i][2]}</div>`).join('')}</div>
+  <p class="about">Sumber utama: Panduan Budidaya Sayuran dan Tanaman Obat di Pekarangan, Ditjen Hortikultura Kementan, 2022 (halaman ${P.hal}). Panduan ini belum diuji di lapangan atau divalidasi penyuluh, dan lebih banyak untuk lahan dibanding pot.</p></section>
+  <div class="cta">${dtn?`<a href="detailTanamanPage.html?t=${k}">Lihat ${t.n} di Tanamanku</a>`:`<button type="button" id="go">Mulai menanam ${t.n}</button>`}</div>`;
+  const go=$('go');if(go)go.onclick=()=>{const a=ambilTanam();if(!a.some(r=>r.k===k)){a.push({k,mulai:tglIni()});simpanTanam(a)}location.href='detailTanamanPage.html?t='+k};
+}
+
+/* ---------- penjelas istilah ---------- */
+const gl=$('gl');
+document.addEventListener('click',e=>{const b=e.target.closest('.jg');if(b){const g=GL[+b.dataset.g];$('gl_t').textContent=g[1];$('gl_p').textContent=g[2];gl.classList.add('on');return}if(!e.target.closest('#gl')||e.target.id==='gl_x')gl.classList.remove('on')});
+document.addEventListener('keydown',e=>{if(e.key==='Escape')gl.classList.remove('on')});
+k?guide():daftar();
+</script>
+</body>
+</html>

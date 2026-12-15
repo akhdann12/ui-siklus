@@ -186,6 +186,20 @@ main{padding:0}
 .cw,.kc,.tl,.tm{max-width:1080px;margin:auto;padding:calc(env(safe-area-inset-top,0px) + 18px) 16px calc(env(safe-area-inset-bottom,0px) + 40px)}
 @media(min-width:700px){.cw,.kc,.tl,.tm{padding-inline:28px}}
 </style>
+<style>
+.kc-ic{overflow:hidden}.kc-ic svg{width:100%;height:100%}
+.kc-lb{display:block;font-size:.78rem;font-weight:700;margin-top:14px}.kc-loc small{display:block;margin-top:2px}
+.kc-sm{display:block;font-size:.72rem;font-weight:400;color:var(--muted)}
+.kc-rg{width:100%;accent-color:var(--g);margin:12px 0 6px}
+.kc-neg{color:#B5584B}
+.kc-w{background:#FBF3DC;color:#6B5320;border-radius:16px;padding:10px 14px;font-size:.8rem;margin-top:10px}
+.kc-lnk{display:inline-block;margin-top:8px;font-weight:700;color:var(--g);text-decoration:none;font-size:.86rem}
+.kc-tx{border:0;background:var(--soft);border-radius:12px;padding:11px 12px;font-weight:600;font-size:.9rem;width:100%;outline:0}.kc-tx:focus{box-shadow:0 0 0 2px var(--g)}
+.kc-xr{display:grid;grid-template-columns:minmax(0,1fr) 128px 32px;gap:8px;align-items:center;padding:6px 0}.kc-xr .kc-in{width:128px}
+.kc-x{border:0;background:none;color:var(--muted);font-size:1rem}
+.kc-bm{height:8px;border-radius:8px;background:#ffffff33;margin-top:12px;overflow:hidden}.kc-bm i{display:block;height:100%;background:#fff;border-radius:8px}
+.kc-card>.kc-txt{display:block}.kc-save{display:block;width:100%;border:0;border-radius:99px;background:var(--g);color:#fff;padding:14px;font-weight:700;margin:0 0 14px;box-shadow:0 10px 24px rgba(46,125,91,.25)}
+</style>
 </head>
 <body>
   <svg width="0" height="0" style="position:absolute" aria-hidden="true">
@@ -211,100 +225,127 @@ main{padding:0}
   <div class="app">
 
     <main style="display:block"><div class="kc">
-<header><a href="dashboardPage.html" aria-label="Kembali">←</a><div><h1>Kalkulator Tanam</h1><p id="k_stat"></p></div></header>
-<div class="kc-tabs" id="k_mode" role="tablist"><button data-m="0">Prediksi</button><button data-m="1">Totalkan</button></div>
+<header><a href="dashboardPage.html" aria-label="Kembali">←</a><div><h1>Kalkulator</h1><p id="k_stat"></p></div></header>
+<div class="kc-tabs" id="k_mode" role="tablist"><button data-m="0">Prediksi tanam</button><button data-m="1">Totalkan keuangan</button></div>
 <div id="k_view"></div></div></main>
 
   </div>
 
-  <script>
+  <script src="tanaman.js"></script>
+<script src="panduan.js"></script>
+<script>
+(()=>{
 // ===== SUMBER DATA =====
-// HARGA: isi HARGA_API dengan endpoint backend-mu yang meneruskan Panel Harga Pangan Bapanas.
-// Format balasan: {"tanggal":"2026-12-12","harga":{"tomat":12000,"cabai_rawit":55000,...}} (Rp/kg)
+// Tanaman, suhu, ketinggian, jarak tanam & hasil panen: dari database Kementan (panduan.js) + tanaman.js, sama persis dengan halaman detail & guide.
+// Biaya dan harga jual SENGAJA diisi sendiri oleh user (tidak ada data resmi yang akurat per kebun).
+// HARGA (opsional): isi HARGA_API dengan endpoint backend (mis. Panel Harga Pangan Bapanas). Format balasan:
+// {"tanggal":"2026-12-12","harga":{"tomat":12000,"cabai":42000,...}} (Rp/kg, kunci = kunci tanaman di tanaman.js)
 const HARGA_API='';
-const HARGA_CONTOH={tomat:12000,cabai_rawit:55000,cabai_merah:42000,kangkung:8000,selada:20000,jagung:6700};
-// Data agronomi & biaya CONTOH (biaya per tanaman, Rp). Ganti dengan data resmi.
-const C={
-tomat:{n:'Tomat',w:'#FCEBE8',b:1500,p:3000,m:6000,u:2500,a:500,hasil:.5,panen:4,hari:75,jeda:7,t:[18,27],e:[300,1500],pad:3},
-cabai_rawit:{n:'Cabai Rawit',w:'#FAE7E5',b:1000,p:3000,m:6000,u:2500,a:500,hasil:.06,panen:8,hari:90,jeda:7,t:[24,32],e:[0,1000],pad:4},
-cabai_merah:{n:'Cabai Merah',w:'#FAE7E5',b:1200,p:3000,m:6000,u:2500,a:500,hasil:.12,panen:6,hari:80,jeda:7,t:[22,30],e:[0,1200],pad:4},
-kangkung:{n:'Kangkung',w:'#E4F4E3',b:150,p:500,m:800,u:300,a:100,hasil:.05,panen:4,hari:25,jeda:7,t:[25,32],e:[0,800],pad:25},
-selada:{n:'Selada',w:'#E8F5E6',b:800,p:2000,m:4000,u:1500,a:300,hasil:.15,panen:2,hari:35,jeda:7,t:[15,24],e:[500,1800],pad:16},
-jagung:{n:'Jagung',w:'#FCF3DC',b:600,p:3000,m:6000,u:2500,a:500,hasil:.4,panen:1,hari:75,jeda:0,t:[23,30],e:[0,1200],pad:4}};
-const IK={
-tomat:'<circle cx="16" cy="18" r="10" fill="#E0594A"/><path d="M16 11l-6-3 5 0 1-4 1 4 5 0z" fill="#2E7D5B"/>',
-cabai_rawit:'<path d="M21 9C25 18 19 27 6 27C14 22 14 17 15 10Q18 7 21 9z" fill="#D9503F"/><path d="M18 9q0-5 5-6" fill="none" stroke="#2E7D5B" stroke-width="3" stroke-linecap="round"/>',
-cabai_merah:'<path d="M21 9C25 18 19 27 6 27C14 22 14 17 15 10Q18 7 21 9z" fill="#B8332B"/><path d="M18 9q0-5 5-6" fill="none" stroke="#2E7D5B" stroke-width="3" stroke-linecap="round"/>',
-kangkung:'<path d="M16 28V12M16 20C9 20 6 15 6 9c6 0 10 4 10 11zM16 16c0-6 4-9 10-9 0 6-4 9-10 9z" fill="#3F9470"/>',
-selada:'<g fill="#5FAE62"><circle cx="10" cy="18" r="7"/><circle cx="22" cy="18" r="7"/><circle cx="16" cy="11" r="8"/><circle cx="16" cy="21" r="8"/></g><circle cx="16" cy="17" r="7" fill="#9BD07C"/>',
-jagung:'<ellipse cx="16" cy="14" rx="6" ry="11" fill="#EBB93C"/><path d="M13 7v15M19 7v15M11 12h10M11 17h10" stroke="#F8DC83"/><path d="M16 29Q4 24 8 12Q16 19 16 29Q16 19 24 12Q28 24 16 29z" fill="#4E9A58"/>'};
-const UK={pot:{n:'Pot / Polibag',area:2,cap:6},kecil:{n:'Pekarangan kecil',area:20,cap:40},sedang:{n:'Lahan sedang',area:100,cap:150},luas:{n:'Kebun luas',area:300,cap:500}};
-const KAT=[['b','Bibit / benih'],['p','Pot / polibag'],['m','Media tanam'],['u','Pupuk'],['a','Alat kecil']];
+const BANDS={rendah:[0,400],sedang:[400,1000],tinggi:[1000,2000]},BN={rendah:'Rendah',sedang:'Sedang',tinggi:'Tinggi'};
+const UK={pot:{n:'Pot / Polibag',area:2},kecil:{n:'Pekarangan kecil',area:20},sedang:{n:'Lahan sedang',area:100},luas:{n:'Kebun luas',area:300}};
+const KAT=[['b','Bibit / benih'],['p','Pot / polibag'],['m','Media tanam'],['u','Pupuk'],['a','Alat kecil'],['l','Lain-lain']];
+const BD={tanaman:{n:'Tanaman',k:[['bibit','Bibit / benih'],['wadah','Pot / polibag'],['media','Media tanam'],['pupuk','Pupuk'],['alat','Alat kecil']],i:'Hasil panen dijual'},
+ternak:{n:'Peternakan',k:[['bibit','Bibit ternak (anakan / DOC)'],['pakan','Pakan'],['obat','Obat & vitamin'],['kandang','Kandang & peralatan'],['air','Listrik & air']],i:'Hasil jual (telur, daging, susu, dll.)'},
+ikan:{n:'Perikanan',k:[['bibit','Benih ikan'],['pakan','Pakan'],['kolam','Kolam / terpal'],['obat','Obat, kapur & probiotik'],['air','Listrik & air']],i:'Hasil jual ikan'},
+lain:{n:'Usaha lain',k:[],i:'Pemasukan'}};
+const $=i=>document.getElementById(i),rp=n=>'Rp'+Math.round(n).toLocaleString('id-ID'),cl=(v,a,b)=>Math.max(a,Math.min(b,v)),f1=n=>n.toLocaleString('id-ID',{maximumFractionDigits:n<1?3:1}),sum=o=>Object.values(o).reduce((a,b)=>a+b,0);
+const art=(k,p)=>`<svg viewBox="35 30 230 260" preserveAspectRatio="xMidYMax meet">${gambarTanaman(k,p)}</svg>`,ic=k=>`<span class="kc-ic" style="background:${T[k].bg}">${art(k,.62)}</span>`;
+const num=s=>(String(s||'').replace(/\./g,'').replace(/,/g,'.').match(/\d+(?:\.\d+)?/g)||[]).map(Number);
+// ===== DATA AGRONOMI DARI BUKU =====
+const D={};Object.keys(T).forEach(k=>{const P=PANDUAN[k];if(!P)return;const ti=num(P.tinggi),su=num(P.suhu),j=P.jarak.split('x').map(x=>num(x)[0]),a=j[0]||0,b=j[1]||a,h=num(P.hasil),pp=num(P.pop);
+const e=/rendah/i.test(P.tinggi)||!ti.length?[0,3000]:/di bawah/i.test(P.tinggi)?[0,ti[0]]:[ti[0],ti[1]??ti[0]];
+const pm=pp.length?(pp[0]+(pp[1]??pp[0]))/2:(a?1e5/(a*b):1);// ribu tanaman per ha
+D[k]={e,su:[su[0],su[1]??su[0]],a,b,ap:a*b/1e4,lo:h[0]/pm,hi:(h[1]??h[0])/pm}});
+const bandOf=e=>e<400?'rendah':e<1000?'sedang':'tinggi';
 // ===== STATE =====
 let ob={};try{ob=JSON.parse(localStorage.getItem('siklus-onboarding'))||{}}catch(e){}
-const S={m:0,pilih:false,uk:UK[ob.ukuran]?ob.ukuran:'kecil',kr:'skor',t:'tomat',n:6,w:'pot',ov:{},hj:null,spent:{b:0,p:0,m:0,u:0,a:0,l:0},
- lokasi:ob.lokasi||['-6.81','107.62'],demoLokasi:!ob.lokasi,
- cuaca:{suhu:22,elev:1250,hujan:null,ok:false},harga:{...HARGA_CONTOH},tgl:'',hargaOk:false};
-const $=i=>document.getElementById(i),rp=n=>'Rp'+Math.round(n).toLocaleString('id-ID'),cl=(v,a,b)=>Math.max(a,Math.min(b,v)),ic=(k,c='')=>`<span class="kc-ic ${c}" style="background:${C[k].w}"><svg viewBox="0 0 32 32">${IK[k]}</svg></span>`;
+const S={m:0,pilih:false,uk:UK[ob.ukuran]?ob.ukuran:'kecil',kr:'skor',dt:null,t:Object.keys(D)[0],n:6,biaya:{},hj:null,sk:100,lokasi:ob.lokasi||['-6.81','107.62'],demoLokasi:!ob.lokasi,cuaca:{suhu:22,elev:1250,hujan:null,ok:false},harga:{},tgl:'',hargaOk:false};
+let L={bd:'tanaman',d:{}};try{L=JSON.parse(localStorage.getItem('siklus-keuangan'))||L}catch(e){}if(!BD[L.bd])L.bd='tanaman';if(!L.d)L.d={};
+const save=()=>{try{localStorage.setItem('siklus-keuangan',JSON.stringify(L))}catch(e){}};
+const cur=()=>L.d[L.bd]||(L.d[L.bd]={nama:'',o:{},x:BD[L.bd].k.length?[]:[{n:'',v:0}],m:[{n:BD[L.bd].i,v:0}]});
 // ===== HITUNG =====
-const wadah=()=>S.uk==='pot'?'pot':'lahan';
-function hitung(k,n,w,ov={},hj){const c=C[k],r={};KAT.forEach(([x])=>r[x]=(x in ov?ov[x]:(x==='p'&&w==='lahan'?0:x==='m'&&w==='lahan'?c.m*.3:c[x]))*n);
-const modal=Object.values(r).reduce((a,b)=>a+b,0),harga=hj||S.harga[k],perPanen=c.hasil*n*harga,total=perPanen*c.panen,laba=total-modal;let tot=0,balik=0;for(let i=1;i<=c.panen;i++){tot+=perPanen;if(tot>=modal){balik=i;break}}
-const siklus=c.hari+(c.panen-1)*c.jeda;return{r,modal,harga,perPanen,total,laba,roi:modal?laba/modal:0,balik,hariBalik:balik?c.hari+(balik-1)*c.jeda:0,siklus,kg:c.hasil*n*c.panen,minHarga:modal/(c.hasil*n*c.panen)}}
-function nilai(k){const c=C[k],{suhu,elev}=S.cuaca,u=UK[S.uk],n=Math.min(Math.floor(u.area*c.pad),u.cap),h=hitung(k,n,wadah());
-const dt=suhu<c.t[0]?c.t[0]-suhu:suhu>c.t[1]?suhu-c.t[1]:0,de=elev<c.e[0]?c.e[0]-elev:elev>c.e[1]?elev-c.e[1]:0;
-const cocok=cl(100-dt*10-de/40,5,100),cepat=cl(100-(c.hari-25)/70*80,20,100),pm=h.laba/(n/c.pad)/(h.siklus/30);
-return{k,n,h,cocok,cepat,pm,alasan:dt?`suhu ${suhu.toFixed(0)}°C ${suhu<c.t[0]?'kurang hangat':'agak panas'} untuk ${c.n}`:de?'ketinggian kurang ideal':'suhu dan ketinggian cocok'}}
+const band=()=>S.dt||bandOf(S.cuaca.elev),muat=k=>D[k].ap?Math.max(1,Math.floor(UK[S.uk].area/D[k].ap)):1;
+function nilai(k){const d=D[k],B=BANDS[band()],ov=Math.max(0,Math.min(d.e[1],B[1])-Math.max(d.e[0],B[0]))/(B[1]-B[0]),alt=ov>=.99?100:ov>0?50+ov*50:10;
+let su=null,s=S.cuaca.suhu;if(S.cuaca.ok&&!S.dt){const dt=s<d.su[0]?d.su[0]-s:s>d.su[1]?s-d.su[1]:0;su=cl(100-dt*10,5,100)}
+const cocok=su==null?alt:(alt+su)/2,cepat=cl(100-(T[k].max-25)/70*80,20,100),al=[];
+al.push(alt===100?'ketinggian sesuai':alt>10?'ketinggian cocok sebagian':`ketinggian kurang cocok (buku: ${rng(PANDUAN[k].tinggi)}${/rendah/i.test(PANDUAN[k].tinggi)?'':' mdpl'})`);
+if(su!=null&&su<100)al.push(`suhu ${s.toFixed(0)}°C ${s<d.su[0]?'kurang hangat':'agak panas'}`);else if(su!=null)al.push('suhu sesuai');
+return{k,n:muat(k),cocok,cepat,skor:cocok*.7+cepat*.3,alasan:al.join(', ')}}
+function hit(){const k=S.t,d=D[k],n=S.n,modal=sum(S.biaya),hj=S.hj!=null?S.hj:(S.harga[k]||0),yl=d.lo*n,yh=d.hi*n;return{modal,hj,yl,yh,ym:(yl+yh)/2}}
 // ===== DATA LIVE =====
 async function ambil(u,ms=7000){const a=new AbortController(),t=setTimeout(()=>a.abort(),ms);try{const r=await fetch(u,{signal:a.signal});if(!r.ok)throw 0;return await r.json()}finally{clearTimeout(t)}}
-async function muat(){
+async function muatLive(){
 try{const[la,lo]=S.lokasi,j=await ambil(`https://api.open-meteo.com/v1/forecast?latitude=${la}&longitude=${lo}&daily=temperature_2m_max,temperature_2m_min,precipitation_sum&timezone=auto&forecast_days=1`);
 S.cuaca={suhu:(j.daily.temperature_2m_max[0]+j.daily.temperature_2m_min[0])/2,elev:j.elevation,hujan:j.daily.precipitation_sum[0],ok:true}}catch(e){}
 if(HARGA_API){try{const j=await ambil(HARGA_API);Object.assign(S.harga,j.harga);S.tgl=j.tanggal;S.hargaOk=true}catch(e){}}
 render()}
-// ===== TAMPILAN =====
-const badge=()=>`${S.cuaca.ok?'<span class="kc-badge">Cuaca langsung</span>':'<span class="kc-badge demo">Cuaca contoh</span>'} ${S.hargaOk?`<span class="kc-badge">Harga Bapanas · ${S.tgl}</span>`:'<span class="kc-badge demo">Harga contoh · belum tersambung</span>'}`;
-function rekom(){const L=Object.keys(C).map(nilai),mx=Math.max(...L.map(x=>x.pm),1);L.forEach(x=>{x.cuan=x.pm>0?cl(x.pm/mx*100,8,100):4;x.skor=x.cocok*.4+x.cuan*.3+x.cepat*.3});
-L.sort((a,b)=>b[S.kr]-a[S.kr]);const u=UK[S.uk],tag={skor:'Paling cocok',cepat:'Tercepat panen',cuan:'Paling cuan'}[S.kr];
+// ===== TAMPILAN: PREDIKSI =====
+const badge=()=>`<span class="kc-badge">Data tanaman: Kementan 2022</span> ${S.cuaca.ok?'<span class="kc-badge">Cuaca langsung</span>':'<span class="kc-badge demo">Cuaca contoh</span>'}${S.hargaOk?` <span class="kc-badge">Harga Bapanas · ${S.tgl}</span>`:''}`;
+function rekom(){const L2=Object.keys(D).map(nilai);L2.sort(S.kr==='cepat'?(a,b)=>T[a.k].max-T[b.k].max||b.cocok-a.cocok:(a,b)=>b.skor-a.skor);
+const tag={skor:'Paling cocok',cepat:'Tercepat panen'}[S.kr],bn=band();
 return`<section class="kc-loc"><small>Lokasi kebun${S.demoLokasi?' (contoh, belum diatur)':''}</small><div><b>${(+S.lokasi[0]).toFixed(3)}, ${(+S.lokasi[1]).toFixed(3)}</b></div><div class="kc-facts"><div>Suhu rata-rata<b>${S.cuaca.suhu.toFixed(0)}°C</b></div><div>Ketinggian<b>${Math.round(S.cuaca.elev)} mdpl</b></div><div>Hujan hari ini<b>${S.cuaca.hujan==null?'-':S.cuaca.hujan.toFixed(1)+' mm'}</b></div></div>
-<div class="kc-chips">${Object.entries(UK).map(([k,v])=>`<button data-uk="${k}" aria-pressed="${k===S.uk}">${v.n}</button>`).join('')}</div></section>
-<div class="kc-card"><h2>Rekomendasi untuk lahanmu</h2><div class="kc-chips" style="margin:0">${[['skor','Paling cocok'],['cepat','Tercepat'],['cuan','Paling cuan']].map(([k,l])=>`<button data-kr="${k}" aria-pressed="${k===S.kr}">${l}</button>`).join('')}</div><p class="kc-note" style="margin-top:12px">Skor dihitung dari kecocokan suhu & ketinggian lokasimu, lama sampai panen perdana, dan estimasi untung per m² per bulan dengan harga pasar. Perkiraan, bukan jaminan.</p></div>
-<div class="kc-list">${L.map((x,i)=>{const c=C[x.k],h=x.h;return`<article class="kc-rec ${i?'':'top'} ${x.k===S.t?'sel':''}" role="button" tabindex="0" data-pilih="${x.k}" data-n="${x.n}">${ic(x.k)}<div><h3>${c.n}</h3><p>${x.alasan}</p></div>${i?'':`<span class="kc-rank">${tag}</span>`}
-<div class="kc-mt" style="grid-column:1/-1"><span>Cocok</span><i><b style="width:${x.cocok}%"></b></i><em>${Math.round(x.cocok)}</em><span>Cepat</span><i><b style="width:${x.cepat}%"></b></i><em>${Math.round(x.cepat)}</em><span>Cuan</span><i><b style="width:${x.cuan}%"></b></i><em>${Math.round(x.cuan)}</em></div>
-<div class="kc-facts2" style="grid-column:1/-1"><span>Panen perdana ${c.hari} hari</span><span>${rp(h.harga)}/kg</span><span>${x.n} tanaman</span><span>${h.laba>=0?'Untung':'Rugi'} ${rp(Math.abs(h.laba))}/siklus</span></div><span class="kc-pick">${x.k===S.t?'Dipilih':'Pilih & hitung →'}</span></article>`}).join('')}</div>`}
-function prediksi(){const k=S.t,c=C[k],h=hitung(k,S.n,S.w,S.ov,S.hj),pasar=S.harga[k],edit=S.hj&&S.hj!==pasar,
-v=h.laba<=0?['bad','Kurang layak']:h.roi<.3?['warn','Margin tipis']:['','Layak dicoba'];
-const sar=h.laba<=0?`Dengan angka ini kamu rugi ${rp(-h.laba)}. Harga jual minimal agar balik modal ${rp(h.minHarga)}/kg.`:h.balik?`Balik modal di panen ke-${h.balik} (sekitar hari ke-${h.hariBalik}).`:'';
-if(!S.pilih)return`<div class="kc-pick-grid">${rekom()}</div>`;
-return`<div id="k_det"><div class="kc-top">${ic(k)}<b>${c.n}</b><button data-ganti>Pilih tanaman lain</button></div><div class="kc-grid"><div><section class="kc-hero ${v[0]}"><span class="kc-v">${v[1]}</span><div class="kc-big">${rp(h.modal)}</div><small>modal awal untuk ${S.n} ${c.n.toLowerCase()} · ${sar}</small><div class="kc-3"><div>Pendapatan<b>${rp(h.total)}</b></div><div>${h.laba>=0?'Untung':'Rugi'}<b>${rp(Math.abs(h.laba))}</b></div><div>ROI<b>${Math.round(h.roi*100)}%</b></div></div></section><section class="kc-card"><label class="kc-lbl">Jumlah tanaman</label><div class="kc-step"><button data-n="-1" aria-label="Kurangi">−</button><b>${S.n}</b><button data-n="1" aria-label="Tambah">+</button></div>
-<label class="kc-lbl">Ditanam di</label><div class="kc-chips" style="margin:0"><button data-w="pot" aria-pressed="${S.w==='pot'}">Pot / polibag</button><button data-w="lahan" aria-pressed="${S.w==='lahan'}">Lahan sendiri</button></div></section>
-</div><div><section class="kc-card"><h2>Kebutuhan awal <small style="font-weight:400;color:var(--muted)">· ketuk angka untuk ubah</small></h2>${KAT.map(([x,l])=>`<div class="kc-line"><div>${l}<small>${rp(h.r[x]/S.n)} per tanaman</small></div><label class="kc-in ${x in S.ov?'ed':''}"><span>Rp</span><input data-ov="${x}" type="number" min="0" inputmode="numeric" value="${Math.round(h.r[x])}" aria-label="${l}"></label></div>`).join('')}
-<div class="kc-line"><div>Harga jual<small>${S.hargaOk?'Pasar Bapanas':'Harga contoh'}: ${rp(pasar)}/kg</small></div><label class="kc-in ${edit?'ed':''}"><span>Rp</span><input data-hj type="number" min="0" inputmode="numeric" value="${Math.round(h.harga)}" aria-label="Harga jual per kg"></label></div>
-<button class="kc-txt" data-reset>Kembalikan ke harga standar</button></section>
-<section class="kc-card"><h2>Rincian hasil</h2><div class="kc-row"><span>Hasil per panen</span><span>${(c.hasil*S.n).toFixed(1).replace('.',',')} kg · ${rp(h.perPanen)}</span></div><div class="kc-row"><span>Jumlah panen</span><span>${c.panen}x selama ±${h.siklus} hari</span></div><div class="kc-row"><span>Harga jual minimal</span><span>${rp(h.minHarga)}/kg</span></div>
-${(()=>{let a=0,mx=Math.max(h.total,h.modal)*1.1;return`<div class="kc-bars">${[...Array(c.panen)].map(()=>{a+=h.perPanen;return`<div class="${a>=h.modal?'hit':''}" style="height:${a/mx*100}%"></div>`}).join('')}<em style="bottom:${h.modal/mx*100}%"></em></div><div class="kc-ax">${[...Array(c.panen)].map((_,i)=>`<span>${i+1}</span>`).join('')}</div>`})()}
-<p class="kc-note">Batang = pendapatan kumulatif tiap panen, garis putus = modal. Estimasi, hasil nyata tergantung perawatan dan cuaca.</p></section></div></div></div>`}
-function totalkan(){const k=S.t,c=C[k],r=hitung(k,S.n,S.w).r,sp=S.spent,tot=Object.values(sp).reduce((a,b)=>a+b,0),wj=Object.values(r).reduce((a,b)=>a+b,0),ra=wj?tot/wj:0;
-const v=!tot?['','Isi pengeluaranmu']:ra<=1.15?['','Wajar']:ra<=1.5?['warn','Agak tinggi']:['bad','Berlebihan'];
-return`<div class="kc-grid"><div><section class="kc-card"><label class="kc-lbl">Tanaman</label><div class="kc-sel">${Object.keys(C).map(x=>`<button data-t="${x}" aria-pressed="${x===k}">${ic(x)}${C[x].n}</button>`).join('')}</div><label class="kc-lbl">Jumlah tanaman</label><div class="kc-step"><button data-n="-1" aria-label="Kurangi">−</button><b>${S.n}</b><button data-n="1" aria-label="Tambah">+</button></div></section>
-<section class="kc-card"><h2>Yang sudah kamu keluarkan</h2>${[...KAT,['l','Lain-lain']].map(([x,l])=>`<div class="kc-line"><div>${l}</div><label class="kc-in"><span>Rp</span><input data-sp="${x}" type="number" min="0" inputmode="numeric" value="${sp[x]||''}" placeholder="0" aria-label="${l}"></label></div>`).join('')}</section></div>
-<div class="kc-sticky" id="k_tot">${tampil2(k,c,r,sp,tot,wj,v)}</div></div>`}
-function tampil2(k,c,r,sp,tot,wj,v){const cmp=KAT.map(([x,l])=>{const m=Math.max(sp[x],r[x],1)*1.15;return`<div class="kc-cmp"><div class="kc-row" style="padding:0 0 5px"><span>${l}</span><span>${rp(sp[x])} / wajar ${rp(r[x])}</span></div><i><b class="${sp[x]>r[x]*1.15?'hi':''}" style="width:${sp[x]/m*100}%"></b><u style="left:${r[x]/m*100}%"></u></i></div>`}).join('');
-const h=tot?hitung(k,S.n,S.w,Object.fromEntries(KAT.map(([x])=>[x,sp[x]/S.n]))):null,modal=tot,bal=h?(()=>{let a=0;for(let i=1;i<=c.panen;i++){a+=h.perPanen;if(a>=modal)return i}return 0})():0;
-return`<section class="kc-hero ${v[0]}"><span class="kc-v">${v[1]}</span><div class="kc-big">${rp(tot)}</div><small>Perkiraan wajar untuk ${S.n} ${c.n.toLowerCase()}: ${rp(wj)}</small>${h?`<div class="kc-3"><div>Pendapatan<b>${rp(h.total)}</b></div><div>${h.total-modal>=0?'Untung':'Rugi'}<b>${rp(Math.abs(h.total-modal))}</b></div><div>Balik modal<b>${bal?'Panen '+bal:'Belum'}</b></div></div>`:''}</section><section class="kc-card"><h2>Per kategori</h2>${cmp}<p class="kc-note">Garis hitam = perkiraan wajar. Bar oranye = lebih dari 15% di atasnya.</p></section>`}
+<span class="kc-lb">Kebunmu di dataran apa?</span><div class="kc-chips" style="margin:6px 0 2px"><button data-dt="auto" aria-pressed="${!S.dt}">Otomatis · ${BN[bandOf(S.cuaca.elev)]}</button>${Object.keys(BANDS).map(x=>`<button data-dt="${x}" aria-pressed="${S.dt===x}">${BN[x]}</button>`).join('')}</div><small>Pembagian umum: rendah 0–400 mdpl, sedang 400–1.000, tinggi di atas 1.000. ${S.dt?'Suhu cuaca tidak dipakai karena kamu memilih sendiri.':''}</small>
+<span class="kc-lb">Ukuran lahan</span><div class="kc-chips" style="margin:6px 0 0">${Object.entries(UK).map(([k,v])=>`<button data-uk="${k}" aria-pressed="${k===S.uk}">${v.n}</button>`).join('')}</div></section>
+<div class="kc-card"><h2>Rekomendasi untuk lahanmu</h2><div class="kc-chips" style="margin:0">${[['skor','Paling cocok'],['cepat','Tercepat']].map(([k,l])=>`<button data-kr="${k}" aria-pressed="${k===S.kr}">${l}</button>`).join('')}</div><p class="kc-note" style="margin-top:12px">Dihitung dari data 22 tanaman buku Kementan 2022: kecocokan ketinggian${S.cuaca.ok&&!S.dt?' dan suhu':''} dengan kebunmu, serta lama sampai panen. Tidak memakai harga pasar karena harganya berubah-ubah. Perkiraan, bukan jaminan.</p></div>
+<div class="kc-list">${L2.map((x,i)=>{const t=T[x.k],P=PANDUAN[x.k];return`<article class="kc-rec ${i?'':'top'} ${x.k===S.t&&S.pilih?'sel':''}" role="button" tabindex="0" data-pilih="${x.k}">${ic(x.k)}<div><h3>${t.n}</h3><p>${x.alasan}</p></div>${i?'':`<span class="kc-rank">${tag}</span>`}
+<div class="kc-mt" style="grid-column:1/-1"><span>Cocok</span><i><b style="width:${x.cocok}%"></b></i><em>${Math.round(x.cocok)}</em><span>Cepat</span><i><b style="width:${x.cepat}%"></b></i><em>${Math.round(x.cepat)}</em></div>
+<div class="kc-facts2" style="grid-column:1/-1"><span>Panen ±${t.max} hari</span><span>${rng(P.suhu)} °C</span><span>Muat ±${x.n} tanaman</span><span>${JENIS[t.j]}</span></div><span class="kc-pick">Pilih & hitung →</span></article>`}).join('')}</div>`}
+function hasil(){const k=S.t,t=T[k],P=PANDUAN[k],d=D[k],{modal,hj,yl,yh,ym}=hit(),ok=modal>0&&hj>0,ll=yl*hj-modal,lh=yh*hj-modal,imp=ok?modal/(ym*hj)*100:0,u=x=>f1(x)+' kg';
+const v=!ok?['','Isi modal & harga jual']:ll>0?['','Untung walau panen rendah']:lh>0?['warn','Bisa untung, bisa rugi']:['bad','Kurang layak'];
+const line=(l,y)=>`<div class="kc-row"><span>${l}</span><span>${u(y)}${hj?`<small class="kc-sm">${rp(y*hj)}${ok?' · '+(y*hj>=modal?'untung ':'rugi ')+rp(Math.abs(y*hj-modal)):''}</small>`:''}</span></div>`;
+const hama=[...P.hama.h,...P.hama.p].slice(0,5).join(', ');
+const saran=!ok?'':imp<=60?`Cukup aman: modalmu tetap kembali walau panen hanya ${Math.round(imp)}% dari perkiraan tengah.`:imp<=100?`Agak rawan: modal baru kembali jika panen minimal ${Math.round(imp)}% dari perkiraan tengah. Kalau diserang hama, kamu bisa rugi.`:`Berisiko: dengan angka ini modal belum kembali walau panen sesuai perkiraan tengah. Pertimbangkan menekan biaya, menaikkan harga jual, atau menanam lebih sedikit dulu.`;
+return`<section class="kc-hero ${v[0]}"><span class="kc-v">${v[1]}</span><div class="kc-big">${rp(modal)}</div><small>${ok?`modal untuk ${S.n} ${t.n.toLowerCase()} · panen sekitar ${t.max} hari`:'Isi modal dan harga jual di sebelah kiri, hasilnya muncul di sini.'}</small>${ok?`<div class="kc-3"><div>Pendapatan<b>${rp(ym*hj)}</b></div><div>${ym*hj>=modal?'Untung':'Rugi'}<b>${rp(Math.abs(ym*hj-modal))}</b></div><div>Impas di<b>${imp>999?'>999':Math.round(imp)}% hasil</b></div></div><small style="display:block;margin-top:10px">Memakai hasil tengah dari perkiraan buku.</small>`:''}</section>${modal>0?'<button class="kc-save" data-save>Simpan ke Keuangan</button>':''}
+<section class="kc-card"><h2>Perkiraan hasil panen</h2><div class="kc-row"><span>Per tanaman</span><span>${f1(d.lo)}–${f1(d.hi)} kg</span></div>${line('Panen rendah',yl)}${line('Panen tengah',ym)}${line('Panen tinggi',yh)}
+<p class="kc-note" style="margin-top:8px">Dihitung dari produksi dan jumlah tanaman per hektare di buku Kementan 2022 (halaman ${P.hal}). Buku belum punya angka khusus pot, jadi hasilmu bisa berbeda.</p>${P.cek?`<div class="kc-w">Catatan tim data: “${P.cek}”. Angka ini ditandai perlu dicek.</div>`:''}</section>
+<section class="kc-card"><h2>Kalau panennya tidak sesuai rencana?</h2><p class="kc-note" style="margin:0 0 10px">Hama, cuaca buruk, atau salah rawat bisa menurunkan hasil, dan buku tidak bisa memastikan itu terjadi atau tidak. Jadi coba bayangkan: hasilnya turun sampai berapa persen, apakah kamu masih aman?</p><div id="k_scp">${presets()}</div><input class="kc-rg" type="range" data-sk min="0" max="120" step="5" value="${S.sk}" aria-label="Persen hasil panen dari perkiraan"><div id="k_sco">${sko()}</div>
+${ok?`<div class="kc-row" style="border-top:1px solid var(--soft);margin-top:8px"><span>Hasil minimal agar balik modal</span><span>${u(modal/hj)}<small class="kc-sm">${Math.round(imp)}% dari perkiraan tengah</small></span></div><div class="kc-row"><span>Harga jual minimal (panen tengah)</span><span>${rp(modal/ym)}/kg</span></div><div class="kc-row"><span>Harga jual minimal (panen rendah)</span><span>${rp(modal/yl)}/kg</span></div><p class="kc-note" style="margin-top:6px"><b>${saran}</b></p>`:''}
+<p class="kc-note" style="margin-top:10px">Hama dan penyakit utama ${t.n.toLowerCase()}: ${hama||'belum diringkas buku'}. Mencegahnya sejak awal jauh lebih murah daripada rugi di akhir. Menanam bertahap (tidak semua sekaligus) juga membuat risikonya terbagi.</p><a class="kc-lnk" href="guidePage.html?t=${k}#hama">Lihat cara menjaga ${t.n.toLowerCase()} di guide</a></section>`}
+const presets=()=>`<div class="kc-chips" style="margin:0">${[[100,'Normal'],[70,'Turun 30%'],[50,'Separuh'],[30,'Hanya 30%'],[0,'Gagal total']].map(([v,l])=>`<button data-skp="${v}" aria-pressed="${S.sk===v}">${l}</button>`).join('')}</div>`;
+function sko(){const{modal,hj,ym}=hit(),y=ym*S.sk/100,rev=y*hj,ok=modal>0&&hj>0;
+return`<div class="kc-row"><span>Hasil panen ${S.sk}%</span><span>${f1(y)} kg</span></div>${ok?`<div class="kc-row"><span>Pendapatan</span><span>${rp(rev)}</span></div><div class="kc-row"><span>${rev>=modal?'Untung':'Rugi'}</span><b class="${rev>=modal?'':'kc-neg'}">${rp(Math.abs(rev-modal))}</b></div>`:'<p class="kc-note">Isi modal dan harga jual dulu untuk melihat untung atau ruginya.</p>'}`}
+function prediksi(){if(!S.pilih)return`<div class="kc-pick-grid">${rekom()}</div>`;const k=S.t,t=T[k],P=PANDUAN[k],hjv=S.hj!=null?S.hj:(S.harga[k]||'');
+return`<div id="k_det"><div class="kc-top">${ic(k)}<b>${t.n}</b><button data-ganti>Pilih tanaman lain</button></div><div class="kc-grid"><div><section class="kc-card"><label class="kc-lbl">Jumlah tanaman</label><div class="kc-step"><button data-n="-1" aria-label="Kurangi">−</button><b>${S.n}</b><button data-n="1" aria-label="Tambah">+</button></div><p class="kc-note" style="margin-top:8px">Di ${UK[S.uk].n.toLowerCase()} muat ±${muat(k)} tanaman, dihitung dari jarak tanam buku (${rng(P.jarak)} cm).</p></section>
+<section class="kc-card"><h2>Modal yang kamu keluarkan <small style="font-weight:400;color:var(--muted)">· isi sendiri</small></h2>${KAT.map(([x,l])=>`<div class="kc-line"><div>${l}</div><label class="kc-in"><span>Rp</span><input data-by="${x}" type="number" min="0" inputmode="numeric" value="${S.biaya[x]||''}" placeholder="0" aria-label="${l}"></label></div>`).join('')}
+<div class="kc-line"><div>Harga jual per kg<small>${S.harga[k]?(S.hargaOk?'Pasar Bapanas: ':'Harga: ')+rp(S.harga[k])+'/kg':'Isi sesuai harga di pasar tempatmu'}</small></div><label class="kc-in ed"><span>Rp</span><input data-hj type="number" min="0" inputmode="numeric" value="${hjv}" placeholder="0" aria-label="Harga jual per kg"></label></div></section></div><div id="k_res">${hasil()}</div></div></div>`}
+// ===== TAMPILAN: TOTALKAN (umum, semua bidang) =====
+function ringkas(){const c=cur(),B=BD[L.bd],rows=[...B.k.map(([x,l])=>[l,c.o[x]||0]),...c.x.map(r=>[r.n||'Lainnya',r.v||0])].filter(r=>r[1]>0).sort((a,b)=>b[1]-a[1]),out=rows.reduce((a,r)=>a+r[1],0),inn=c.m.reduce((a,r)=>a+(r.v||0),0),net=inn-out,pct=out?inn/out*100:0;
+const v=!out&&!inn?['','Mulai catat']:!inn?['warn','Belum ada pemasukan']:inn>=out?['','Sudah balik modal']:['warn','Belum balik modal'];
+return`<section class="kc-hero ${v[0]}"><span class="kc-v">${v[1]}</span><div class="kc-big">${net<0?'−':''}${rp(Math.abs(net))}</div><small>${c.nama?esc(c.nama)+' · ':''}${net>=0?'untung':'rugi'} sementara</small><div class="kc-3"><div>Pengeluaran<b>${rp(out)}</b></div><div>Pemasukan<b>${rp(inn)}</b></div><div>Balik modal<b>${out?Math.min(999,Math.round(pct))+'%':'-'}</b></div></div>${out?`<div class="kc-bm"><i style="width:${Math.min(100,pct)}%"></i></div>`:''}</section>
+<section class="kc-card"><h2>Ke mana uangmu pergi</h2>${rows.length?rows.map(([l,v])=>`<div class="kc-cmp"><div class="kc-row" style="padding:0 0 5px"><span>${esc(l)}</span><span>${rp(v)} · ${Math.round(v/out*100)}%</span></div><i><b style="width:${v/out*100}%"></b></i></div>`).join(''):'<p class="kc-note">Isi pengeluaranmu, nanti terlihat mana yang paling besar.</p>'}${out||inn?'<button class="kc-save" data-savel>Simpan ke Keuangan</button>':''}<p class="kc-note">Bagian dari total pengeluaranmu. Aplikasi hanya menjumlahkan catatanmu dan tidak menilai wajar atau tidaknya.</p></section>`}
+const esc=escH;
+function totalkan(){const c=cur(),B=BD[L.bd],inp=(a,v,ph)=>`<label class="kc-in"><span>Rp</span><input ${a} type="number" min="0" inputmode="numeric" value="${v||''}" placeholder="0" aria-label="${ph}"></label>`;
+const xr=(rows,n,v,del,ph)=>rows.map((r,i)=>`<div class="kc-xr"><input class="kc-tx" data-${n}="${i}" type="text" maxlength="40" placeholder="${ph}" value="${esc(r.n)}">${inp(`data-${v}="${i}"`,r.v,ph)}<button class="kc-x" data-${del}="${i}" aria-label="Hapus baris">✕</button></div>`).join('');
+return`<div class="kc-grid"><div><section class="kc-card"><label class="kc-lbl">Bidang usaha</label><div class="kc-chips" style="margin:0">${Object.entries(BD).map(([k,v])=>`<button data-bd="${k}" aria-pressed="${k===L.bd}">${v.n}</button>`).join('')}</div><label class="kc-lbl">Nama kegiatan (opsional)</label><input class="kc-tx" data-nm type="text" maxlength="40" placeholder="Contoh: Ayam petelur 20 ekor" value="${esc(c.nama)}" aria-label="Nama kegiatan"></section>
+<section class="kc-card"><h2>Pengeluaran</h2>${B.k.map(([x,l])=>`<div class="kc-line"><div>${l}</div>${inp(`data-o="${x}"`,c.o[x],l)}</div>`).join('')}${xr(c.x,'xn','xv','delx','Nama pengeluaran')}<button class="kc-txt" data-addx>＋ Tambah pengeluaran${B.k.length?' lain':''}</button></section>
+<section class="kc-card"><h2>Pemasukan</h2>${xr(c.m,'mn','mv','delm','Nama pemasukan')}<button class="kc-txt" data-addm>＋ Tambah pemasukan</button></section><button class="kc-txt" data-resetl>Kosongkan catatan ${B.n.toLowerCase()}</button></div><div class="kc-sticky" id="k_tot">${ringkas()}</div></div>`}
 function render(){document.querySelectorAll('#k_mode button').forEach((b,i)=>b.setAttribute('aria-selected',i===S.m));$('k_stat').innerHTML=badge();$('k_view').innerHTML=[prediksi,totalkan][S.m]()}
-document.querySelector('.kc').addEventListener('keydown',e=>{if(e.key==='Enter'&&e.target.dataset.pilih)e.target.click()});
-document.querySelector('.kc').addEventListener('click',e=>{const b=e.target.closest('button,[data-pilih]');if(!b)return;const d=b.dataset;
-if(d.m!==undefined)S.m=+d.m;else if(d.uk)S.uk=d.uk;else if(d.kr)S.kr=d.kr;
-else if(d.pilih){S.t=d.pilih;S.n=+d.n;S.w=wadah();S.ov={};S.hj=null;S.pilih=true}else if(d.ganti!==undefined){S.pilih=false;S.ov={};S.hj=null}
-else if(d.t){S.t=d.t;S.ov={};S.hj=null}else if(d.n)S.n=cl(S.n+ +d.n,1,999);else if(d.w)S.w=d.w;
-else if(d.reset!==undefined){S.ov={};S.hj=null}else return;render();if(d.pilih||d.ganti!==undefined)scrollTo({top:0})});
-document.querySelector('.kc').addEventListener('input',e=>{const d=e.target.dataset,v=Math.max(0,+e.target.value||0);
-if(d.ov){S.ov[d.ov]=v/S.n}else if('hj'in d){S.hj=v}else if(d.sp){S.spent[d.sp]=v;const k=S.t,r=hitung(k,S.n,S.w).r,tot=Object.values(S.spent).reduce((a,b)=>a+b,0),wj=Object.values(r).reduce((a,b)=>a+b,0),ra=wj?tot/wj:0;
-$('k_tot').innerHTML=tampil2(k,C[k],r,S.spent,tot,wj,!tot?['','Isi pengeluaranmu']:ra<=1.15?['','Wajar']:ra<=1.5?['warn','Agak tinggi']:['bad','Berlebihan']);return}else return;
-const a=document.activeElement.dataset,pos=Object.keys(a)[0];render();const el=document.querySelector(`[data-${pos==='ov'?'ov="'+a.ov+'"':pos==='hj'?'hj':'x'}]`);if(el)el.focus()});
-render();muat();
-
+// ===== SIMPAN KE KEUANGAN =====
+// Kontrak data untuk halaman Keuangan: localStorage 'siklus-catatan-kalkulator' = array entri
+// {id, jenis:'rencana'|'catatan', bidang, nama, tgl, keluar:[{n,v}], masuk:[{n,v}], perkiraan?:{tanaman,jumlah,kg:[rendah,tengah,tinggi],pendapatan:[rendah,tengah,tinggi]}}
+// 'rencana' = hasil Prediksi (perkiraan, belum terjadi). 'catatan' = pengeluaran/pemasukan nyata dari Totalkan. Menyimpan dua kali = memperbarui entri yang sama.
+function simpanKeuangan(e){let a=[];try{a=JSON.parse(localStorage.getItem('siklus-catatan-kalkulator'))||[]}catch(x){}const i=a.findIndex(r=>r.id===e.id);e.tgl=new Date().toISOString().slice(0,10);if(i>=0)a[i]=e;else a.push(e);try{localStorage.setItem('siklus-catatan-kalkulator',JSON.stringify(a));return true}catch(x){return false}}
+function entriRencana(){const k=S.t,{modal,hj,yl,yh,ym}=hit();return{id:'rencana:'+k,jenis:'rencana',bidang:'Tanaman',nama:`${T[k].n} · ${S.n} tanaman`,keluar:KAT.filter(([x])=>S.biaya[x]>0).map(([x,l])=>({n:l,v:S.biaya[x]})),masuk:[],perkiraan:{tanaman:k,jumlah:S.n,kg:[yl,ym,yh],pendapatan:[yl*hj,ym*hj,yh*hj]}}}
+function entriCatatan(){const c=cur(),B=BD[L.bd];return{id:'catatan:'+L.bd,jenis:'catatan',bidang:B.n,nama:c.nama||B.n,keluar:[...B.k.filter(([x])=>c.o[x]>0).map(([x,l])=>({n:l,v:c.o[x]})),...c.x.filter(r=>r.v>0).map(r=>({n:r.n||'Lainnya',v:r.v}))],masuk:c.m.filter(r=>r.v>0).map(r=>({n:r.n||'Pemasukan',v:r.v}))}}
+// ===== EVENT =====
+const root=document.querySelector('.kc');let foc=null;
+root.addEventListener('keydown',e=>{if(e.key==='Enter'&&e.target.dataset.pilih)e.target.click()});
+root.addEventListener('click',e=>{const b=e.target.closest('button,[data-pilih]');if(!b)return;const d=b.dataset;
+if(d.save!==undefined||d.savel!==undefined){b.textContent=simpanKeuangan(d.save!==undefined?entriRencana():entriCatatan())?'Tersimpan di Keuangan ✓':'Gagal menyimpan';return}
+if(d.m!==undefined)S.m=+d.m;else if(d.uk)S.uk=d.uk;else if(d.dt)S.dt=d.dt==='auto'?null:d.dt;else if(d.kr)S.kr=d.kr;
+else if(d.pilih){S.t=d.pilih;S.n=muat(d.pilih);S.biaya={};S.hj=null;S.sk=100;S.pilih=true}else if(d.ganti!==undefined)S.pilih=false;
+else if(d.n)S.n=cl(S.n+ +d.n,1,9999);else if(d.skp!==undefined)S.sk=+d.skp;
+else if(d.bd){L.bd=d.bd;save()}else if(d.addx!==undefined){cur().x.push({n:'',v:0});save();foc='[data-xn]'}else if(d.addm!==undefined){cur().m.push({n:'',v:0});save();foc='[data-mn]'}
+else if(d.delx!==undefined){cur().x.splice(+d.delx,1);save()}else if(d.delm!==undefined){const c=cur();c.m.splice(+d.delm,1);if(!c.m.length)c.m.push({n:BD[L.bd].i,v:0});save()}
+else if(d.resetl!==undefined){if(!confirm('Kosongkan semua catatan bidang ini?'))return;delete L.d[L.bd];save()}else return;
+render();if(foc){const q=document.querySelectorAll(foc);if(q.length)q[q.length-1].focus();foc=null}if(d.pilih||d.ganti!==undefined)scrollTo({top:0})});
+root.addEventListener('input',e=>{const d=e.target.dataset,t=e.target.value,v=Math.max(0,+t||0),c=S.m?cur():null,up=()=>{save();$('k_tot').innerHTML=ringkas()};
+if(d.by!==undefined){S.biaya[d.by]=v;$('k_res').innerHTML=hasil()}else if(d.hj!==undefined){S.hj=t===''?null:v;$('k_res').innerHTML=hasil()}
+else if(d.sk!==undefined){S.sk=+t;$('k_scp').innerHTML=presets();$('k_sco').innerHTML=sko()}
+else if(d.nm!==undefined){c.nama=t;up()}else if(d.o!==undefined){c.o[d.o]=v;up()}
+else if(d.xn!==undefined){c.x[+d.xn].n=t;up()}else if(d.xv!==undefined){c.x[+d.xv].v=v;up()}else if(d.mn!==undefined){c.m[+d.mn].n=t;up()}else if(d.mv!==undefined){c.m[+d.mv].v=v;up()}});
+render();muatLive();
+})();
 </script>
 </body>
 </html>

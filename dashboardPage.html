@@ -35,6 +35,8 @@
     .hello small{display:block;color:#174D38;font-size:.85rem}
     .farm{display:flex;align-items:center;gap:6px;border:0;background:none;padding:0;font:800 1.2rem var(--fd);color:#0E3B2E;letter-spacing:-.02em}
     .farm .i{width:18px;height:18px}
+    .hero svg stop,.hero #tint{transition:all .6s}
+    [data-waktu=malam] .hello small{color:#D5E4F7}[data-waktu=malam] .farm{color:#fff}[data-waktu=sore] .hello small{color:#5A2E2A}[data-waktu=sore] .farm{color:#3A1C1A}
     .bell{margin-left:auto;position:relative;width:46px;height:46px;border-radius:50%;border:0;background:#fff;color:var(--d);display:grid;place-items:center;box-shadow:0 6px 16px rgba(14,59,46,.12)}
     .bell b{position:absolute;top:10px;right:11px;width:9px;height:9px;border-radius:50%;background:var(--g);border:2px solid #fff}
 
@@ -191,12 +193,14 @@
       <section class="hero" aria-label="Sambutan">
         <svg viewBox="0 0 360 300" preserveAspectRatio="xMidYMid meet" style="overflow:visible" aria-hidden="true">
 <defs>
-<linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#AEE0D8"/><stop offset=".75" stop-color="#DCF3EC"/><stop offset="1" stop-color="#F2FBF7"/></linearGradient>
+<linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop id="sk0" offset="0" stop-color="#AEE0D8"/><stop id="sk1" offset=".75" stop-color="#DCF3EC"/><stop id="sk2" offset="1" stop-color="#F2FBF7"/></linearGradient>
 <symbol id="cl" overflow="visible"><path d="M0 16a10 10 0 0 1 10-10 13 13 0 0 1 25-3 11 11 0 0 1 3 22H9A9 9 0 0 1 0 16z" fill="#fff" opacity=".95"/></symbol>
 <symbol id="tb" overflow="visible"><path d="M-1.600 0L-.8-48h1.600L1.600 0z" fill="#fff" stroke="#C9D6DC" stroke-width=".4"/><g><animateTransform attributeName="transform" type="rotate" from="0 0 -48" to="360 0 -48" dur="9s" repeatCount="indefinite"/><path d="M0 -48L-1.400 -68h2.800z" fill="#fff" stroke="#C9D6DC" stroke-width=".4"/><path d="M0 -48L-1.400 -68h2.800z" fill="#fff" stroke="#C9D6DC" stroke-width=".4" transform="rotate(120 0 -48)"/><path d="M0 -48L-1.400 -68h2.800z" fill="#fff" stroke="#C9D6DC" stroke-width=".4" transform="rotate(240 0 -48)"/></g><circle cy="-48" r="2.200" fill="#fff" stroke="#C9D6DC" stroke-width=".4"/></symbol>
 </defs>
 <rect x="-1500" y="-200" width="3360" height="520" fill="url(#sky)"/>
-<circle cx="238" cy="104" r="28" fill="#FFF3C4" opacity=".6"/><circle cx="238" cy="104" r="16" fill="#F6DD8B"/>
+<g id="stars" opacity="0" fill="#fff"><circle cx="30" cy="30" r="1.2" opacity="0.9"/><circle cx="70" cy="60" r="1" opacity="0.6"/><circle cx="110" cy="22" r="1.4" opacity="0.9"/><circle cx="150" cy="70" r="1" opacity="0.5"/><circle cx="190" cy="34" r="1.2" opacity="0.8"/><circle cx="300" cy="24" r="1.3" opacity="0.9"/><circle cx="330" cy="70" r="1" opacity="0.6"/><circle cx="270" cy="58" r="1" opacity="0.5"/><circle cx="-20" cy="50" r="1.2" opacity="0.8"/><circle cx="-70" cy="28" r="1" opacity="0.6"/><circle cx="380" cy="40" r="1.2" opacity="0.8"/><circle cx="430" cy="70" r="1" opacity="0.6"/><circle cx="-110" cy="70" r="1.1" opacity="0.7"/></g>
+<g id="sunG"><circle id="sunH" cx="238" cy="104" r="28" fill="#FFF3C4" opacity=".6"/><circle id="sunC" cx="238" cy="104" r="16" fill="#F6DD8B"/></g>
+<g id="moonG" opacity="0"><circle cx="238" cy="96" r="30" fill="#DCE8FF" opacity=".16"/><circle cx="238" cy="96" r="15" fill="#F4F1DD"/><circle cx="244" cy="92" r="13" fill="#17284F" opacity=".0"/><circle cx="233" cy="100" r="3" fill="#D9D5BC"/><circle cx="243" cy="90" r="2" fill="#D9D5BC"/></g>
 <use href="#cl" transform="translate(-6 52) scale(1.2)"/><use href="#cl" transform="translate(180 86) scale(1.1)"/><use href="#cl" transform="translate(300 48) scale(0.8)"/><use href="#cl" transform="translate(-150 70) scale(1.1)"/><use href="#cl" transform="translate(-300 40) scale(1)"/><use href="#cl" transform="translate(420 80) scale(1.1)"/><use href="#cl" transform="translate(560 44) scale(1)"/>
 <path d="M-1500 300V180Q-1442 157 -1417 124Q-1405 107 -1393 124Q-1368 157 -1330 180Q-1292 165 -1267 144Q-1255 133 -1243 144Q-1218 165 -1180 180Q-1142 160 -1117 132Q-1105 118 -1093 132Q-1068 160 -1030 180Q-992 167 -967 149Q-955 140 -943 149Q-918 167 -880 180Q-842 157 -817 124Q-805 107 -793 124Q-768 157 -730 180Q-692 165 -667 144Q-655 133 -643 144Q-618 165 -580 180Q-542 160 -517 132Q-505 118 -493 132Q-468 160 -430 180Q-392 167 -367 149Q-355 140 -343 149Q-318 167 -280 180Q-242 157 -217 124Q-205 107 -193 124Q-168 157 -130 180Q-92 165 -67 144Q-55 133 -43 144Q-18 165 20 180Q58 160 83 132Q95 118 107 132Q132 160 170 180Q208 167 233 149Q245 140 257 149Q282 167 320 180Q358 157 383 124Q395 107 407 124Q432 157 470 180Q508 165 533 144Q545 133 557 144Q582 165 620 180Q658 160 683 132Q695 118 707 132Q732 160 770 180Q808 167 833 149Q845 140 857 149Q882 167 920 180Q958 157 983 124Q995 107 1007 124Q1032 157 1070 180Q1108 165 1133 144Q1145 133 1157 144Q1182 165 1220 180Q1258 160 1283 132Q1295 118 1307 132Q1332 160 1370 180Q1408 167 1433 149Q1445 140 1457 149Q1482 167 1520 180V300z" fill="#CBEBDD"/>
 <path d="M-1500 300V184Q-1395 167 -1375 143Q-1365 131 -1355 143Q-1335 167 -1305 184Q-1275 173 -1255 157Q-1245 150 -1235 157Q-1215 173 -1185 184Q-1155 170 -1135 149Q-1125 139 -1115 149Q-1095 170 -1065 184Q-1035 175 -1015 162Q-1005 155 -995 162Q-975 175 -945 184Q-915 167 -895 143Q-885 131 -875 143Q-855 167 -825 184Q-795 173 -775 157Q-765 150 -755 157Q-735 173 -705 184Q-675 170 -655 149Q-645 139 -635 149Q-615 170 -585 184Q-555 175 -535 162Q-525 155 -515 162Q-495 175 -465 184Q-435 167 -415 143Q-405 131 -395 143Q-375 167 -345 184Q-315 173 -295 157Q-285 150 -275 157Q-255 173 -225 184Q-195 170 -175 149Q-165 139 -155 149Q-135 170 -105 184Q-75 175 -55 162Q-45 155 -35 162Q-15 175 15 184Q45 167 65 143Q75 131 85 143Q105 167 135 184Q165 173 185 157Q195 150 205 157Q225 173 255 184Q285 170 305 149Q315 139 325 149Q345 170 375 184Q405 175 425 162Q435 155 445 162Q465 175 495 184Q525 167 545 143Q555 131 565 143Q585 167 615 184Q645 173 665 157Q675 150 685 157Q705 173 735 184Q765 170 785 149Q795 139 805 149Q825 170 855 184Q885 175 905 162Q915 155 925 162Q945 175 975 184Q1005 167 1025 143Q1035 131 1045 143Q1065 167 1095 184Q1125 173 1145 157Q1155 150 1165 157Q1185 173 1215 184Q1245 170 1265 149Q1275 139 1285 149Q1305 170 1335 184Q1365 175 1385 162Q1395 155 1405 162Q1425 175 1455 184Q1485 167 1505 143Q1515 131 1525 143Q1545 167 1575 184V300z" fill="#A9DCC6"/>
@@ -517,6 +521,8 @@
 <g transform="translate(204 264) rotate(-12)"><rect width="40" height="40" rx="5" fill="#0E3B2E"/><rect x="3" y="3" width="34" height="34" rx="3" fill="#fff"/><polyline points="6,30 14,22 21,26 31,12" fill="none" stroke="#2E7D5B" stroke-width="2.500" stroke-linecap="round" stroke-linejoin="round"/><path d="M8 34h6M17 34h6M26 34h6" stroke="#9ADFC0" stroke-width="2"/></g>
 <g><path d="M222 300C222 262 244 242 278 240C312 242 338 262 342 300z" fill="#2E7D5B"/><path d="M262 244Q278 256 294 244" fill="none" stroke="#174D38" stroke-width="2"/><ellipse cx="278" cy="236" rx="14" ry="10" fill="#A9714B"/><ellipse cx="278" cy="229" rx="15" ry="8" fill="#3F2A1D"/>
 <ellipse cx="278" cy="222" rx="48" ry="11" fill="#D9C28F"/><path d="M247 221Q278 164 309 221z" fill="#E8D6AA"/><path d="M251 214Q278 208 305 214" fill="none" stroke="#A88C58" stroke-width="3"/><path d="M262 196L258 218M278 188V216M294 196L298 218" stroke="#C4AA74" stroke-width="1.200"/><path d="M232 222Q278 232 324 222" fill="none" stroke="#A88C58" stroke-width="1.500"/></g>
+<rect id="tint" x="-1500" y="-200" width="3360" height="520" fill="#fff" style="mix-blend-mode:multiply" pointer-events="none"/>
+<g id="lamps" opacity="0" fill="#FFD36B"><rect x="159" y="158" width="12" height="10" rx="2"/><rect x="-200" y="198" width="8" height="8" rx="1.5"/><rect x="-171" y="198" width="8" height="8" rx="1.5"/><rect x="-340" y="204" width="8" height="8" rx="1.5"/><rect x="-311" y="204" width="8" height="8" rx="1.5"/><rect x="655" y="200" width="8" height="8" rx="1.5"/><rect x="684" y="200" width="8" height="8" rx="1.5"/><ellipse cx="425" cy="214" rx="34" ry="14" opacity=".5"/></g>
 </svg>
         <div class="hello">
           <div class="av" aria-hidden="true">T</div>
@@ -601,8 +607,22 @@
   <script>
     (() => {
       const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)];
-      const h = new Date().getHours();
-      $('#greet').textContent = (h < 11 ? 'Selamat pagi' : h < 15 ? 'Selamat siang' : h < 18 ? 'Selamat sore' : 'Selamat malam') + ', Tamu';
+      const W = {
+        pagi:  { sk:['#9ED8E6','#FCE3C8','#FFF3E2'], tint:'#FFF4E4', sun:[96,142,1,'#FFE9A8','#FFD27A'] },
+        siang: { sk:['#AEE0D8','#DCF3EC','#F2FBF7'], tint:'#FFFFFF', sun:[238,104,1,'#F6DD8B','#FFF3C4'] },
+        sore:  { sk:['#A596CC','#F9BBA0','#FFE3BE'], tint:'#FFDDC2', sun:[270,150,1.25,'#FF9A4D','#FFB877'] },
+        malam: { sk:['#0B1B3F','#1E3A73','#3A5A94'], tint:'#6C84BD', sun:null }
+      };
+      const g = new Date().getHours(), q = new URLSearchParams(location.search).get('waktu');
+      const waktu = W[q] ? q : (g >= 5 && g < 11 ? 'pagi' : g >= 11 && g < 15 ? 'siang' : g >= 15 && g < 18 ? 'sore' : 'malam');
+      const T = W[waktu], put = (id, k, v) => { const e = document.getElementById(id); if (e) e.setAttribute(k, v); };
+      document.documentElement.dataset.waktu = waktu;
+      T.sk.forEach((c, i) => put('sk' + i, 'stop-color', c)); put('tint', 'fill', T.tint);
+      if (T.sun) { const [x, y, s, c, h] = T.sun; ['sunH', 'sunC'].forEach(i => { put(i, 'cx', x); put(i, 'cy', y); }); put('sunC', 'r', 16 * s); put('sunH', 'r', 28 * s); put('sunC', 'fill', c); put('sunH', 'fill', h); }
+      else { put('sunG', 'opacity', 0); put('moonG', 'opacity', 1); put('stars', 'opacity', 1); put('lamps', 'opacity', 1); }
+      if (waktu === 'sore') put('lamps', 'opacity', .0);
+      const h = g;
+      $('#greet').textContent = { pagi: 'Selamat pagi', siang: 'Selamat siang', sore: 'Selamat sore', malam: 'Selamat malam' }[waktu] + ', Tamu';
 
       // cincin kesehatan + hitung naik
       requestAnimationFrame(() => { $('#arc').style.strokeDashoffset = 163.4 * (1 - .92); });

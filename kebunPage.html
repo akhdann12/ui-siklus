@@ -154,8 +154,9 @@
 .tri{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:12px}.tri div{background:var(--soft);border-radius:12px;padding:9px;font-size:.75rem}.tri b{display:block;font-size:1rem}
 .row{display:flex;justify-content:space-between;gap:8px;font-size:.85rem}.bar{height:8px;background:var(--soft);border-radius:8px;overflow:hidden;margin:10px 0}.bar i{display:block;height:100%;background:var(--g)}
 .chips{scrollbar-width:none}.chips::-webkit-scrollbar{display:none}
-#dlg{border:0;border-radius:20px;padding:20px;width:min(340px,86vw);color:var(--d)}#dlg::backdrop{background:#0E3B2E88}
-#dlg label{display:flex;justify-content:space-between;align-items:center;margin:10px 0}#dlg select{font:inherit;padding:7px;border-radius:10px;border:1px solid var(--bd);min-width:140px}
+.go{display:block;margin-top:12px;text-align:center;background:var(--g);color:#fff;border-radius:99px;padding:11px;font-weight:600;font-size:.9rem;text-decoration:none}
+#dlg{border:0;border-radius:20px;padding:20px;width:min(400px,90vw);max-height:88vh;color:var(--d)}#dlg::backdrop{background:#0E3B2E88}
+#dlg label{display:flex;justify-content:space-between;align-items:center;margin:10px 0}#dlg select{font:inherit;padding:7px;border-radius:10px;border:1px solid var(--bd);min-width:130px}#dlg label{gap:10px}#dlg label span{flex:1}.th{flex:none;position:relative;width:44px;height:44px;border-radius:12px;overflow:hidden}.th svg{position:absolute;inset:0;width:100%;height:100%}
 #dlg button{width:100%;border:0;border-radius:99px;padding:11px;background:var(--g);color:#fff;font:600 .9rem inherit}
 </style><style>
 .tabs{overflow:visible}
@@ -217,22 +218,21 @@
         <a href="analitikPage.html"><svg class="i"><use href="#chartI"/></svg>Analitik</a>
         <a href="profilPage.html"><svg class="i"><use href="#user"/></svg>Profil</a>
       </nav>
+<script src="tanaman.js"></script>
 <script>
 // DATA CONTOH: ganti dengan data milik user
 const L={
 rumah:{n:'Rumah',info:[['Luas','72 m²'],['Penghuni','4'],['Sensor','2']]},
-tomat:{n:'Tomat',crop:1,umur:62,siklus:90,sehat:94},
-cabai:{n:'Cabai',crop:1,umur:70,siklus:105,sehat:78},
-jagung:{n:'Jagung',crop:1,umur:41,siklus:100,sehat:91},
-selada:{n:'Selada',crop:1,umur:25,siklus:45,sehat:88},
 ternak:{n:'Ternak'},
 air:{n:'Air',info:[['Isi','82%'],['Tersimpan','410 L'],['Terpakai','60 L']]},
 gudang:{n:'Gudang',info:[['Pupuk','5 kg'],['Benih','6 pak'],['Alat','5']]}};
+// hanya 22 tanaman Siklus (dari tanaman.js) yang boleh jadi petak tanam
+for(const k in T)L[k]={n:T[k].n,crop:1,umur:T[k].u,siklus:T[k].max,sehat:T[k].s};
 const S=[[10,10,130,105],[154,10,196,105],[10,129,130,135],[154,129,196,135],[10,278,196,132],[220,278,130,132]];
 // jumlah hewan dari database; 0 = tidak digambar
 const HEWAN={sapi:3,ayam:0};
 L.ternak.info=[...(HEWAN.sapi?[['Sapi',HEWAN.sapi]]:[]),...(HEWAN.ayam?[['Ayam',HEWAN.ayam]]:[]),['Pakan','16.00']];
-let P=['rumah','tomat','cabai','jagung','ternak','air'],sel='';
+let P=['rumah','tomat','cabai','selada','ternak','air'],sel='';
 try{const v=JSON.parse(localStorage.getItem('siklus-denah'));if(Array.isArray(v)&&v.length===6&&v.every(k=>L[k]))P=v}catch(e){}
 const R=(x,y,w,h,f,r=0)=>`<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="${r}" fill="${f}"/>`;
 const C=(x,y,r,f)=>`<circle cx="${x}" cy="${y}" r="${r}" fill="${f}"/>`;
@@ -244,8 +244,16 @@ const leaves=(n,a,b,f)=>[...Array(n)].map((_,i)=>G(0,0,1,`<g transform="rotate($
 const plant={
 tomat:leaves(5,4,2.6,'#2E7D5B')+C(-2,1,2.3,'#D9503F')+C(3,-2,2,'#E4684F')+C(-2.6,.3,.6,'#fff9'),
 cabai:leaves(6,3.8,2,'#3F9470')+Q('M-2 -1q-1 4-4 5M2 0q1 4 3 5M1 -3q3 0 5-2','#C93A30',1.8),
-jagung:E(-3.5,1,5,2.2,'#4E9A58',35)+E(3.5,1,5,2.2,'#4E9A58',-35)+E(0,-1,2.4,5,'#EBC24F'),
 selada:C(0,0,6.5,'#5FAE62')+leaves(6,2.8,2.4,'#8FCB74')+C(0,0,2.4,'#C4E59A')};
+// ikon mini tiap tanaman di petak denah, dikelompokkan menurut bentuk: u=umbi, t=daun tegak, d=roset daun, b=buah semak/rambat, p=polong, r=rimpang
+const IK={bawang_merah:['u','#4E9A58','#B4517F'],bawang_daun:['t','#5FAE62'],bayam:['d','#3F9A63'],buncis:['p','#7DBA4A'],caisim:['d','#7DBF5A'],pakcoy:['d','#2E7D5B','#EEF6DC'],kacang_panjang:['p','#5E9E3C'],kangkung:['t','#4E9A58'],labu_siam:['b','#B5D879'],lobak:['u','#4E9A58','#FBFAF3'],oyong:['b','#5B9B45'],pare:['b','#9CC93F'],sawi:['d','#8FC06A'],seledri:['t','#7FB069'],terung:['b','#6B3F8E'],mentimun:['b','#3E8E4A'],jahe:['r','#E3C68D'],kunyit:['r','#E8922E'],kencur:['r','#A47C55']};
+const IKON={u:(c,a)=>E(-2.8,-1,1.2,4.4,c,-22)+E(2.8,-1,1.2,4.4,c,22)+E(0,-2,1.2,5,c)+E(0,3.2,3.2,2.8,a),
+t:c=>E(-3.2,-1,1.3,5,c,-26)+E(3.2,-1,1.3,5,c,26)+E(0,-1.8,1.4,5.6,c)+R(-1.2,1,2.4,4,'#F1F6E4',1),
+d:(c,a)=>leaves(6,3.8,2.2,c)+C(0,0,1.8,a||'#CBE8B0'),
+b:c=>leaves(5,4,2.4,'#2E7D5B')+E(-2,1.5,2,3.2,c,15)+E(3,-1.5,1.8,3,c,-15),
+p:c=>leaves(5,3.6,2,'#3F9470')+Q('M-2 -1q-1 5-3 7M2 -1q1 5 3 7',c,1.7),
+r:c=>E(-3,-1,1.6,5,'#4E9A58',-30)+E(3,-1,1.6,5,'#4E9A58',30)+E(0,-2,1.8,5.6,'#3F9470')+E(0,3.4,3.2,1.6,c)};
+for(const k in IK){const[t,c,a]=IK[k];plant[k]=IKON[t](c,a)}
 const cow=C(2,3,0,'')+E(2,4,15,8,'#0002')+E(0,0,14,8,'#F7F5F0')+E(-5,-2,5,4,'#33302D',20)+E(5,3,4,3,'#33302D')+E(16,0,6,5,'#F7F5F0')+E(14,-5,3,1.6,'#33302D',-30)+E(14,5,3,1.6,'#33302D',30)+E(21,0,2.6,3.4,'#E9B7AE')+Q('M-14 0q-5 1-5 6','#33302D',1.2);
 const hen=E(0,0,4.5,3.5,'#fff')+C(4,-1,2.2,'#fff')+C(4.5,-3,1,'#C93A30')+E(7,-1,1.6,.9,'#E0A03C');
 const roof=(x,y,w,h,a,b)=>{let o=R(x+4,y+5,w,h,'#0003',3)+R(x,y,w,h/2,a,2)+R(x,y+h/2,w,h/2,b,2);for(let i=x+7;i<x+w;i+=7)o+=Q(`M${i} ${y+2}V${y+h-2}`,'#0003',1);return o+R(x-2,y+h/2-2,w+4,4,'#D6F7E8',2)};
@@ -270,10 +278,11 @@ function render(){if(!P.includes(sel))sel='';const z=L[sel],at=P.indexOf(sel),c=
 let road=R(0,117,360,10,'#E3D3B5')+R(0,266,360,10,'#E3D3B5')+R(142,0,10,266,'#E3D3B5')+R(208,276,10,144,'#E3D3B5')+Q('M4 122H356M4 271H356M147 4V262M213 280V416','#C9B49A',1).replace('/>',' stroke-dasharray="3 6"/>');
 $('map').innerHTML=road+P.map((k,i)=>`<g class="z" data-id="${k}" opacity="${z&&k!==sel?.4:1}">${draw(k,S[i],i)}</g>`).join('')+(z?`<rect x="${S[at][0]}" y="${S[at][1]}" width="${S[at][2]}" height="${S[at][3]}" rx="12" fill="none" stroke="#fff" stroke-width="4"/>`:'');
 $('chips').innerHTML='<button id="atur">✎ Atur</button>'+['',...P].map(k=>`<button data-id="${k}" aria-pressed="${k===sel}">${k?L[k].n:'Semua'}</button>`).join('');
-$('info').innerHTML=!z?'<b>Ringkasan kebun</b>'+tri([['Area',P.length],['Tanaman',c.length],['Panen terdekat',c.length?sisa(L[c[0]])+' hari':'-']]):`<b>${z.n}</b>`+tri(z.crop?[['Panen',sisa(z)+' hari lagi'],['Kesehatan',z.sehat+'%'],['Umur',z.umur+' hari']]:z.info);
+$('info').innerHTML=!z?'<b>Ringkasan kebun</b>'+tri([['Area',P.length],['Tanaman',c.length],['Panen terdekat',c.length?sisa(L[c[0]])+' hari':'-']]):`<b>${z.n}</b>`+tri(z.crop?[['Panen',sisa(z)+' hari lagi'],['Kesehatan',z.sehat+'%'],['Umur',z.umur+' hari']]:z.info)+(z.crop?`<a class="go" href="detailTanamanPage.html?t=${sel}${location.hash}">Lihat detail ${z.n} ›</a>`:'');
 $('list').innerHTML=c.map(k=>{const q=L[k];return`<button class="crop" data-id="${k}"><div class="row"><b>${q.n}</b><b>${sisa(q)} hari lagi panen</b></div><div class="bar"><i style="width:${q.umur/q.siklus*100}%"></i></div><div class="row"><span>Hari ke-${q.umur} dari ${q.siklus}</span><span>Kesehatan ${q.sehat}% · ${q.sehat>=85?'Sehat':'Perlu dicek'}</span></div></button>`}).join('')||'<p>Belum ada tanaman di denah.</p>'}
 const dlg=$('dlg');
-function form(){$('slots').innerHTML=P.map((v,i)=>`<label>Petak ${i+1}<select data-slot="${i}">${Object.keys(L).map(k=>`<option value="${k}"${k===v?' selected':''}>${L[k].n}</option>`).join('')}</select></label>`).join('')}
+const thumb=k=>L[k].crop?`<i class="th" style="background:${T[k].bg}"><svg viewBox="35 30 230 260" preserveAspectRatio="xMidYMax meet">${gambarTanaman(k,T[k].u/T[k].max)}</svg></i>`:`<i class="th" style="background:#CDEBD6"><svg viewBox="0 0 130 106" preserveAspectRatio="xMidYMid meet">${art[k]()}</svg></i>`;
+function form(){$('slots').innerHTML=P.map((v,i)=>`<label><span>Petak ${i+1}</span>${thumb(v)}<select data-slot="${i}">${[['Area',k=>!L[k].crop],['Tanaman',k=>L[k].crop]].map(([g,f])=>`<optgroup label="${g}">${Object.keys(L).filter(f).map(k=>`<option value="${k}"${k===v?' selected':''}>${L[k].n}</option>`).join('')}</optgroup>`).join('')}</select></label>`).join('')}
 $('slots').addEventListener('change',e=>{const i=+e.target.dataset.slot,k=e.target.value,j=P.indexOf(k);if(j>=0)P[j]=P[i];P[i]=k;try{localStorage.setItem('siklus-denah',JSON.stringify(P))}catch(x){}form();render()});
 document.querySelector('.kb').addEventListener('click',e=>{if(e.target.id==='atur'){form();dlg.showModal();return}const b=e.target.closest('[data-id]');if(b){sel=b.dataset.id;render()}});
 // ketuk di luar kotak putih = tutup

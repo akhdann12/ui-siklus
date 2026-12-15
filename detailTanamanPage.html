@@ -170,6 +170,13 @@
 .tm-step li::before{height:4px;border-radius:4px}.tm-step i{width:36px;height:36px;color:var(--g)}.tm-step li::before{top:16px}.tm-step i svg{width:19px;height:19px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}.tm-step li:not(.on) i{background:#fff;border:1px solid var(--bd);color:#9BB5A9;box-sizing:border-box}.tm-step .now i{box-shadow:0 0 0 5px #2E7D5B33;transform:scale(1.12)}.tm-step .now{color:var(--g);font-weight:700}
 .tm-slide{position:relative;padding-top:38px}.tm-slide output{position:absolute;top:6px;transform:translateX(-50%);background:var(--d);color:#fff;border-radius:99px;padding:5px 12px;font-size:.75rem;font-weight:700;white-space:nowrap}
 .tm-box .tm-slide input{appearance:none;height:10px;border-radius:10px;margin:8px 0 18px;background:linear-gradient(90deg,#A9D66B,var(--g)) 0/var(--v) 100% no-repeat,#E6F0EA}.tm-slide input::-webkit-slider-thumb{appearance:none;width:26px;height:26px;border-radius:50%;background:var(--g);border:7px solid #fff;box-shadow:0 0 0 3px var(--g)}.tm-slide input::-moz-range-thumb{width:12px;height:12px;border-radius:50%;background:var(--g);border:7px solid #fff;box-shadow:0 0 0 3px var(--g)}
+.tm-chk{list-style:none;margin:12px 0 0;padding:0;display:grid;gap:8px}.tm-chk li{display:flex;gap:10px;align-items:flex-start;font-size:.82rem;line-height:1.4}.tm-chk i{flex:none;width:22px;height:22px;border-radius:50%;display:grid;place-items:center;background:var(--soft);color:var(--g);font-style:normal;font-weight:800;font-size:.72rem}.tm-chk li.w i{background:#FBF3DC;color:#8A6D2F}
+.tm-del{display:block;margin:12px auto 0;border:0;background:none;color:var(--muted);font:inherit;font-size:.78rem;text-decoration:underline}
+.tm-guide{margin-top:22px}.tm-guide h2{font-size:1.25rem;margin:0}.tm-meta{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0 14px}.tm-meta span{background:#fff;border:1px solid var(--bd);border-radius:99px;padding:6px 13px;font-size:.78rem;font-weight:600}
+.tm-guide details{background:#fff;border:1px solid var(--bd);border-radius:20px;margin-bottom:10px;overflow:hidden}.tm-guide summary{list-style:none;cursor:pointer;display:flex;justify-content:space-between;align-items:center;gap:10px;padding:15px 16px;font-weight:700}.tm-guide summary::-webkit-details-marker{display:none}.tm-guide summary::after{content:"+";flex:none;width:26px;height:26px;border-radius:50%;background:var(--soft);color:var(--g);display:grid;place-items:center;font-weight:800}.tm-guide details[open] summary::after{content:"–"}
+.tm-guide .gx{padding:0 16px 16px;font-size:.88rem;line-height:1.55;color:var(--ink)}.tm-guide .gx p{margin:0;font-size:.88rem;color:var(--ink)}.tm-guide .gx ol,.tm-guide .gx ul{margin:0;padding-left:20px;display:grid;gap:6px}.tm-guide .gx b{color:var(--d)}
+.tm-note:empty{display:none}.tm-note{background:var(--soft);border-radius:16px;padding:10px 14px;font-size:.84rem;margin:0 0 12px}.tm-gate{display:grid;gap:12px;padding:18px;border-radius:24px;background:linear-gradient(135deg,#0E3B2E,#2E7D5B);color:#fff}.tm-gate h2{font-size:1.2rem;color:#fff}.tm-gate p{color:#D6F7E8;font-size:.86rem}.tm-gate .tm-btn{background:#fff;color:var(--d);text-align:center;text-decoration:none;margin:0}
+.tm-more{display:inline-block;margin-top:6px;font-weight:700;color:var(--g);text-decoration:none;font-size:.9rem}
 </style><style>
 /* tanpa navbar: konten penuh & rata tengah, sama seperti halaman detail lain */
 .app{display:block}
@@ -211,46 +218,41 @@ main{padding:0}
 <div>
 <section class="tm-box"><div class="tm-row"><b>Linimasa tumbuh</b><small>Geser untuk melihat fase</small></div><div class="tm-slide"><output id="t_bub"></output><input type="range" id="t_range" min="1" aria-label="Hari tanam"></div><div class="tm-row"><small>Hari 1</small><small id="t_now"></small><small id="t_end"></small></div></section>
 <div class="tm-stats" id="t_stats"></div>
-<section class="tm-box" id="siram"><div class="tm-row"><b>Penyiraman</b><small>Target 60–80%</small></div><div class="tm-big" id="t_wet"></div><div class="tm-meter"><i id="t_bar"></i></div><div class="tm-row"><small>Jadwal berikutnya: besok 07.00</small></div><button class="tm-btn" id="t_water">Siram sekarang</button><p id="t_msg" role="status"></p></section>
+<button class="tm-btn" id="t_start" hidden style="margin:0 0 12px">Mulai menanam</button>
+
+<p class="tm-note" id="t_note" role="status"></p>
+<section class="tm-box" id="iotbox" hidden><div class="tm-row"><b>Pantau air dengan sensor IoT</b></div><p style="margin:8px 0 0">Pasang sensor IoT di tanaman ini. Setelah terhubung, kadar air tanahnya muncul di sini dan di Tanamanku.</p><button class="tm-btn" id="t_iot">Hubungkan sensor (simulasi)</button></section>
+<section class="tm-box" id="siram" hidden><div class="tm-row"><b>Penyiraman</b><small>Sensor IoT · target 60–80%</small></div><div class="tm-big" id="t_wet"></div><div class="tm-meter"><i id="t_bar"></i></div><div class="tm-row"><small>Jadwal berikutnya: besok 07.00</small></div><button class="tm-btn" id="t_water">Siram sekarang</button><p id="t_msg" role="status"></p><button class="tm-del" id="t_unplug">Lepas sensor IoT (simulasi)</button></section>
 <section class="tm-tip"><b>Tips fase ini</b><p id="t_tip"></p></section>
-</div></div></div></main>
+<button class="tm-del" id="t_del" hidden>Hapus dari Tanamanku</button>
+</div></div>
+<section class="tm-guide" id="t_guide"></section></div></main>
 
   </div>
 
+  <script src="tanaman.js"></script>
+  <script src="panduan.js"></script>
   <script>
-// DATA CONTOH
-const T={tomat:{n:'Tomat',u:62,max:90,s:94,w:64,y:'3 kg',c:'#E0594A'},cabai:{n:'Cabai',u:70,max:105,s:78,w:42,y:'1,2 kg',c:'#C93F34'},jagung:{n:'Jagung',u:41,max:100,s:91,w:58,y:'4 kg',c:'#EBB93C'},selada:{n:'Selada',u:35,max:45,s:88,w:71,y:'1 kg',c:'#5FAE62'}};
-const F=[['Benih','Jaga media tetap lembap, jangan sampai tergenang.'],['Tunas','Beri sinar matahari pagi yang cukup.'],['Daun','Cek bagian bawah daun untuk mencari hama.'],['Berbuah','Siram teratur dan topang batang bila mulai berat.'],['Panen','Panen pagi hari dengan alat yang bersih.']];
 const $=i=>document.getElementById(i);
-const q=new URLSearchParams(location.search).get('t');let k=T[q]?q:'tomat',hari;
-const daun=(x,y,a,l,c)=>`<path d="M0 0Q${l*.45} ${-l*.42} ${l} 0Q${l*.45} ${l*.42} 0 0z" fill="${c}" transform="translate(${x} ${y}) rotate(${a})"/>`;
-const garis=(d,c,w)=>`<path d="${d}" fill="none" stroke="${c}" stroke-width="${w}" stroke-linecap="round"/>`;
-function gambar(p){const t=T[k],q=Math.min(p,1);
-let o='<circle cx="150" cy="150" r="115" fill="#fff" opacity=".5"/><path d="M50 222Q150 204 250 222V276Q250 290 236 290H64Q50 290 50 276z" fill="#8B6A50"/>'+garis('M51 222Q150 205 249 222','#A88265',6)+garis('M150 218v36m0-20l-16 14m16-4l15 13','#E8D6AA',2);
-if(p<.12)return o+'<ellipse cx="150" cy="216" rx="9" ry="6" fill="#E8D6AA"/>';
-if(k==='selada'){[-165,-15,-135,-45,-112,-68,-90].forEach((a,i)=>o+=daun(150,214,a,28+q*52,i<2?'#2E7D5B':i<4?'#3F9470':'#5EBE97'));return o}
-const jg=k==='jagung',h=35+q*(jg?150:125),top=214-h,n=2+Math.floor(q*4);
-o+=garis(`M150 214V${top}`,'#2E7D5B',4+q*3);
-for(let i=0;i<n;i++){const y=214-h*(i+1)/(n+.6),L=i%2;
-o+=jg?garis(`M150 ${y}q${L?-30:30}-30 ${L?-62:62}-4`,L?'#2E7D5B':'#5EBE97',8):daun(150,y,L?-160:-20,30+q*22,L?'#2E7D5B':'#5EBE97')}
-o+=daun(150,top+4,-90,22+q*10,'#5EBE97');
-if(p>.62)[[-1,.3],[1,.5],[-1,.7]].forEach(([a,f])=>{const y=214-h*f,x=150+a*27;
-if(jg){o+=`<g transform="translate(150 ${y+14}) rotate(${a*28})"><ellipse cy="-20" rx="7.5" ry="18" fill="${t.c}"/><path d="M0 2Q-15-8-8-28Q-3-12 0 2Q3-12 8-28Q15-8 0 2z" fill="#3F9470"/></g>`;return}
-o+=garis(`M150 ${y-18}Q${x} ${y-22} ${x} ${y-8}`,'#174D38',3);
-o+=k==='tomat'?`<circle cx="${x}" cy="${y}" r="10" fill="${t.c}"/>`:`<path d="M${x-5} ${y-7}q5-4 10 0Q${x+8} ${y+14} ${x+a*9} ${y+24}Q${x-6} ${y+10} ${x-5} ${y-7}z" fill="${t.c}"/>`;
-o+=garis(`M${x-5} ${y-7}L${x} ${y-10}L${x+5} ${y-7}M${x} ${y-10}v5`,'#2E7D5B',2.5)});
-return o}
+const q=new URLSearchParams(location.search).get('t');let k=T[q]?q:'tomat',hari;const mine=()=>ambilTanam().find(r=>r.k===k);
 const IK=['<path d="M12 4c5 4 7 8 5 12s-8 4-10 0 0-8 5-12z"/>','<path d="M12 20v-8M12 12C7 12 4 9 4 5c5 0 8 3 8 7zM12 14c0-4 3-6 8-6 0 4-3 6-8 6"/>','<path d="M5 19C5 9 11 5 20 5c0 10-6 15-15 14zM5 19l9-9"/>','<circle cx="12" cy="14" r="7"/><path d="M12 7V3M12 7l-4-2M12 7l4-2"/>','<path d="M4 10h16l-2 10H6zM8 10l3-6M16 10l-3-6"/>'];
-function lihat(){const R=$('t_range'),x=(hari-1)/(T[k].max-1)*100;R.style.setProperty('--v',x+'%');$('t_bub').textContent='Hari '+hari;$('t_bub').style.left=`calc(${x}% + ${13-x*.26}px)`;const t=T[k],p=hari/t.max,f=p<.12?0:p<.3?1:p<.62?2:p<1?3:4,nama=i=>i===3&&k==='selada'?'Membesar':F[i][0];
-$('t_art').innerHTML=gambar(p);$('t_day').textContent=hari;$('t_stage').textContent=nama(f);
-$('t_tip').textContent=k==='selada'&&f===3?'Jaga tanah tetap lembap dan lindungi dari panas terik.':F[f][1];
+function lihat(){const R=$('t_range'),x=(hari-1)/(T[k].max-1)*100;R.style.setProperty('--v',x+'%');$('t_bub').textContent='Hari '+hari;$('t_bub').style.left=`calc(${x}% + ${13-x*.26}px)`;const t=T[k],p=hari/t.max,f=faseKe(p),F=FASE[t.j],nama=i=>F[i];
+$('t_art').innerHTML=gambarTanaman(k,p);$('t_day').textContent=hari;$('t_stage').textContent=nama(f);
+$('t_tip').textContent=tipFase(t,f);
 $('t_step').innerHTML=F.map((_,i)=>`<li class="${i<=f?'on':''}${i===f?' now':''}"><i><svg viewBox="0 0 24 24">${IK[i]}</svg></i>${nama(i)}</li>`).join('')}
 function air(){const w=T[k].w;$('t_wet').textContent=w+'%';$('t_bar').style.width=w+'%';$('t_water').disabled=w>=75}
-function pilih(x){k=x;const t=T[k];hari=t.u;
-$('t_nama').textContent=t.n;$('t_sub').textContent='Data contoh';$('t_max').textContent='/ '+t.max;$('t_range').max=t.max;$('t_range').value=hari;$('t_now').textContent='Hari ini: '+t.u;$('t_end').textContent='Hari '+t.max;$('t_msg').textContent='';
-$('t_stats').innerHTML=[['Kesehatan',t.s+'%'],['Menuju panen',Math.round(t.u/t.max*100)+'%'],['Sisa waktu',t.max-t.u+' hari'],['Perkiraan hasil',t.y]].map(([a,b])=>`<div>${a}<b>${b}</b></div>`).join('');lihat();air()}
+function pilih(x){k=x;const t=T[k],m=mine();if(m&&m.iot)t.w=m.w??t.w;hari=m?umurTanam(m.mulai,t.max):Math.round(t.max*.6);
+$('t_nama').textContent=t.n;$('t_sub').textContent=m?'Ditanam '+tglID(m.mulai):'Guide tanaman · '+JENIS[t.j];$('t_max').textContent='/ '+t.max;$('t_range').max=t.max;$('t_range').value=hari;$('t_now').textContent=m?'Hari ini: '+hari:'Pratinjau';$('t_end').textContent='Hari '+t.max;$('t_msg').textContent='';
+$('t_stats').innerHTML=(m?[['Hari ke',hari],['Menuju panen',Math.round(hari/t.max*100)+'%'],['Sisa waktu',t.max-hari+' hari'],['Perkiraan hasil',t.y]]:[['Waktu panen','±'+t.max+' hari'],['Perkiraan hasil',t.y],['Jenis',JENIS[t.j]],['Bahan tanam',PANDUAN[k].perb]]).map(([a,b])=>`<div>${a}<b>${b}</b></div>`).join('');
+const iot=!!(m&&m.iot);$('siram').hidden=!iot;$('iotbox').hidden=!(m&&!iot);$('t_del').hidden=!m;$('t_start').hidden=!!m;$('t_start').textContent='Mulai menanam '+t.n;
+guide();lihat();if(iot)air()}
+function guide(){const t=T[k];$('t_guide').innerHTML=`<div class="tm-gate"><div><h2>Guide ${t.n}</h2><p>Cara menanam, merawat, hama, dan panen dari buku Kementan 2022, lengkap dengan penjelasan istilah.</p></div><a class="tm-btn" href="guidePage.html?t=${k}">Buka guide</a></div>`}
 $('t_range').oninput=e=>{hari=+e.target.value;lihat()};
-$('t_water').onclick=()=>{T[k].w=Math.min(80,T[k].w+20);air();$('t_msg').textContent='Penyiraman dicatat (simulasi).'};
+$('t_start').onclick=()=>{const a=ambilTanam();a.push({k,mulai:tglIni()});simpanTanam(a);pilih(k);scrollTo({top:0,behavior:'smooth'});$('t_note').textContent='Selamat menanam! Tanaman ini sudah tercatat di Tanamanku.'};
+$('t_del').onclick=()=>{if(confirm('Hapus '+T[k].n+' dari Tanamanku?')){simpanTanam(ambilTanam().filter(r=>r.k!==k));location.href='tanamankuPage.html'}};
+$('t_water').onclick=()=>{T[k].w=Math.min(80,T[k].w+20);const a=ambilTanam(),i=a.findIndex(r=>r.k===k);if(i>=0){a[i].w=T[k].w;simpanTanam(a)}air();$('t_msg').textContent='Penyiraman dicatat (simulasi).'};
+$('t_iot').onclick=()=>{const a=ambilTanam(),i=a.findIndex(r=>r.k===k);if(i>=0){a[i].iot=true;a[i].w=70;simpanTanam(a);pilih(k);$('t_note').textContent='Sensor IoT terhubung. Kadar air tanah sekarang tampil.'}};
+$('t_unplug').onclick=()=>{const a=ambilTanam(),i=a.findIndex(r=>r.k===k);if(i>=0){delete a[i].iot;delete a[i].w;simpanTanam(a);pilih(k);$('t_note').textContent='Sensor IoT dilepas.'}};
 pilih(k);if(location.hash==='#siram')$('siram').scrollIntoView();
 </script>
 </body>
