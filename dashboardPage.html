@@ -146,7 +146,13 @@
     .days{grid-template-columns:repeat(4,1fr);text-align:center}.days div{display:grid;justify-items:center;gap:6px}.wx .days .i{width:22px;height:22px}.days b{color:var(--d)}
     @media(min-width:1400px){.grid{gap:20px}}
     @media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
-  </style>
+  .agen{border:2px solid var(--g)}.agen .acts{display:flex;gap:8px}
+.agen button{font:600 .9rem var(--fd);padding:10px 20px;border-radius:999px;border:2px solid var(--g);background:none;color:var(--g);cursor:pointer}.agen .ya{background:var(--g);color:#fff}
+.tambah{grid-column:span 12;text-align:center;padding:14px;border-radius:999px;background:var(--g);color:#fff;font:700 1rem var(--fd);text-decoration:none}
+.tabs{grid-template-columns:repeat(4,1fr)}
+.grid>.tk-c{grid-column:span 12}
+@media(min-width:1024px){.grid>.garden,.grid>.wx{grid-column:span 6}}
+</style>
 <style>
 .tabs{overflow:visible}
 .tabs a.scan{color:var(--g);justify-content:flex-end;padding-top:0;position:relative}
@@ -185,6 +191,67 @@ a.fld{display:block;text-decoration:none;color:inherit}.rsub{grid-column:span 12
 .wx .more{display:none}
 }
 </style>
+<style id="poles">
+/* ===== sentuhan baru: lebih hidup, fokus tetap satu-satu ===== */
+@keyframes rise{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:none}}
+.grid>*{animation:rise .6s cubic-bezier(.2,.8,.2,1) both;animation-delay:calc(var(--i,0)*70ms);order:5}
+.grid>.agen{order:0}.grid>.tk-c{order:1}.grid>.tambah{order:2}.grid>.garden{order:3}.grid>.wx{order:4}
+.hchip{position:absolute;left:18px;bottom:50px;display:flex;align-items:center;gap:7px;padding:7px 13px;border-radius:99px;background:rgba(255,255,255,.74);backdrop-filter:blur(8px);font:700 .78rem var(--fd);color:var(--d);box-shadow:0 6px 16px rgba(14,59,46,.12)}.hchip .i{width:15px;height:15px;color:var(--g)}
+[data-waktu=malam] .hchip{background:rgba(23,40,79,.62);color:#fff}[data-waktu=malam] .hchip .i{color:#BFD3FF}
+.card{transition:transform .3s,box-shadow .3s}.card:hover{transform:translateY(-3px);box-shadow:0 20px 40px rgba(14,59,46,.1)}
+.agen[hidden]{display:none}.agen{display:flex;gap:14px;align-items:flex-start;border:0!important;background:linear-gradient(135deg,#fff,#E6F7EF);box-shadow:0 14px 34px rgba(14,59,46,.1),inset 0 0 0 1.5px var(--mint)}
+.ag-i{flex:none;width:44px;height:44px;border-radius:15px;background:var(--g);color:#fff;display:grid;place-items:center;box-shadow:0 8px 18px rgba(46,125,91,.3)}
+.agen h2{font-size:1rem}.agen p{font-size:.88rem;color:var(--muted);margin:2px 0 12px}.agen button{padding:8px 18px!important;font-size:.85rem!important}
+/* tugas */
+.tk-c .head h2::before,.garden .lbl::before{content:none}
+.prog{width:110px;height:9px}.prog i{background:linear-gradient(90deg,var(--mint),var(--g))}
+.tasks label{gap:12px;padding:11px 0}
+.tk{flex:none;width:40px;height:40px;border-radius:14px;display:grid;place-items:center;transition:opacity .25s}.tasks .tk .i{width:20px;height:20px;color:inherit}
+.tk-siram{background:#DDF1F8;color:#2B7A98}.tk-rawat{background:#FBF1D6;color:#8A6A1F}.tk-panen{background:#FDE6DA;color:#B4553A}
+.tasks .t{flex:1}.tasks input{order:3}.tasks input:checked~.tk{opacity:.4}
+.tasks li.xtra{display:none}.tasks.open li.xtra{display:list-item}.tasks .kosong-t{color:var(--muted);padding:10px 0}
+.more-t{width:100%;margin-top:8px;border:0;border-radius:99px;background:var(--soft);color:var(--d);padding:10px;font:700 .82rem var(--fd)}.more-t[hidden]{display:none}
+.alldone{display:flex;align-items:center;gap:10px;margin-top:10px;padding:12px 14px;border-radius:16px;background:var(--soft);color:var(--d);font-weight:700;font-size:.88rem;animation:rise .5s both}.alldone[hidden]{display:none}.alldone .i{width:22px;height:22px;color:var(--g)}
+/* tambah tanaman */
+.tambah{display:flex!important;align-items:center;gap:14px;text-align:left!important;padding:14px 18px!important;border-radius:24px!important;background:linear-gradient(135deg,#2E7D5B,#4BAA83)!important;box-shadow:0 14px 30px rgba(46,125,91,.26);transition:transform .25s,box-shadow .25s}.tambah:hover{transform:translateY(-3px);box-shadow:0 18px 36px rgba(46,125,91,.34)}
+.tambah .pl{flex:none;width:42px;height:42px;border-radius:50%;background:rgba(255,255,255,.22);display:grid;place-items:center}.tambah b{display:block;font:800 1rem var(--fd)}.tambah small{display:block;font:500 .78rem var(--fb);color:#E0F6EC}.tambah .ch{margin-left:auto;opacity:.85}
+/* kebun */
+.gt-row{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}
+@media(max-width:380px){.gt-row{grid-template-columns:repeat(3,1fr)}.gt:nth-child(4){display:none}}
+.gt{display:block;text-decoration:none;color:var(--ink);text-align:center;transition:transform .25s}.gt:hover{transform:translateY(-3px)}
+.gt-art{position:relative;aspect-ratio:1;border-radius:18px;overflow:hidden;margin-bottom:6px}.gt-art svg{position:absolute;inset:0;width:100%;height:100%}
+.gt b{display:block;font:700 .76rem var(--fd);color:var(--d);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.gt i{display:block;height:5px;border-radius:5px;background:var(--soft);margin:5px 4px 3px;overflow:hidden}.gt u{display:block;height:100%;border-radius:5px;background:linear-gradient(90deg,var(--mint),var(--g))}
+.gt em{font:700 .7rem var(--fb);font-style:normal;color:var(--muted)}
+.je{display:flex;gap:14px;align-items:center}.je-art{flex:none;position:relative;width:84px;height:84px;border-radius:24px;overflow:hidden;background:#E8F5E6}.je-art svg{position:absolute;inset:0;width:100%;height:100%}.je b{display:block;font:800 1rem var(--fd);color:var(--d)}.je p{font-size:.84rem;margin-top:2px}
+.garden .mini{margin-top:2px}.garden,.gbars{min-width:0}.gbars{grid-template-columns:minmax(0,1fr)}
+/* cuaca ikut warna langit */
+.wx{background:linear-gradient(135deg,var(--w0,#AEE0D8),var(--w1,#DCF3EC));border:0;position:relative;overflow:hidden}
+.wx::after{content:"";position:absolute;right:-34px;top:-34px;width:140px;height:140px;border-radius:50%;background:rgba(255,255,255,.32);pointer-events:none}
+.wx>*{position:relative;z-index:1}.wx .val{font-size:2rem;line-height:1}
+.wx>.i{width:46px!important;height:46px!important;padding:9px;border-radius:50%;background:rgba(255,255,255,.72);color:var(--g)}
+.wx .more.days{background:rgba(255,255,255,.55);border-radius:18px;padding:12px;border-top:0!important}
+[data-waktu=malam] .wx .val,[data-waktu=malam] .wx .lbl,[data-waktu=malam] .wx small,[data-waktu=malam] .wx .more,[data-waktu=malam] .wx .days b{color:#fff}
+[data-waktu=malam] .wx>.i{background:rgba(255,255,255,.18);color:#fff}[data-waktu=malam] .wx .more.days{background:rgba(255,255,255,.14)}
+@media(max-width:699px){.wx{flex-wrap:wrap!important}.wx>div:nth-child(2){flex:1}.wx .more{display:grid!important;width:100%;font-size:.76rem;padding:10px!important}.wx>.i{width:44px!important;height:44px!important}}
+/* rekomendasi */
+.fld .mt{position:absolute;left:12px;bottom:10px;padding:4px 10px;border-radius:99px;background:rgba(14,59,46,.84);color:#fff;font:700 .72rem var(--fd)}
+h2.sec::before{content:"";display:inline-block;width:10px;height:10px;border-radius:50%;background:var(--mint);margin-right:9px}
+/* desktop: dua kolom, fokus ke tugas */
+@media(min-width:1024px){
+.hchip{left:30px;bottom:30px}
+.grid>*,.grid>.agen,.grid>.tk-c,.grid>.tambah,.grid>.garden,.grid>.wx{order:0}
+.grid>.agen{grid-column:1/-1}
+.grid{align-items:start}
+.grid>.tk-c{grid-column:1/8}
+.grid>.wx{grid-column:1/8;flex-wrap:nowrap;align-items:center;gap:18px}
+.grid>.wx>div:nth-child(2){flex:none;min-width:150px}
+.grid>.wx .more.days{width:auto;flex:1;margin:0}
+.grid>.garden{grid-column:8/13;grid-row:span 2}
+.grid>.tambah{grid-column:1/-1}
+}
+@media(prefers-reduced-motion:reduce){.grid>*{animation:none!important}}
+</style>
 </head>
 <body>
   <svg width="0" height="0" style="position:absolute" aria-hidden="true">
@@ -202,6 +269,9 @@ a.fld{display:block;text-decoration:none;color:inherit}.rsub{grid-column:span 12
     <symbol id="box" viewBox="0 0 24 24"><path d="M3 7l9-4 9 4v10l-9 4-9-4zM3 7l9 4 9-4M12 11v10"/></symbol>
     <symbol id="wallet" viewBox="0 0 24 24"><rect x="3" y="6" width="18" height="14" rx="3"/><path d="M3 10h18M16 15h2"/></symbol>
     <symbol id="bell" viewBox="0 0 24 24"><path d="M6 16v-5a6 6 0 0 1 12 0v5l2 2H4zM10 21h4"/></symbol>
+    <symbol id="plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
+    <symbol id="check" viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></symbol>
+    <symbol id="cal" viewBox="0 0 24 24"><rect x="4" y="5" width="16" height="15" rx="2"/><path d="M4 10h16M9 3v4M15 3v4"/></symbol>
     <symbol id="chev" viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></symbol>
     <symbol id="down" viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></symbol>
     <symbol id="logo" viewBox="415 45 386 300"><path d="M603 52Q608 48 613 52L674 112Q676 117 671 117H621A12 12 0 0 0 621 141H705L794 230Q799 237 791 238L728 248C722 300 672 340 608 340S495 300 489 248L426 238Q418 237 423 230L461 191H596A12.500 12.500 0 0 0 596 166H494Q489 164 493 160Z"/></symbol>
@@ -212,12 +282,10 @@ a.fld{display:block;text-decoration:none;color:inherit}.rsub{grid-column:span 12
       <a class="logo" href="landingPage.html" style="text-decoration:none"><svg viewBox="0 0 386 300"><use href="#logo"/></svg>Siklus</a>
       <nav class="nav" aria-label="Menu utama">
         <a href="dashboardPage.html" aria-current="page"><svg class="i"><use href="#home"/></svg>Beranda</a>
-        <a href="kebunPage.html"><svg class="i"><use href="#sprout"/></svg>Kebun</a>
-        <a href="#" class="scan"><span><svg class="i"><use href="#scan"/></svg></span>Scan</a>
-        <a href="analitikPage.html"><svg class="i"><use href="#chartI"/></svg>Analitik</a>
+        <a href="tanamankuPage.html"><svg class="i"><use href="#sprout"/></svg>Tanaman Saya</a>
+        <a href="keuanganPage.html"><svg class="i"><use href="#chartI"/></svg>Keuangan</a>
         <a href="profilPage.html"><svg class="i"><use href="#user"/></svg>Profil</a>
       </nav>
-      <div class="promo"><b>Siap naik ke IoT?</b><p>Pasang sensor tanah dan otomatiskan penyiraman kebunmu.</p><a href="#">Pelajari</a></div>
     </aside>
 
     <main>
@@ -560,9 +628,22 @@ a.fld{display:block;text-decoration:none;color:inherit}.rsub{grid-column:span 12
           <div><small id="greet">Selamat sore, Tamu</small><button class="farm" type="button">Kebun Hijau Lembang <svg class="i"><use href="#down"/></svg></button></div>
           <button class="bell" type="button" aria-label="Notifikasi (2 baru)"><svg class="i"><use href="#bell"/></svg><b></b></button>
         </div>
+        <div class="hchip" id="hchip"><svg class="i"><use href="#cal"/></svg><span id="hchipt"></span></div>
       </section>
 
       <div class="grid">
+        <section class="card agen span12" id="agen" hidden aria-live="polite">
+          <div class="ag-i"><svg class="i"><use href="#sprout"/></svg></div>
+          <div><h2>Usulan teman berkebun</h2><p id="agenTx"></p>
+          <div class="acts" id="agenBt"><button type="button" class="ya">Setuju</button><button type="button" class="no">Ngga usah</button></div></div>
+        </section>
+        <section class="card tk-c span12">
+          <div class="head"><h2>Tugas Hari Ini</h2><a href="tugasPage.html">Lihat semua <svg class="i"><use href="#chev"/></svg></a></div>
+          <div class="head" style="margin:-4px 0 4px"><span class="lbl" id="cnt">0 dari 0 selesai</span><div class="prog"><i id="bar"></i></div></div>
+          <ul class="tasks" id="tl"></ul>
+          <button class="more-t" id="mt" type="button" hidden></button>
+          <div class="alldone" id="ad" hidden><svg class="i"><use href="#check"/></svg>Semua tugas hari ini selesai. Kebunmu terurus!</div>
+        </section>
         <section class="card garden" aria-label="Kebunmu">
           <div class="gh"><div class="ring"><svg viewBox="0 0 64 64"><circle cx="32" cy="32" r="26" fill="none" stroke="#D6F7E8" stroke-width="7"/><circle id="arc" cx="32" cy="32" r="26" fill="none" stroke="#2E7D5B" stroke-width="7" stroke-linecap="round" stroke-dasharray="163.4" stroke-dashoffset="163.4" style="transition:stroke-dashoffset 1.2s cubic-bezier(.2,.8,.2,1)"/></svg><b id="arcn">0%</b></div>
             <div><div class="lbl">Kebunmu · rata-rata menuju panen</div><div class="val" id="gv">Memuat…</div><div class="ok" id="go"></div></div>
@@ -575,45 +656,7 @@ a.fld{display:block;text-decoration:none;color:inherit}.rsub{grid-column:span 12
           <div><div class="val" id="wxt">—</div><div class="lbl" id="wxl">Memuat cuaca…</div><small><span id="wxh"></span><span id="wxm"></span></small></div>
           <div class="more days" id="wxd"></div>
         </section>
-        <section class="card rain" aria-label="Peluang hujan">
-          <div class="head"><h2>Peluang Hujan</h2><a href="cuacaPage.html">5 hari</a></div>
-          <svg viewBox="-12 0 324 114" id="rsv" role="img" aria-label="Grafik peluang hujan 5 hari ke depan"><defs><linearGradient id="rg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#5EBE97" stop-opacity=".45"/><stop offset="1" stop-color="#5EBE97" stop-opacity="0"/></linearGradient></defs></svg>
-          <div class="ax" id="rax"></div><p class="cap" id="rcap">Memuat…</p>
-        </section>
-
-        <h2 class="sec">Statistik Cepat</h2>
-        <div class="stats">
-          <a class="stat" id="st_t" href="tanamankuPage.html" style="text-decoration:none"><div class="ico"><svg class="i"><use href="#sprout"/></svg></div><span class="go"><svg class="i"><use href="#chev"/></svg></span><b data-n="0">0</b><span class="sl">Tanaman aktif</span></a>
-          <a class="stat" id="st_p" href="tanamankuPage.html" style="text-decoration:none"><div class="ico"><svg class="i"><use href="#basket"/></svg></div><span class="go"><svg class="i"><use href="#chev"/></svg></span><b data-n="0">0</b><span class="sl">Menuju panen</span></a>
-          <a class="stat" id="st_i" href="sensorIotPage.html" style="text-decoration:none"><div class="ico"><svg class="i"><use href="#chip"/></svg></div><span class="go"><svg class="i"><use href="#chev"/></svg></span><b data-n="0">0</b><span class="sl">Tanaman dengan sensor IoT</span></a>
-          <a class="stat" id="st_k" href="keuanganPage.html" style="text-decoration:none"><div class="ico"><svg class="i"><use href="#wallet"/></svg></div><span class="go"><svg class="i"><use href="#chev"/></svg></span><b class="rp">Rp0</b><span class="sl">Belum ada catatan keuangan</span></a>
-        </div>
-
-        <section class="card qa-c span12">
-          <div class="head"><h2>Aksi Cepat</h2></div>
-          <div class="qa">
-            <a href="penyiramanPage.html"><div class="ico"><svg class="i"><use href="#drop"/></svg><span class="bd">!</span></div>Penyiraman</a>
-            <a href="cuacaPage.html"><div class="ico"><svg class="i"><use href="#sun"/></svg></div>Cuaca</a>
-            <a href="tanamankuPage.html"><div class="ico"><svg class="i"><use href="#sprout"/></svg></div>Tanamanku</a>
-            <a href="kalkulatorPage.html"><div class="ico"><svg class="i"><use href="#calc"/></svg></div>Kalkulator</a>
-            <a href="tugasPage.html"><div class="ico"><svg class="i"><use href="#clip"/></svg><span class="bd">4</span></div>Tugas</a>
-            <a href="sensorIotPage.html"><div class="ico"><svg class="i"><use href="#chip"/></svg></div>Sensor IoT</a>
-            <a href="inventoriPage.html"><div class="ico"><svg class="i"><use href="#box"/></svg><span class="bd">3</span></div>Inventori</a>
-            <a href="keuanganPage.html"><div class="ico"><svg class="i"><use href="#wallet"/></svg></div>Keuangan</a>
-          </div>
-        </section>
-
-        <section class="card tk-c span12">
-          <div class="head"><h2>Tugas Hari Ini</h2><a href="#">Lihat semua <svg class="i"><use href="#chev"/></svg></a></div>
-          <div class="head" style="margin:-4px 0 4px"><span class="lbl" id="cnt">0 dari 4 selesai</span><div class="prog"><i id="bar"></i></div></div>
-          <ul class="tasks">
-            <li><label><input type="checkbox"><svg class="i"><use href="#drop"/></svg><span class="t">Siram bedengan tomat</span><time>07.00</time></label></li>
-            <li><label><input type="checkbox"><svg class="i"><use href="#sprout"/></svg><span class="t">Cek pertumbuhan jagung</span><time>09.30</time></label></li>
-            <li><label><input type="checkbox"><svg class="i"><use href="#chip"/></svg><span class="t">Cek baterai sensor tanah</span><time>11.00</time></label></li>
-            <li><label><input type="checkbox"><svg class="i"><use href="#basket"/></svg><span class="t">Siapkan panen sore</span><time>15.00</time></label></li>
-          </ul>
-        </section>
-
+        <a class="tambah span12" href="kalkulatorPage.html"><span class="pl"><svg class="i"><use href="#plus"/></svg></span><span><b>Tambah tanaman</b><small>Lihat tanaman yang cocok di tempatmu, lalu mulai menanam</small></span><svg class="i ch"><use href="#chev"/></svg></a>
         <div class="head sec" style="margin:8px 0 0"><h2 class="sec" style="grid-column:auto;margin:0">Cocok ditanam di tempatmu</h2><a href="kalkulatorPage.html">Lihat semua <svg class="i"><use href="#chev"/></svg></a></div>
         <p class="rsub" id="recsub">Menghitung dari lokasimu…</p>
         <div class="fields" id="rec"></div>
@@ -622,9 +665,8 @@ a.fld{display:block;text-decoration:none;color:inherit}.rsub{grid-column:span 12
 
     <nav class="tabs" aria-label="Menu utama">
         <a href="dashboardPage.html" aria-current="page"><svg class="i"><use href="#home"/></svg>Beranda</a>
-        <a href="kebunPage.html"><svg class="i"><use href="#sprout"/></svg>Kebun</a>
-        <a href="#" class="scan"><span><svg class="i"><use href="#scan"/></svg></span>Scan</a>
-        <a href="analitikPage.html"><svg class="i"><use href="#chartI"/></svg>Analitik</a>
+        <a href="tanamankuPage.html"><svg class="i"><use href="#sprout"/></svg>Tanaman Saya</a>
+        <a href="keuanganPage.html"><svg class="i"><use href="#chartI"/></svg>Keuangan</a>
         <a href="profilPage.html"><svg class="i"><use href="#user"/></svg>Profil</a>
       </nav>
   </div>
@@ -644,6 +686,9 @@ a.fld{display:block;text-decoration:none;color:inherit}.rsub{grid-column:span 12
       const waktu = W[q] ? q : (g >= 5 && g < 11 ? 'pagi' : g >= 11 && g < 15 ? 'siang' : g >= 15 && g < 18 ? 'sore' : 'malam');
       const TM = W[waktu], put = (id, k, v) => { const e = document.getElementById(id); if (e) e.setAttribute(k, v); };
       document.documentElement.dataset.waktu = waktu;
+      document.documentElement.style.setProperty('--w0', TM.sk[0]); document.documentElement.style.setProperty('--w1', TM.sk[1]);
+      const tglTx = new Date().toLocaleDateString('id-ID', { weekday: 'long', day: 'numeric', month: 'long' });
+      const chip = x => { const e = document.getElementById('hchipt'); if (e) e.textContent = tglTx + (x ? ' · ' + x : ''); }; chip('');
       TM.sk.forEach((c, i) => put('sk' + i, 'stop-color', c)); put('tint', 'fill', TM.tint);
       if (TM.sun) { const [x, y, s, c, h] = TM.sun; ['sunH', 'sunC'].forEach(i => { put(i, 'cx', x); put(i, 'cy', y); }); put('sunC', 'r', 16 * s); put('sunH', 'r', 28 * s); put('sunC', 'fill', c); put('sunH', 'fill', h); }
       else { put('sunG', 'opacity', 0); put('moonG', 'opacity', 1); put('stars', 'opacity', 1); put('lamps', 'opacity', 1); }
@@ -670,19 +715,10 @@ a.fld{display:block;text-decoration:none;color:inherit}.rsub{grid-column:span 12
       $('#arcn').textContent = avg + '%';
       requestAnimationFrame(() => { $('#arc').style.strokeDashoffset = 163.4 * (1 - avg / 100); });
       const fs = m => { const f = FASE[m.t.j] && FASE[m.t.j][faseKe(m.hari / m.t.max)]; return typeof f === 'string' ? f : (f && f.n) || ''; };
-      $('#jr').innerHTML = n ? mine.slice(0, 4).map(m => `<a class="gb" href="detailTanamanPage.html?t=${m.k}"><span><b>${m.t.n}</b><small>${fs(m) || 'Hari ke-' + m.hari}${m.iot ? ' · air ' + (m.w ?? '-') + '%' : ''}</small></span><i><u style="width:${m.pct}%"></u></i><em>${m.pct}%</em></a>`).join('') + (n > 4 ? `<a class="mini" style="justify-self:start" href="tanamankuPage.html">Lihat ${n - 4} tanaman lainnya</a>` : '')
-        : '<div class="jkosong">Kamu belum menanam apa pun. Belum tahu mulai dari mana? Baca guide dulu, atau langsung pilih tanaman.<div class="acts"><a class="mini" style="background:var(--g);color:#fff" href="tanamankuPage.html">Mulai menanam</a><a class="mini" href="guidePage.html">Baca guide</a></div></div>';
+      $('#jr').innerHTML = n ? `<div class="gt-row">${mine.slice(0, 4).map(m => `<a class="gt" href="detailTanamanPage.html?t=${m.k}" title="${fs(m) || 'Hari ke-' + m.hari}"><div class="gt-art" style="background:${m.t.bg}">${art(m.k, Math.min(m.hari / m.t.max, 1))}</div><b>${m.t.n}</b><i><u style="width:${m.pct}%"></u></i><em>${m.pct}%${m.iot ? ' · air ' + (m.w ?? '-') + '%' : ''}</em></a>`).join('')}</div>` + (n > 4 ? `<a class="mini" style="justify-self:start" href="tanamankuPage.html">Lihat ${n - 4} tanaman lainnya</a>` : '')
+        : `<div class="jkosong"><div class="je"><div class="je-art">${art('tomat', .3)}</div><div><b>Kebunmu masih kosong</b><p>Belum tahu mulai dari mana? Baca guide dulu, atau langsung pilih tanaman.</p></div></div><div class="acts"><a class="mini" style="background:var(--g);color:#fff" href="tanamankuPage.html">Mulai menanam</a><a class="mini" href="guidePage.html">Baca guide</a></div></div>`;
       const care = mine.map(m => ({ m, r: rawat(m.k, m.hari) })).filter(x => x.r.d < 9999).sort((a, b) => a.r.d - b.r.d)[0];
       if (care) { $('#nxt').hidden = false; $('#nxtt').innerHTML = `<b>${care.m.t.n}</b>: ${care.r.t}`; }
-      const setS = (id, v, suf, label) => { const b = $('#' + id + ' b'); if (v == null) { b.removeAttribute('data-n'); b.textContent = '—'; } else { b.dataset.n = v; if (suf) b.dataset.s = suf; } $('#' + id + ' .sl').textContent = label; };
-      setS('st_t', n, '', 'Tanaman aktif');
-      setS('st_p', n ? Math.max(0, near.sisa) : null, ' hari', n ? 'Menuju panen ' + near.t.n : 'Belum ada tanaman');
-      setS('st_i', nIot, '', nIot ? 'Tanaman dengan sensor IoT' : 'Belum ada sensor IoT terpasang');
-      let kat = []; try { kat = JSON.parse(localStorage.getItem('siklus-catatan-kalkulator')) || []; } catch (e) {}
-      const cat = kat.filter(r => r.jenis === 'catatan'), net = cat.reduce((a, r) => a + (r.masuk || []).reduce((x, y) => x + y.v, 0) - (r.keluar || []).reduce((x, y) => x + y.v, 0), 0);
-      $('#st_k b').textContent = (net < 0 ? '−' : '') + 'Rp' + Math.abs(net).toLocaleString('id-ID');
-      $('#st_k .sl').textContent = cat.length ? (net >= 0 ? 'Untung tercatat' : 'Rugi tercatat') : 'Belum ada catatan keuangan';
-
       // cuaca + rekomendasi: dari lokasi tersimpan user (Open-Meteo, gratis tanpa kunci)
       const BANDS = { rendah: [0, 400], sedang: [400, 1000], tinggi: [1000, 2000] }, bandOf = e => e < 400 ? 'rendah' : e < 1000 ? 'sedang' : 'tinggi';
       const WK = c => c === 0 ? 'Cerah' : c <= 2 ? 'Cerah berawan' : c === 3 ? 'Berawan' : c <= 48 ? 'Berkabut' : c <= 67 || (c >= 80 && c <= 82) ? 'Hujan' : c >= 95 ? 'Hujan petir' : 'Mendung', ico = c => c <= 3 ? 'sun' : 'drop';
@@ -692,26 +728,18 @@ a.fld{display:block;text-decoration:none;color:inherit}.rsub{grid-column:span 12
         const L = Object.keys(PANDUAN).filter(k => T[k] && !ada.has(k)).map(k => { const P = PANDUAN[k], e = tgg(P), ov = Math.max(0, Math.min(e[1], B[1]) - Math.max(e[0], B[0])) / (B[1] - B[0]), alt = ov >= .99 ? 100 : ov > 0 ? 50 + ov * 50 : 10, su = (P.suhu.match(/\d+/g) || []).map(Number), a = su[0], b = su[1] ?? su[0], dt = tm < a ? a - tm : tm > b ? tm - b : 0, cepat = Math.max(20, Math.min(100, 100 - (T[k].max - 25) / 70 * 80));
           return { k, P, sk: ((alt + Math.max(5, 100 - dt * 10)) / 2) * .7 + cepat * .3 }; }).sort((a, b) => b.sk - a.sk).slice(0, 3);
         $('#recsub').textContent = `Dihitung dari ketinggian ${Math.round(elev)} mdpl (dataran ${bn}) dan suhu sekitar ${Math.round(tm)}°C di lokasimu, memakai data buku Kementan 2022.${demo ? ' Lokasi masih contoh.' : ''}`;
-        $('#rec').innerHTML = L.length ? L.map(x => `<a class="fld" href="guidePage.html?t=${x.k}"><div class="pic" style="background:${T[x.k].bg}">${art(x.k, .62)}<span class="pill">±${T[x.k].max} hari</span></div><div class="in"><h3>${T[x.k].n}</h3><p>${rng(x.P.suhu)} °C · ${/rendah/i.test(x.P.tinggi) ? 'semua ketinggian' : rng(x.P.tinggi) + ' mdpl'}</p></div></a>`).join('') : '<p class="rsub">Kamu sudah menanam semua jenis yang cocok. Hebat!</p>';
+        $('#rec').innerHTML = L.length ? L.map(x => `<a class="fld" href="guidePage.html?t=${x.k}"><div class="pic" style="background:${T[x.k].bg}">${art(x.k, .62)}<span class="pill">±${T[x.k].max} hari</span><span class="mt">Cocok ${Math.round(x.sk)}%</span></div><div class="in"><h3>${T[x.k].n}</h3><p>${rng(x.P.suhu)} °C · ${/rendah/i.test(x.P.tinggi) ? 'semua ketinggian' : rng(x.P.tinggi) + ' mdpl'}</p></div></a>`).join('') : '<p class="rsub">Kamu sudah menanam semua jenis yang cocok. Hebat!</p>';
       }
-      function gambarHujan(d) {
-        const v = d.precipitation_probability_max.slice(0, 5).map(x => x ?? 0), P = v.map((x, i) => [i * 75, 100 - x * .8]), mx = v.indexOf(Math.max(...v));
-        const ln = P.map((p, i) => i ? `C${P[i - 1][0] + 37.5} ${P[i - 1][1]} ${p[0] - 37.5} ${p[1]} ${p[0]} ${p[1]}` : `M${p[0]} ${p[1]}`).join(' ');
-        $('#rsv').insertAdjacentHTML('beforeend', `<path d="${ln}V114H0z" fill="url(#rg)"/><path d="${ln}" fill="none" stroke="#2E7D5B" stroke-width="3" stroke-linecap="round"/>` + P.map((p, i) => `<circle cx="${p[0]}" cy="${p[1]}" r="${i === mx ? 5 : 3}" fill="#2E7D5B" stroke="#fff" stroke-width="2"/><text x="${p[0]}" y="${p[1] - 10}" text-anchor="middle" font-size="11" font-weight="700" fill="#0E3B2E">${v[i]}%</text>`).join(''));
-        const hr = i => new Date(d.time[i] + 'T00:00').toLocaleDateString('id-ID', { weekday: i ? 'short' : 'short' });
-        $('#rax').innerHTML = v.map((x, i) => `<span>${i ? hr(i) : 'Hari ini'}</span>`).join('');
-        $('#rcap').textContent = v[mx] >= 30 ? `Peluang hujan tertinggi ${mx ? new Date(d.time[mx] + 'T00:00').toLocaleDateString('id-ID', { weekday: 'long' }) : 'hari ini'}, ${v[mx]}%.` : 'Lima hari ke depan kecil kemungkinan hujan.';
-      }
-      const gagal = () => { $('#rcap').textContent = 'Data hujan belum bisa dimuat'; $('#wxl').textContent = 'Cuaca belum bisa dimuat'; $('#recsub').innerHTML = 'Ketinggian dan suhu lokasimu belum bisa dimuat. Buka <a href="kalkulatorPage.html" style="color:var(--g);font-weight:700">Kalkulator</a> untuk memilih dataranmu sendiri.'; };
+      const gagal = () => { $('#wxl').textContent = 'Cuaca belum bisa dimuat'; $('#recsub').innerHTML = 'Ketinggian dan suhu lokasimu belum bisa dimuat. Buka <a href="kalkulatorPage.html" style="color:var(--g);font-weight:700">Kalkulator</a> untuk memilih dataranmu sendiri.'; };
       const ac = new AbortController(), to = setTimeout(() => ac.abort(), 8000);
       fetch(`https://api.open-meteo.com/v1/forecast?latitude=${lok[0]}&longitude=${lok[1]}&current=temperature_2m,relative_humidity_2m,weather_code&daily=weather_code,temperature_2m_max,temperature_2m_min,precipitation_probability_max&timezone=auto&forecast_days=5`, { signal: ac.signal })
         .then(r => r.ok ? r.json() : Promise.reject()).then(j => {
           const c = j.current, d = j.daily;
-          $('#wxt').textContent = Math.round(c.temperature_2m) + '°C'; $('#wxl').textContent = WK(c.weather_code);
+          $('#wxt').textContent = Math.round(c.temperature_2m) + '°C'; $('#wxl').textContent = WK(c.weather_code); chip(Math.round(c.temperature_2m) + '°C · ' + WK(c.weather_code));
           $('#wxh').textContent = 'Hujan ' + (d.precipitation_probability_max[0] ?? '-') + '%'; $('#wxm').textContent = 'Lembap ' + c.relative_humidity_2m + '%';
           $('#wxi use').setAttribute('href', '#' + ico(c.weather_code));
           $('#wxd').innerHTML = [1, 2, 3, 4].map(i => `<div><span>${new Date(d.time[i] + 'T00:00').toLocaleDateString('id-ID', { weekday: 'short' })}</span><svg class="i"><use href="#${ico(d.weather_code[i])}"/></svg><b>${Math.round((d.temperature_2m_max[i] + d.temperature_2m_min[i]) / 2)}°</b></div>`).join('');
-          gambarHujan(d); rekom(j.elevation, (d.temperature_2m_max[0] + d.temperature_2m_min[0]) / 2);
+          usul(d.precipitation_probability_max[0] ?? 0); rekom(j.elevation, (d.temperature_2m_max[0] + d.temperature_2m_min[0]) / 2);
         }).catch(gagal).finally(() => clearTimeout(to));
       const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
       $$('[data-n]').forEach(el => {
@@ -722,10 +750,41 @@ a.fld{display:block;text-decoration:none;color:inherit}.rsub{grid-column:span 12
         requestAnimationFrame(tick);
       });
 
-      // tugas
+      // tugas: dibuat dari tanaman user, centang disimpan per hari
+      const KT = 'siklus-tugas-beranda', hariIni = new Date().toDateString();
+      let st = {}; try { st = JSON.parse(localStorage.getItem(KT)) || {}; } catch (e) {}
+      if (st.tgl !== hariIni) st = { tgl: hariIni, done: {} };
+      const simpan = () => { try { localStorage.setItem(KT, JSON.stringify(st)); } catch (e) {} };
+      const daftar = mine.flatMap(m => {
+        const r = rawat(m.k, m.hari), L = [['siram-' + m.k, 'Siram ' + m.t.n]];
+        if (r.d === 0) L.push(['rawat-' + m.k, m.t.n + ': ' + r.t]);
+        if (m.sisa <= 0) L.push(['panen-' + m.k, 'Panen ' + m.t.n]);
+        return L;
+      });
+      const LIM = matchMedia('(min-width:1024px)').matches ? 6 : 3, IKT = { siram: ['drop', 'Siram'], rawat: ['sprout', 'Rawat'], panen: ['basket', 'Panen'] };
+      $('#tl').innerHTML = daftar.length ? daftar.map(([id, t], i) => { const tp = id.split('-')[0], ik = IKT[tp] || IKT.rawat; return `<li${i >= LIM ? ' class="xtra"' : ''}><label><input type="checkbox" data-id="${id}"${st.done[id] ? ' checked' : ''}><span class="tk tk-${tp}"><svg class="i"><use href="#${ik[0]}"/></svg></span><span class="t">${t}</span></label></li>`; }).join('') : '<li class="kosong-t">Belum ada tugas. Tambah tanaman dulu, yuk.</li>';
+      if (daftar.length > LIM) { const mt = $('#mt'); mt.hidden = false; const lbl = () => mt.textContent = $('#tl').classList.contains('open') ? 'Sembunyikan' : 'Lihat ' + (daftar.length - LIM) + ' tugas lainnya'; lbl(); mt.onclick = () => { $('#tl').classList.toggle('open'); lbl(); }; }
       const boxes = $$('.tasks input');
-      const upd = () => { const n = boxes.filter(b => b.checked).length; $('#cnt').textContent = n + ' dari ' + boxes.length + ' selesai'; $('#bar').style.width = (n / boxes.length * 100) + '%'; };
-      boxes.forEach(b => b.addEventListener('change', upd)); upd();
+      const upd = () => { const c = boxes.filter(b => b.checked).length; $('#ad').hidden = !(boxes.length && c === boxes.length); $('#cnt').textContent = c + ' dari ' + boxes.length + ' selesai'; $('#bar').style.width = (boxes.length ? c / boxes.length * 100 : 0) + '%'; };
+      boxes.forEach(b => b.addEventListener('change', () => { st.done[b.dataset.id] = b.checked; simpan(); upd(); })); upd();
+
+      // usulan (masih aturan biasa; nanti diganti jawaban agen dari backend)
+      function usul(hujan) {
+        const siram = boxes.filter(b => b.dataset.id.startsWith('siram-') && !b.checked);
+        if (hujan < 60 || !siram.length || st.usul) return;
+        $('#agen').hidden = false;
+        $('#agenTx').textContent = `Peluang hujan hari ini ${hujan}%${demo ? ' (lokasi contoh)' : ''}. Mau tugas nyiram hari ini ditunda? Cek tanahnya lagi sore nanti.`;
+        const jawab = ya => {
+          st.usul = ya ? 'setuju' : 'tolak';
+          if (ya) siram.forEach(b => { const t = b.parentElement.querySelector('.t'); t.textContent += ' (ditunda)'; st.tunda = true; b.disabled = true; });
+          simpan(); $('#agenBt').hidden = true;
+          $('#agenTx').textContent = ya ? 'Oke, nyiram hari ini ditunda.' : 'Sip, jadwal tetap.';
+        };
+        $('#agenBt .ya').onclick = () => jawab(true); $('#agenBt .no').onclick = () => jawab(false);
+      }
+      if (st.tunda) boxes.filter(b => b.dataset.id.startsWith('siram-')).forEach(b => { b.disabled = true; b.parentElement.querySelector('.t').textContent += ' (ditunda)'; });
+
+      $$('.grid > *').forEach((e, i) => e.style.setProperty('--i', i));
 
       // navigasi aktif (demo)
       $$('.nav a, .tabs a').forEach(a => a.addEventListener('click', e => {
@@ -737,5 +796,6 @@ a.fld{display:block;text-decoration:none;color:inherit}.rsub{grid-column:span 12
       }));
     })();
   </script>
+<script src="jejak.js"></script>
 </body>
 </html>

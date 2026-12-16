@@ -1,28 +1,28 @@
 // Data & gambar 22 tanaman Siklus. Dipakai tanamankuPage.html dan detailTanamanPage.html.
 // DATA CONTOH: u=umur (hari), max=umur panen, s=kesehatan %, w=air %, y=perkiraan hasil.
 const T=Object.fromEntries(`
-bawang_merah|Bawang Merah|umbi|40|65|92|66|1,5 kg|#F6EDF6
-bawang_daun|Bawang Daun|daun|50|75|89|62|0,8 kg|#EAF5E4
-bayam|Bayam|daun|22|30|95|70|0,6 kg|#E8F5E6
-buncis|Buncis|buah|38|55|90|61|1 kg|#EEF6DF
-caisim|Caisim|daun|24|35|93|68|0,8 kg|#F4F6DC
-pakcoy|Pakcoy|daun|30|40|96|72|1 kg|#E6F4EC
-kacang_panjang|Kacang Panjang|buah|45|60|88|59|1,2 kg|#EAF3E2
-kangkung|Kangkung|daun|18|30|97|78|0,7 kg|#E3F3E8
-labu_siam|Labu Siam|buah|70|120|91|64|5 kg|#EFF5DA
-lobak|Lobak|umbi|36|55|87|57|1,5 kg|#F1F3EC
-oyong|Oyong|buah|44|60|90|60|2 kg|#F7F4D8
-pare|Pare|buah|52|70|82|55|1,5 kg|#ECF5DC
-sawi|Sawi|daun|26|40|94|69|1,2 kg|#F1F6E3
-selada|Selada|daun|35|45|88|71|1 kg|#E8F5E6
-seledri|Seledri|daun|55|90|86|63|0,4 kg|#E5F3E5
-terung|Terung|buah|58|80|92|65|2,5 kg|#F0E9F7
-mentimun|Mentimun|buah|30|45|93|67|2 kg|#E6F4E2
-tomat|Tomat|buah|62|90|94|64|3 kg|#FCEBE8
-cabai|Cabai|buah|70|105|78|42|1,2 kg|#FAE7E5
-jahe|Jahe|rimpang|150|270|91|58|2 kg|#F8F0DC
-kunyit|Kunyit|rimpang|180|270|95|61|2,5 kg|#FCEFD6
-kencur|Kencur|rimpang|120|210|84|47|0,8 kg|#F3EDE2
+bawang_merah|Bawang Merah|umbi|40|75|92|66|0,6–1 kg/m²|#F6EDF6
+bawang_daun|Bawang Daun|daun|50|75|89|62|1 kg/m²|#EAF5E4
+bayam|Bayam|daun|22|30|95|70|0,1–0,25 kg/m²|#E8F5E6
+buncis|Buncis|buah|38|55|90|61|1,5 kg/m²|#EEF6DF
+caisim|Caisim|daun|24|48|93|68|0,8 kg/m²|#F4F6DC
+pakcoy|Pakcoy|daun|30|48|96|72|0,8 kg/m²|#E6F4EC
+kacang_panjang|Kacang Panjang|buah|45|90|88|59|0,3–0,6 kg/m²|#EAF3E2
+kangkung|Kangkung|daun|18|90|97|78|1–1,6 kg/m²|#E3F3E8
+labu_siam|Labu Siam|buah|70|80|91|64|0,8–1 kg/m²|#EFF5DA
+lobak|Lobak|umbi|36|60|87|57|1,5–2 kg/m²|#F1F3EC
+oyong|Oyong|buah|28|43|90|60|4–5 kg/m²|#F7F4D8
+pare|Pare|buah|30|45|82|55|3,5–4 kg/m²|#ECF5DC
+sawi|Sawi|daun|26|75|94|69|0,8 kg/m²|#F1F6E3
+selada|Selada|daun|35|75|88|71|1,5 kg/m²|#E8F5E6
+seledri|Seledri|daun|55|75|86|63|0,5 kg/m²|#E5F3E5
+terung|Terung|buah|58|90|92|65|1–3 kg/m²|#F0E9F7
+mentimun|Mentimun|buah|30|32|93|67|2 kg/m²|#E6F4E2
+tomat|Tomat|buah|62|90|94|64|1–1,5 kg/m²|#FCEBE8
+cabai|Cabai|buah|70|95|78|42|0,3–0,7 kg/m²|#FAE7E5
+jahe|Jahe|rimpang|150|240|91|58|1–2,5 kg/m²|#F8F0DC
+kunyit|Kunyit|rimpang|180|300|95|61|1,5–2 kg/m²|#FCEFD6
+kencur|Kencur|rimpang|120|255|84|47|1,2–1,5 kg/m²|#F3EDE2
 `.trim().split('\n').map(r=>{const[k,n,j,u,max,s,w,y,bg]=r.split('|');return[k,{n,j,u:+u,max:+max,s:+s,w:+w,y,bg}]}));
 
 const FASE={buah:['Benih','Tunas','Daun','Berbuah','Panen'],daun:['Benih','Tunas','Daun','Rimbun','Panen'],umbi:['Benih','Tunas','Daun','Umbi','Panen'],rimpang:['Bibit','Tunas','Daun','Rimpang','Panen']};

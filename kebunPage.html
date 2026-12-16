@@ -105,7 +105,7 @@
     .fld p{font-size:.82rem;color:var(--muted)}
 
     /* tab bawah (mobile) */
-    .tabs{position:fixed;left:0;right:0;bottom:0;z-index:30;display:grid;grid-template-columns:repeat(5,1fr);padding:8px 8px calc(env(safe-area-inset-bottom,0px) + 8px);background:rgba(255,255,255,.95);backdrop-filter:blur(14px);border-top:1px solid var(--bd);border-radius:24px 24px 0 0;box-shadow:0 -10px 30px rgba(14,59,46,.08)}
+    .tabs{position:fixed;left:0;right:0;bottom:0;z-index:30;display:grid;grid-template-columns:repeat(4,1fr);padding:8px 8px calc(env(safe-area-inset-bottom,0px) + 8px);background:rgba(255,255,255,.95);backdrop-filter:blur(14px);border-top:1px solid var(--bd);border-radius:24px 24px 0 0;box-shadow:0 -10px 30px rgba(14,59,46,.08)}
     .tabs a{display:flex;flex-direction:column;align-items:center;gap:3px;padding:6px 0;color:#7A9A8B;font:600 .7rem var(--fd);text-decoration:none;transition:color .25s}
     .tabs a[aria-current]{color:var(--g)}
     .tabs a[aria-current] .i{stroke-width:2.4;transform:translateY(-2px)}
@@ -188,16 +188,14 @@
   </svg>
 
   <div class="app">
-    <aside class="side">
+        <aside class="side">
       <a class="logo" href="landingPage.html" style="text-decoration:none"><svg viewBox="0 0 386 300"><use href="#logo"/></svg>Siklus</a>
       <nav class="nav" aria-label="Menu utama">
         <a href="dashboardPage.html"><svg class="i"><use href="#home"/></svg>Beranda</a>
-        <a href="kebunPage.html" aria-current="page"><svg class="i"><use href="#sprout"/></svg>Kebun</a>
-        <a href="#" class="scan"><span><svg class="i"><use href="#scan"/></svg></span>Scan</a>
-        <a href="analitikPage.html"><svg class="i"><use href="#chartI"/></svg>Analitik</a>
+        <a href="tanamankuPage.html"><svg class="i"><use href="#sprout"/></svg>Tanaman Saya</a>
+        <a href="keuanganPage.html"><svg class="i"><use href="#chartI"/></svg>Keuangan</a>
         <a href="profilPage.html"><svg class="i"><use href="#user"/></svg>Profil</a>
       </nav>
-      <div class="promo"><b>Siap naik ke IoT?</b><p>Pasang sensor tanah dan otomatiskan penyiraman kebunmu.</p><a href="#">Pelajari</a></div>
     </aside>
 
     <main style="display:block">
@@ -213,9 +211,8 @@
 
     <nav class="tabs" aria-label="Menu utama">
         <a href="dashboardPage.html"><svg class="i"><use href="#home"/></svg>Beranda</a>
-        <a href="kebunPage.html" aria-current="page"><svg class="i"><use href="#sprout"/></svg>Kebun</a>
-        <a href="#" class="scan"><span><svg class="i"><use href="#scan"/></svg></span>Scan</a>
-        <a href="analitikPage.html"><svg class="i"><use href="#chartI"/></svg>Analitik</a>
+        <a href="tanamankuPage.html"><svg class="i"><use href="#sprout"/></svg>Tanaman Saya</a>
+        <a href="keuanganPage.html"><svg class="i"><use href="#chartI"/></svg>Keuangan</a>
         <a href="profilPage.html"><svg class="i"><use href="#user"/></svg>Profil</a>
       </nav>
 <script src="tanaman.js"></script>
@@ -289,4 +286,5 @@ document.querySelector('.kb').addEventListener('click',e=>{if(e.target.id==='atu
 dlg.addEventListener('click',e=>{const r=dlg.getBoundingClientRect();if(e.target===dlg&&(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom))dlg.close()});
 render();
 </script>
-</div></body></html>
+</div><script src="jejak.js"></script>
+</body></html>

@@ -313,7 +313,7 @@ function ringkas(){const c=cur(),B=BD[L.bd],rows=[...B.k.map(([x,l])=>[l,c.o[x]|
 const v=!out&&!inn?['','Mulai catat']:!inn?['warn','Belum ada pemasukan']:inn>=out?['','Sudah balik modal']:['warn','Belum balik modal'];
 return`<section class="kc-hero ${v[0]}"><span class="kc-v">${v[1]}</span><div class="kc-big">${net<0?'−':''}${rp(Math.abs(net))}</div><small>${c.nama?esc(c.nama)+' · ':''}${net>=0?'untung':'rugi'} sementara</small><div class="kc-3"><div>Pengeluaran<b>${rp(out)}</b></div><div>Pemasukan<b>${rp(inn)}</b></div><div>Balik modal<b>${out?Math.min(999,Math.round(pct))+'%':'-'}</b></div></div>${out?`<div class="kc-bm"><i style="width:${Math.min(100,pct)}%"></i></div>`:''}</section>
 <section class="kc-card"><h2>Ke mana uangmu pergi</h2>${rows.length?rows.map(([l,v])=>`<div class="kc-cmp"><div class="kc-row" style="padding:0 0 5px"><span>${esc(l)}</span><span>${rp(v)} · ${Math.round(v/out*100)}%</span></div><i><b style="width:${v/out*100}%"></b></i></div>`).join(''):'<p class="kc-note">Isi pengeluaranmu, nanti terlihat mana yang paling besar.</p>'}${out||inn?'<button class="kc-save" data-savel>Simpan ke Keuangan</button>':''}<p class="kc-note">Bagian dari total pengeluaranmu. Aplikasi hanya menjumlahkan catatanmu dan tidak menilai wajar atau tidaknya.</p></section>`}
-const esc=escH;
+const esc=s=>String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 function totalkan(){const c=cur(),B=BD[L.bd],inp=(a,v,ph)=>`<label class="kc-in"><span>Rp</span><input ${a} type="number" min="0" inputmode="numeric" value="${v||''}" placeholder="0" aria-label="${ph}"></label>`;
 const xr=(rows,n,v,del,ph)=>rows.map((r,i)=>`<div class="kc-xr"><input class="kc-tx" data-${n}="${i}" type="text" maxlength="40" placeholder="${ph}" value="${esc(r.n)}">${inp(`data-${v}="${i}"`,r.v,ph)}<button class="kc-x" data-${del}="${i}" aria-label="Hapus baris">✕</button></div>`).join('');
 return`<div class="kc-grid"><div><section class="kc-card"><label class="kc-lbl">Bidang usaha</label><div class="kc-chips" style="margin:0">${Object.entries(BD).map(([k,v])=>`<button data-bd="${k}" aria-pressed="${k===L.bd}">${v.n}</button>`).join('')}</div><label class="kc-lbl">Nama kegiatan (opsional)</label><input class="kc-tx" data-nm type="text" maxlength="40" placeholder="Contoh: Ayam petelur 20 ekor" value="${esc(c.nama)}" aria-label="Nama kegiatan"></section>
@@ -347,5 +347,6 @@ else if(d.xn!==undefined){c.x[+d.xn].n=t;up()}else if(d.xv!==undefined){c.x[+d.x
 render();muatLive();
 })();
 </script>
+<script src="jejak.js"></script>
 </body>
 </html>

@@ -175,7 +175,7 @@
 .tm-guide{margin-top:22px}.tm-guide h2{font-size:1.25rem;margin:0}.tm-meta{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0 14px}.tm-meta span{background:#fff;border:1px solid var(--bd);border-radius:99px;padding:6px 13px;font-size:.78rem;font-weight:600}
 .tm-guide details{background:#fff;border:1px solid var(--bd);border-radius:20px;margin-bottom:10px;overflow:hidden}.tm-guide summary{list-style:none;cursor:pointer;display:flex;justify-content:space-between;align-items:center;gap:10px;padding:15px 16px;font-weight:700}.tm-guide summary::-webkit-details-marker{display:none}.tm-guide summary::after{content:"+";flex:none;width:26px;height:26px;border-radius:50%;background:var(--soft);color:var(--g);display:grid;place-items:center;font-weight:800}.tm-guide details[open] summary::after{content:"–"}
 .tm-guide .gx{padding:0 16px 16px;font-size:.88rem;line-height:1.55;color:var(--ink)}.tm-guide .gx p{margin:0;font-size:.88rem;color:var(--ink)}.tm-guide .gx ol,.tm-guide .gx ul{margin:0;padding-left:20px;display:grid;gap:6px}.tm-guide .gx b{color:var(--d)}
-.tm-note:empty{display:none}.tm-note{background:var(--soft);border-radius:16px;padding:10px 14px;font-size:.84rem;margin:0 0 12px}.tm-gate{display:grid;gap:12px;padding:18px;border-radius:24px;background:linear-gradient(135deg,#0E3B2E,#2E7D5B);color:#fff}.tm-gate h2{font-size:1.2rem;color:#fff}.tm-gate p{color:#D6F7E8;font-size:.86rem}.tm-gate .tm-btn{background:#fff;color:var(--d);text-align:center;text-decoration:none;margin:0}
+.tm-gcard{margin-top:22px;background:#fff;border:1px solid var(--bd);border-radius:24px;padding:18px;display:grid;gap:14px}.tm-gcard h2{font-size:1.15rem;margin:0}.tm-gcard p{margin:4px 0 0}
 .tm-more{display:inline-block;margin-top:6px;font-weight:700;color:var(--g);text-decoration:none;font-size:.9rem}
 </style><style>
 /* tanpa navbar: konten penuh & rata tengah, sama seperti halaman detail lain */
@@ -219,14 +219,11 @@ main{padding:0}
 <section class="tm-box"><div class="tm-row"><b>Linimasa tumbuh</b><small>Geser untuk melihat fase</small></div><div class="tm-slide"><output id="t_bub"></output><input type="range" id="t_range" min="1" aria-label="Hari tanam"></div><div class="tm-row"><small>Hari 1</small><small id="t_now"></small><small id="t_end"></small></div></section>
 <div class="tm-stats" id="t_stats"></div>
 <button class="tm-btn" id="t_start" hidden style="margin:0 0 12px">Mulai menanam</button>
-
-<p class="tm-note" id="t_note" role="status"></p>
-<section class="tm-box" id="iotbox" hidden><div class="tm-row"><b>Pantau air dengan sensor IoT</b></div><p style="margin:8px 0 0">Pasang sensor IoT di tanaman ini. Setelah terhubung, kadar air tanahnya muncul di sini dan di Tanamanku.</p><button class="tm-btn" id="t_iot">Hubungkan sensor (simulasi)</button></section>
-<section class="tm-box" id="siram" hidden><div class="tm-row"><b>Penyiraman</b><small>Sensor IoT · target 60–80%</small></div><div class="tm-big" id="t_wet"></div><div class="tm-meter"><i id="t_bar"></i></div><div class="tm-row"><small>Jadwal berikutnya: besok 07.00</small></div><button class="tm-btn" id="t_water">Siram sekarang</button><p id="t_msg" role="status"></p><button class="tm-del" id="t_unplug">Lepas sensor IoT (simulasi)</button></section>
+<section class="tm-box" id="sehat" hidden><div class="tm-row"><b>Kesehatan tanaman</b><small>Data contoh</small></div><div class="tm-big" id="t_hp"></div><div class="tm-meter"><i id="t_hbar"></i></div><ul class="tm-chk" id="t_chk"></ul><button class="tm-del" id="t_del">Hapus dari Tanamanku</button></section>
+<section class="tm-box" id="siram"><div class="tm-row"><b>Penyiraman</b><small>Target 60–80%</small></div><div class="tm-big" id="t_wet"></div><div class="tm-meter"><i id="t_bar"></i></div><div class="tm-row"><small>Jadwal berikutnya: besok 07.00</small></div><button class="tm-btn" id="t_water">Siram sekarang</button><p id="t_msg" role="status"></p></section>
 <section class="tm-tip"><b>Tips fase ini</b><p id="t_tip"></p></section>
-<button class="tm-del" id="t_del" hidden>Hapus dari Tanamanku</button>
 </div></div>
-<section class="tm-guide" id="t_guide"></section></div></main>
+<section class="tm-gcard" id="t_guide"><div><h2 id="t_gh"></h2><p>Suhu, jarak tanam, pupuk, dan jadwal rawat dari data Kementan, lengkap dengan penjelasan istilahnya.</p></div><a class="tm-btn" id="t_glink" href="guidePage.html" style="text-align:center;text-decoration:none;margin:0">Buka guide</a></section></div></main>
 
   </div>
 
@@ -241,19 +238,24 @@ $('t_art').innerHTML=gambarTanaman(k,p);$('t_day').textContent=hari;$('t_stage')
 $('t_tip').textContent=tipFase(t,f);
 $('t_step').innerHTML=F.map((_,i)=>`<li class="${i<=f?'on':''}${i===f?' now':''}"><i><svg viewBox="0 0 24 24">${IK[i]}</svg></i>${nama(i)}</li>`).join('')}
 function air(){const w=T[k].w;$('t_wet').textContent=w+'%';$('t_bar').style.width=w+'%';$('t_water').disabled=w>=75}
-function pilih(x){k=x;const t=T[k],m=mine();if(m&&m.iot)t.w=m.w??t.w;hari=m?umurTanam(m.mulai,t.max):Math.round(t.max*.6);
+function pilih(x){k=x;const t=T[k],m=mine();if(m){t.s=m.s??t.s;t.w=m.w??t.w}hari=m?umurTanam(m.mulai,t.max):Math.round(t.max*.6);
 $('t_nama').textContent=t.n;$('t_sub').textContent=m?'Ditanam '+tglID(m.mulai):'Guide tanaman · '+JENIS[t.j];$('t_max').textContent='/ '+t.max;$('t_range').max=t.max;$('t_range').value=hari;$('t_now').textContent=m?'Hari ini: '+hari:'Pratinjau';$('t_end').textContent='Hari '+t.max;$('t_msg').textContent='';
-$('t_stats').innerHTML=(m?[['Hari ke',hari],['Menuju panen',Math.round(hari/t.max*100)+'%'],['Sisa waktu',t.max-hari+' hari'],['Perkiraan hasil',t.y]]:[['Waktu panen','±'+t.max+' hari'],['Perkiraan hasil',t.y],['Jenis',JENIS[t.j]],['Bahan tanam',PANDUAN[k].perb]]).map(([a,b])=>`<div>${a}<b>${b}</b></div>`).join('');
-const iot=!!(m&&m.iot);$('siram').hidden=!iot;$('iotbox').hidden=!(m&&!iot);$('t_del').hidden=!m;$('t_start').hidden=!!m;$('t_start').textContent='Mulai menanam '+t.n;
-guide();lihat();if(iot)air()}
-function guide(){const t=T[k];$('t_guide').innerHTML=`<div class="tm-gate"><div><h2>Guide ${t.n}</h2><p>Cara menanam, merawat, hama, dan panen dari buku Kementan 2022, lengkap dengan penjelasan istilah.</p></div><a class="tm-btn" href="guidePage.html?t=${k}">Buka guide</a></div>`}
+$('t_stats').innerHTML=(m?[['Kesehatan',t.s+'%'],['Menuju panen',Math.round(hari/t.max*100)+'%'],['Sisa waktu',t.max-hari+' hari'],['Perkiraan hasil',t.y]]:[['Umur panen',rp(KEMENTAN[k].umur)],['Perkiraan hasil',t.y],['Suhu ideal',rp(KEMENTAN[k].suhu)+' °C'],['Jenis',JENIS[t.j]]]).map(([a,b])=>`<div>${a}<b>${b}</b></div>`).join('');
+$('siram').hidden=!m;$('sehat').hidden=!m;$('t_start').hidden=!!m;$('t_start').textContent='Mulai menanam '+t.n;
+if(m)sehat();$('t_gh').textContent='Guide menanam '+t.n;$('t_glink').href='guidePage.html?t='+k;lihat();air()}
+function sehat(){const t=T[k],p=hari/t.max,f=faseKe(p),it=[];
+it.push(t.s>=85?['','Daun dan batang dalam kondisi baik.']:['w','Kesehatan di bawah 85%. Periksa daun dan batang, terutama bagian bawah daun.']);
+it.push(t.w<50?['w','Tanah mulai kering. Siram sekarang.']:t.w<60?['w','Kelembapan agak rendah, siram ringan.']:['','Kelembapan tanah ideal.']);
+it.push(['','Fase '+FASE[t.j][f]+': '+tipFase(t,f)]);
+const nx=jadwalTanam(k).find(e=>e.hari>=hari);if(nx)it.push(['',`Berikutnya: ${nx.n.replace(/^./,c=>c.toLowerCase())} sekitar hari ke-${nx.hari}${nx.hari===hari?' (hari ini)':' ('+(nx.hari-hari)+' hari lagi)'}. Lihat guide untuk penjelasannya.`]);
+$('t_hp').textContent=t.s+'%';$('t_hbar').style.width=t.s+'%';
+$('t_chk').innerHTML=it.map(([c,x])=>`<li class="${c}"><i>${c?'!':'✓'}</i><span>${x}</span></li>`).join('')}
 $('t_range').oninput=e=>{hari=+e.target.value;lihat()};
-$('t_start').onclick=()=>{const a=ambilTanam();a.push({k,mulai:tglIni()});simpanTanam(a);pilih(k);scrollTo({top:0,behavior:'smooth'});$('t_note').textContent='Selamat menanam! Tanaman ini sudah tercatat di Tanamanku.'};
+$('t_start').onclick=()=>{const a=ambilTanam();a.push({k,mulai:tglIni(),s:100,w:70});simpanTanam(a);pilih(k);scrollTo({top:0,behavior:'smooth'});$('t_msg').textContent='Selamat menanam! Data kesehatan akan muncul di sini.'};
 $('t_del').onclick=()=>{if(confirm('Hapus '+T[k].n+' dari Tanamanku?')){simpanTanam(ambilTanam().filter(r=>r.k!==k));location.href='tanamankuPage.html'}};
-$('t_water').onclick=()=>{T[k].w=Math.min(80,T[k].w+20);const a=ambilTanam(),i=a.findIndex(r=>r.k===k);if(i>=0){a[i].w=T[k].w;simpanTanam(a)}air();$('t_msg').textContent='Penyiraman dicatat (simulasi).'};
-$('t_iot').onclick=()=>{const a=ambilTanam(),i=a.findIndex(r=>r.k===k);if(i>=0){a[i].iot=true;a[i].w=70;simpanTanam(a);pilih(k);$('t_note').textContent='Sensor IoT terhubung. Kadar air tanah sekarang tampil.'}};
-$('t_unplug').onclick=()=>{const a=ambilTanam(),i=a.findIndex(r=>r.k===k);if(i>=0){delete a[i].iot;delete a[i].w;simpanTanam(a);pilih(k);$('t_note').textContent='Sensor IoT dilepas.'}};
+$('t_water').onclick=()=>{T[k].w=Math.min(80,T[k].w+20);const a=ambilTanam(),i=a.findIndex(r=>r.k===k);if(i>=0){a[i].w=T[k].w;simpanTanam(a)}air();sehat();$('t_msg').textContent='Penyiraman dicatat (simulasi).'};
 pilih(k);if(location.hash==='#siram')$('siram').scrollIntoView();
 </script>
+<script src="jejak.js"></script>
 </body>
 </html>

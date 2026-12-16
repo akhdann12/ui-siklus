@@ -105,7 +105,7 @@
     .fld p{font-size:.82rem;color:var(--muted)}
 
     /* tab bawah (mobile) */
-    .tabs{position:fixed;left:0;right:0;bottom:0;z-index:30;display:grid;grid-template-columns:repeat(5,1fr);padding:8px 8px calc(env(safe-area-inset-bottom,0px) + 8px);background:rgba(255,255,255,.95);backdrop-filter:blur(14px);border-top:1px solid var(--bd);border-radius:24px 24px 0 0;box-shadow:0 -10px 30px rgba(14,59,46,.08)}
+    .tabs{position:fixed;left:0;right:0;bottom:0;z-index:30;display:grid;grid-template-columns:repeat(4,1fr);padding:8px 8px calc(env(safe-area-inset-bottom,0px) + 8px);background:rgba(255,255,255,.95);backdrop-filter:blur(14px);border-top:1px solid var(--bd);border-radius:24px 24px 0 0;box-shadow:0 -10px 30px rgba(14,59,46,.08)}
     .tabs a{display:flex;flex-direction:column;align-items:center;gap:3px;padding:6px 0;color:#7A9A8B;font:600 .7rem var(--fd);text-decoration:none;transition:color .25s}
     .tabs a[aria-current]{color:var(--g)}
     .tabs a[aria-current] .i{stroke-width:2.4;transform:translateY(-2px)}
@@ -175,7 +175,7 @@
 .tl-hero{margin:16px 0;border-radius:28px;padding:20px;color:#fff;background:linear-gradient(135deg,#0E3B2E,#2E7D5B);position:relative;overflow:hidden;display:grid;grid-template-columns:auto 1fr;gap:16px;align-items:center}.tl-hero::after{content:"";position:absolute;right:-50px;top:-60px;width:200px;height:200px;border-radius:50%;background:#ffffff12}
 .tl-hero small{color:#CDEFE0}.tl-hero b{font-size:1.25rem}.tl-ring{width:84px;height:84px}.tl-hero .tl-next{grid-column:1/-1;background:#ffffff1f;border-radius:18px;padding:12px 14px;display:flex;justify-content:space-between;gap:10px;font-size:.84rem;position:relative;z-index:1}
 .tl-warn{grid-column:1/-1;background:#FBF3DC;color:#6B5320;border-radius:18px;padding:12px 14px;font-size:.82rem;font-weight:600;position:relative;z-index:1}
-.tl-chips{display:flex;gap:8px;overflow-x:auto;scrollbar-width:none;margin-bottom:14px}.tl-chips button{flex:none;border:1.5px solid #CFE6DB;background:#fff;border-radius:99px;padding:9px 16px;font-family:inherit;font-weight:600;font-size:.84rem;color:var(--d);cursor:pointer}.tl-chips [aria-pressed=true]{background:var(--d);border-color:var(--d);color:#fff}
+.tl-chips{display:flex;gap:8px;overflow-x:auto;scrollbar-width:none;margin-bottom:14px}.tl .tl-chips button{flex:none;border:1.5px solid #CFE6DB;background:#fff;border-radius:99px;padding:9px 16px;font-family:inherit;font-weight:600;font-size:.84rem;color:var(--d);cursor:pointer}.tl .tl-chips [aria-pressed=true]{background:var(--d);border-color:var(--d);color:#fff}
 .tl-grid{display:grid;gap:12px;grid-template-columns:minmax(0,1fr)}@media(min-width:900px){.tl-grid{grid-template-columns:1fr 1fr}}
 .tl-card{display:grid;grid-template-columns:88px minmax(0,1fr);gap:14px;align-items:center;padding:12px;background:#fff;border-radius:26px;overflow:hidden;box-shadow:0 6px 24px #0e3b2e0f;text-decoration:none;color:var(--d);transition:transform .2s,box-shadow .2s}.tl-card:hover{transform:translateY(-4px);box-shadow:0 12px 30px #0e3b2e1c}
 .tl-art{position:relative;width:88px;height:88px;border-radius:20px;overflow:hidden}.tl-art svg{position:absolute;inset:0;width:100%;height:100%}.tl-st,.tl-hp{position:absolute;top:12px;border-radius:99px;padding:5px 11px;font-size:.72rem;font-weight:700;background:#fff}.tl-st{left:12px;color:var(--g)}.tl-hp{right:12px}.tl-hp.low{background:#FBF3DC;color:#8A6D2F}
@@ -190,14 +190,13 @@
 .tl-alt{display:block;margin-top:14px;font-size:.85rem;font-weight:600;color:var(--g);text-decoration:none}
 .tl-add{width:100%;margin-top:14px;border:2px dashed #9FD3B8;background:#ffffffaa;color:var(--g);border-radius:22px;padding:14px;font:700 .95rem var(--fd)}
 .tl-sec{margin:30px 0 12px}.tl-sec h2{font:800 1.2rem var(--fd);color:var(--d)}.tl-sec p{font-size:.84rem;color:var(--muted);margin-top:2px}
-#pick .tl-q{margin-top:2px}#pick .tl-chips{padding:2px}.tl-q{width:100%;border:1.5px solid #CFE6DB;border-radius:99px;padding:11px 18px;font:inherit;font-size:.9rem;background:#fff;color:var(--ink);margin-bottom:12px}
+.tl-q{width:100%;border:1.5px solid #CFE6DB;border-radius:99px;padding:11px 18px;font:inherit;font-size:.9rem;background:#fff;color:var(--ink);margin-bottom:12px}
 .gd-grid{display:grid;gap:12px;grid-template-columns:repeat(2,minmax(0,1fr))}@media(min-width:620px){.gd-grid{grid-template-columns:repeat(3,minmax(0,1fr))}}@media(min-width:900px){.gd-grid{grid-template-columns:repeat(4,minmax(0,1fr))}}
 .gd{position:relative;display:block;text-align:left;border:0;background:#fff;border-radius:24px;padding:10px;box-shadow:0 6px 20px #0e3b2e0f;text-decoration:none;color:var(--d);transition:transform .2s,box-shadow .2s}.gd:hover{transform:translateY(-4px);box-shadow:0 12px 28px #0e3b2e1c}
 .gd-art{position:relative;aspect-ratio:1;border-radius:18px;overflow:hidden;margin-bottom:8px}.gd-art svg{position:absolute;inset:0;width:100%;height:100%}
 .gd b{display:block;font:700 .95rem var(--fd);padding:0 4px}.gd small{display:block;font-size:.72rem;color:var(--muted);padding:0 4px 2px}
 .gd-tag{position:absolute;top:18px;left:18px;background:#fff;color:var(--g);border-radius:99px;padding:3px 10px;font-size:.68rem;font-weight:700}
 .gd:disabled{opacity:.55;cursor:default;transform:none}
-.gate{display:grid;gap:14px;margin:30px 0 0;padding:20px;border-radius:28px;background:linear-gradient(135deg,#0E3B2E,#2E7D5B);color:#fff;box-shadow:0 14px 34px rgba(14,59,46,.18)}@media(min-width:700px){.gate{grid-template-columns:auto 1fr auto;align-items:center}}.gate-ic{width:52px;height:52px;border-radius:18px;background:#ffffff1f;display:grid;place-items:center}.gate-ic .i{width:26px;height:26px}.gate h2{font:800 1.2rem var(--fd);color:#fff;margin-bottom:4px}.gate p{font-size:.86rem;color:#D6F7E8;max-width:460px}.gate .tl-cta{background:#fff;color:var(--d);box-shadow:none;justify-content:center;text-decoration:none}
 .tl-none{grid-column:1/-1;text-align:center;color:var(--muted);padding:18px;font-size:.88rem}
 .tl-reset[hidden]{display:none}.tl-reset{display:block;margin:34px auto 0;border:0;background:none;color:var(--muted);font-size:.76rem;text-decoration:underline}
 #pick{border:0;border-radius:28px;padding:0;width:min(640px,94vw);max-height:90vh;color:var(--d);background:var(--bg);box-shadow:0 30px 80px rgba(7,29,22,.35)}#pick::backdrop{background:rgba(7,29,22,.5)}
@@ -207,12 +206,7 @@
 .pk-act{display:flex;flex-direction:column;gap:8px}.pk-act .tl-cta{justify-content:center;width:100%}.pk-act a,.pk-act button.sec{display:block;border:0;background:none;text-align:center;font:600 .88rem var(--fb);color:var(--g);text-decoration:none;padding:8px}
 .pk-list{max-height:62vh;overflow-y:auto;padding:2px}
 .tl-toast{position:fixed;left:50%;bottom:calc(env(safe-area-inset-bottom,0px) + 24px);transform:translateX(-50%);background:var(--d);color:#fff;padding:12px 20px;border-radius:99px;font-size:.88rem;font-weight:600;z-index:20}
-</style><style>
-/* tanpa navbar: konten penuh & rata tengah, sama seperti halaman detail lain */
-.app{display:block}
-main{padding:0}
-.cw,.kc,.tl,.tm{max-width:1080px;margin:auto;padding:calc(env(safe-area-inset-top,0px) + 18px) 16px calc(env(safe-area-inset-bottom,0px) + 40px)}
-@media(min-width:700px){.cw,.kc,.tl,.tm{padding-inline:28px}}
+.tl-gcard{display:grid;grid-template-columns:auto minmax(0,1fr);gap:14px;align-items:center;background:#fff;border-radius:28px;padding:18px;margin-top:22px;box-shadow:0 6px 24px #0e3b2e0f}.tl-gic{width:52px;height:52px;border-radius:18px;background:var(--soft);color:var(--g);display:grid;place-items:center}.tl-gic svg{width:28px;height:28px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}.tl-gcard h2{font:800 1.1rem var(--fd);color:var(--d)}.tl-gcard p{font-size:.8rem;color:var(--muted);margin-top:2px}.tl-gcard .tl-cta{grid-column:1/-1;justify-content:center;text-decoration:none}
 </style>
 </head>
 <body>
@@ -237,14 +231,30 @@ main{padding:0}
   </svg>
 
   <div class="app">
+    <aside class="side">
+      <a class="logo" href="landingPage.html" style="text-decoration:none"><svg viewBox="0 0 386 300"><use href="#logo"/></svg>Siklus</a>
+      <nav class="nav" aria-label="Menu utama">
+        <a href="dashboardPage.html"><svg class="i"><use href="#home"/></svg>Beranda</a>
+        <a href="tanamankuPage.html" aria-current="page"><svg class="i"><use href="#sprout"/></svg>Tanaman Saya</a>
+        <a href="keuanganPage.html"><svg class="i"><use href="#chartI"/></svg>Keuangan</a>
+        <a href="profilPage.html"><svg class="i"><use href="#user"/></svg>Profil</a>
+      </nav>
+    </aside>
 
     <main style="display:block"><div class="tl">
-<header><a href="dashboardPage.html" aria-label="Kembali">←</a><div><h1>Tanamanku</h1><p id="tl_sub"></p></div></header>
+<header><div><h1>Tanamanku</h1><p id="tl_sub"></p></div></header>
 <div id="tl_mine"></div>
-<section class="gate" id="guide"><div class="gate-ic"><svg viewBox="0 0 24 24" class="i" aria-hidden="true"><path d="M4 5a2 2 0 0 1 2-2h12v16H6a2 2 0 0 0-2 2zM4 19V5M9 8h6M9 12h4"/></svg></div><div class="gate-tx"><h2>Guide tanaman</h2><p>Cara menanam, merawat, hama, dan panen untuk 22 tanaman dari buku panduan Kementan. Istilah sulit dijelaskan. Baca tanpa harus menanamnya dulu.</p></div><a class="tl-cta" href="guidePage.html">Buka guide</a></section>
+<section class="tl-gcard" id="guide"><div class="tl-gic"><svg viewBox="0 0 24 24"><path d="M4 5a2 2 0 0 1 2-2h13v16H6a2 2 0 0 0-2 2zM4 19V5M9 7h6M9 11h6"/></svg></div><div><h2>Guide menanam</h2><p>Suhu, jarak tanam, pupuk, dan jadwal rawat 22 tanaman dari data Kementan, lengkap dengan penjelasan istilahnya.</p></div><a class="tl-cta" href="guidePage.html">Buka guide</a></section>
 <button class="tl-reset" id="tl_reset" hidden>Hapus semua tanaman (simulasi akun baru)</button>
 </div></main>
 <dialog id="pick" aria-label="Mulai menanam"><div class="pk"><div class="pk-h"><b id="pk_t">Pilih tanaman</b><button id="pk_x" aria-label="Tutup">✕</button></div><div id="pk_body"></div></div></dialog>
+    <nav class="tabs" aria-label="Menu utama">
+        <a href="dashboardPage.html"><svg class="i"><use href="#home"/></svg>Beranda</a>
+        <a href="tanamankuPage.html" aria-current="page"><svg class="i"><use href="#sprout"/></svg>Tanaman Saya</a>
+        <a href="keuanganPage.html"><svg class="i"><use href="#chartI"/></svg>Keuangan</a>
+        <a href="profilPage.html"><svg class="i"><use href="#user"/></svg>Profil</a>
+      </nav>
+
 
   </div>
 
@@ -253,35 +263,34 @@ main{padding:0}
   <script>
 const $=i=>document.getElementById(i),pc=t=>Math.round(t.u/t.max*100),sisa=t=>t.max-t.u;
 const fase=t=>FASE[t.j][faseKe(t.u/t.max)];
-const perlu=t=>t.iot&&t.w<50;
+const perlu=t=>t.s<85||t.w<50;
 const art=(k,p)=>`<svg viewBox="35 30 230 260" preserveAspectRatio="xMidYMax meet">${gambarTanaman(k,p)}</svg>`;
 const rec=()=>ambilTanam();
-const milikku=()=>rec().map(r=>[r.k,{...T[r.k],u:umurTanam(r.mulai,T[r.k].max),iot:!!r.iot,w:r.iot?(r.w??T[r.k].w):null}]);
+const milikku=()=>rec().map(r=>[r.k,{...T[r.k],u:umurTanam(r.mulai,T[r.k].max),s:r.s??T[r.k].s,w:r.w??T[r.k].w}]);
 let f='semua',gf='semua';
 function tampil(){const E=milikku(),n=E.length;
 $('tl_sub').textContent=n?'Pantau semua tanamanmu · data contoh':'Mulai kebunmu dari sini';
 $('tl_reset').hidden=!n;
-if(!n){$('tl_mine').innerHTML=`<section class="tl-empty"><div class="tl-eart">${art('tomat',.3)}</div><h2>Kebunmu masih kosong</h2><p>Pilih satu dari 22 tanaman, lalu Siklus akan memandu kamu dari bibit sampai panen.</p><button class="tl-cta" data-buka>Mulai menanam</button><a class="tl-alt" href="guidePage.html">Atau buka guide tanaman dulu</a></section>`;return}
-const avg=Math.round(E.reduce((a,[,t])=>a+pc(t),0)/n),[nk,nt]=E.slice().sort((a,b)=>sisa(a[1])-sisa(b[1]))[0],ps=E.filter(([,t])=>perlu(t)),adaIoT=E.some(([,t])=>t.iot);if(f==='perlu'&&!adaIoT)f='semua';
+if(!n){$('tl_mine').innerHTML=`<section class="tl-empty"><div class="tl-eart">${art('tomat',.3)}</div><h2>Kebunmu masih kosong</h2><p>Pilih satu dari 22 tanaman, lalu Siklus akan memandu kamu dari bibit sampai panen.</p><button class="tl-cta" data-buka>Mulai menanam</button><a class="tl-alt" href="guidePage.html">Atau buka guide tanaman dulu →</a></section>`;return}
+const avg=Math.round(E.reduce((a,[,t])=>a+pc(t),0)/n),[nk,nt]=E.slice().sort((a,b)=>sisa(a[1])-sisa(b[1]))[0],ps=E.filter(([,t])=>perlu(t));
 let L=E.slice();if(f==='segera')L.sort((a,b)=>sisa(a[1])-sisa(b[1]));if(f==='perlu')L=ps;
 $('tl_mine').innerHTML=`<section class="tl-hero"><svg class="tl-ring" viewBox="0 0 44 44"><circle cx="22" cy="22" r="18" fill="none" stroke="#ffffff30" stroke-width="5"/><circle cx="22" cy="22" r="18" fill="none" stroke="#fff" stroke-width="5" stroke-linecap="round" pathLength="100" stroke-dasharray="${avg} 100" transform="rotate(-90 22 22)"/><text x="22" y="26" text-anchor="middle" font-size="11" font-weight="700" fill="#fff">${avg}%</text></svg><div><small>Tanaman aktif</small><div><b>${n} tanaman</b></div><small>rata-rata menuju panen</small></div>
-<div class="tl-next"><span>Panen terdekat</span><b>${nt.n} · ${sisa(nt)} hari lagi</b></div>${ps.length?`<div class="tl-warn">Perlu dicek: ${ps.map(([,t])=>`${t.n} (air ${t.w}%)`).join(', ')}</div>`:''}</section>
-<div class="tl-chips" id="tl_f">${[['semua','Semua'],['segera','Segera panen'],...(adaIoT?[['perlu','Perlu air']]:[])].map(([k,l])=>`<button data-f="${k}" aria-pressed="${k===f}">${l}</button>`).join('')}</div>
-<div class="tl-grid">${L.length?L.map(([k,t])=>`<a class="tl-card" href="detailTanamanPage.html?t=${k}${location.hash}"><div class="tl-art" style="background:${t.bg}">${art(k,t.u/t.max)}</div><div class="tl-body"><div class="tl-row"><h3>${t.n}</h3><b>${pc(t)}%</b></div><div class="tl-sub">${fase(t)} · hari ${t.u} dari ${t.max}</div><div class="tl-bar"><i style="width:${pc(t)}%"></i></div><div class="tl-foot"><span>${sisa(t)} hari lagi</span>${t.iot?`<span class="${t.w<50?'low':''}">Air ${t.w}%</span>`:''}</div></div></a>`).join(''):'<p class="tl-none">Tidak ada tanaman yang perlu air saat ini.</p>'}</div>
-<button class="tl-add" data-buka>＋ Tambah tanaman</button>`;
-}
-// ---- pilihan tanaman (bisa dibaca tanpa menanam) ----
+<div class="tl-next"><span>Panen terdekat</span><b>${nt.n} · ${sisa(nt)} hari lagi</b></div>${ps.length?`<div class="tl-warn">Perlu dicek: ${ps.map(([,t])=>`${t.n} (${t.s<85?'kesehatan '+t.s+'%':'air '+t.w+'%'})`).join(', ')}</div>`:''}</section>
+<div class="tl-chips" id="tl_f">${[['semua','Semua'],['segera','Segera panen'],['perlu','Perlu perhatian']].map(([k,l])=>`<button data-f="${k}" aria-pressed="${k===f}">${l}</button>`).join('')}</div>
+<div class="tl-grid">${L.length?L.map(([k,t])=>`<a class="tl-card" href="detailTanamanPage.html?t=${k}${location.hash}"><div class="tl-art" style="background:${t.bg}">${art(k,t.u/t.max)}</div><div class="tl-body"><div class="tl-row"><h3>${t.n}</h3><b>${pc(t)}%</b></div><div class="tl-sub">${fase(t)} · hari ${t.u} dari ${t.max}</div><div class="tl-bar"><i style="width:${pc(t)}%"></i></div><div class="tl-foot"><span>${sisa(t)} hari lagi</span><span class="${t.s<85?'low':''}">Sehat ${t.s}%</span><span class="${t.w<50?'low':''}">Air ${t.w}%</span></div></div></a>`).join(''):'<p class="tl-none">Semua tanaman dalam kondisi baik.</p>'}</div>
+<button class="tl-add" data-buka>＋ Tambah tanaman</button>`}
+// ---- pustaka guide (bisa dibaca tanpa menanam) ----
 const cocok=(t,q)=>(gf==='semua'||t.j===gf)&&t.n.toLowerCase().includes(q);
-function kartu(k,mode,ditanam){const t=T[k];return `<button class="gd" data-pilih="${k}"${ditanam?' disabled':''}><div class="gd-art" style="background:${t.bg}">${art(k,.62)}</div>${ditanam?'<span class="gd-tag">Ditanam</span>':''}<b>${t.n}</b><small>${JENIS[t.j]} · panen ±${t.max} hari</small></button>`}
+function kartu(k,mode,ditanam){const t=T[k];return `<button class="gd" data-pilih="${k}"${ditanam?' disabled':''}><div class="gd-art" style="background:${t.bg}">${art(k,.62)}</div>${ditanam?'<span class="gd-tag">Ditanam</span>':''}<b>${t.n}</b><small>Panen ${rp(KEMENTAN[k].umur)}</small></button>`}
 function filterHtml(id){return [['semua','Semua'],...Object.entries(JENIS).map(([k,v])=>[k,(w=>w[0].toUpperCase()+w.slice(1))(v.replace('Sayuran ',''))])].map(([k,l])=>`<button data-g="${k}" aria-pressed="${k===gf}">${l}</button>`).join('')}
 // ---- dialog Mulai menanam ----
 const dlg=$('pick');
 function langkah1(){$('pk_t').textContent='Pilih tanaman';const q=($('pk_q')||{}).value||'',sudah=rec().map(r=>r.k),L=Object.keys(T).filter(k=>cocok(T[k],q.toLowerCase()));
 $('pk_body').innerHTML=`<input class="tl-q" type="search" id="pk_q" placeholder="Cari dari 22 tanaman…" value="${q}" aria-label="Cari tanaman"><div class="tl-chips" id="pk_f">${filterHtml()}</div><div class="pk-list"><div class="gd-grid">${L.length?L.map(k=>kartu(k,'pilih',sudah.includes(k))).join(''):'<p class="tl-none">Tanaman tidak ditemukan.</p>'}</div></div>`;const i=$('pk_q');i.oninput=()=>{const p=i.selectionStart;langkah1();$('pk_q').focus();$('pk_q').setSelectionRange(p,p)}}
-function langkah2(k){const t=T[k],g=PANDUAN[k];$('pk_t').textContent='Mulai menanam';
-$('pk_body').innerHTML=`<div class="pk-prev"><div class="gd-art" style="background:${t.bg}">${art(k,.62)}</div><h2>${t.n}</h2><p>${JENIS[t.j]} · ditanam dari ${g.perb.toLowerCase()}</p><div class="pk-facts"><div>Panen sekitar<b>${t.max} hari</b></div><div>Perkiraan hasil<b>${t.y}</b></div><div>Jarak tanam<b>${g.jarak?rng(g.jarak)+' cm':'Lihat guide'}</b></div><div>Suhu nyaman<b>${rng(g.suhu)} °C</b></div></div><div class="pk-act"><button class="tl-cta" data-tanam="${k}">Tanam ${t.n} sekarang</button><a href="guidePage.html?t=${k}">Baca guide lengkap dulu</a><button class="sec" data-balik>← Pilih tanaman lain</button></div></div>`}
+function langkah2(k){const t=T[k],K=KEMENTAN[k];$('pk_t').textContent='Mulai menanam';
+$('pk_body').innerHTML=`<div class="pk-prev"><div class="gd-art" style="background:${t.bg}">${art(k,.62)}</div><h2>${t.n}</h2><p>${JENIS[t.j]} · data Kementan 2022</p><div class="pk-facts"><div>Umur panen<b>${rp(K.umur)}</b></div><div>Perkiraan hasil<b>${t.y}</b></div><div>Suhu ideal<b>${rp(K.suhu)} °C</b></div><div>Perbanyakan<b>${rp(K.banyak)}</b></div></div><div class="pk-act"><button class="tl-cta" data-tanam="${k}">Tanam ${t.n} sekarang</button><a href="guidePage.html?t=${k}">Buka guide ${t.n}</a><button class="sec" data-balik>← Pilih tanaman lain</button></div></div>`}
 function buka(){gf='semua';langkah1();dlg.showModal()}
-function tanam(k){const a=rec();if(!a.some(r=>r.k===k)){a.push({k,mulai:tglIni()});simpanTanam(a)}location.href='detailTanamanPage.html?t='+k}
+function tanam(k){const a=rec();if(!a.some(r=>r.k===k)){a.push({k,mulai:tglIni(),s:100,w:70});simpanTanam(a)}location.href='detailTanamanPage.html?t='+k}
 document.addEventListener('click',e=>{const x=e.target.closest('[data-buka],[data-pilih],[data-tanam],[data-balik],[data-g],[data-f]');if(!x)return;const d=x.dataset;
 if('buka' in d)buka();else if(d.pilih)langkah2(d.pilih);else if(d.tanam)tanam(d.tanam);else if('balik' in d)langkah1();
 else if(d.g){gf=d.g;langkah1()}else if(d.f){f=d.f;tampil()}});
@@ -289,5 +298,6 @@ $('pk_x').onclick=()=>dlg.close();dlg.addEventListener('click',e=>{if(e.target==
 $('tl_reset').onclick=()=>{if(confirm('Hapus semua tanaman dan mulai dari awal?')){simpanTanam([]);tampil()}};
 tampil();
 </script>
+<script src="jejak.js"></script>
 </body>
 </html>
