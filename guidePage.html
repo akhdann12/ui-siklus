@@ -264,13 +264,13 @@ const KT=new URLSearchParams(location.search).get('t');
 let skala=(()=>{try{return localStorage.getItem('siklus-skala')||'m2'}catch(e){return'm2'}})(),gf='semua';
 const cekTag=(K,f)=>K.cek.includes(f)?`<br><span class="g-cek">Sedang diverifikasi</span> ${ist('cek','apa ini?')}`:'';
 
-/* ===== indeks: 22 tanaman ===== */
+/* ===== indeks tanaman ===== */
 function indeks(){const q=($('g_q')||{}).value||'';const sudah=ambilTanam().map(r=>r.k);
 const L=Object.keys(T).filter(k=>(gf==='semua'||T[k].j===gf)&&T[k].n.toLowerCase().includes(q.trim().toLowerCase()));
-$('gp').innerHTML=`<header><a href="tanamankuPage.html" aria-label="Kembali">←</a><div><h1>Guide tanaman</h1><p>Panduan dari data Kementan 2022</p></div></header>
-<section class="g-intro">${sv('buku').replace('<svg','<svg')}<div><b>22 tanaman, satu buku saku</b><p>Angka asli Kementan dihitung per hektare. Di sini sudah dibantu dihitung per 1 m² dan istilah sulit dijelaskan, supaya mudah dipakai di kebun rumah.</p></div></section>
+$('gp').innerHTML=`<header><a href="tanamankuPage.html" aria-label="Kembali">←</a><div><h1>Guide tanaman</h1><p>Panduan menanam di pot</p></div></header>
+<section class="g-intro">${sv('buku').replace('<svg','<svg')}<div><b>${Object.keys(T).length} tanaman, satu buku saku</b><p>Takaran sudah dibantu dihitung per 1 m² dan istilah sulit dijelaskan, supaya mudah dipakai di kebun rumah.</p></div></section>
 <input class="tl-q" type="search" id="g_q" placeholder="Cari tanaman…" value="${q}" aria-label="Cari tanaman">
-<div class="tl-chips">${[['semua','Semua'],...Object.entries(JENIS).map(([k,v])=>[k,v.replace('Sayuran ','').replace(/^./,c=>c.toUpperCase())])].map(([k,l])=>`<button data-g="${k}" aria-pressed="${k===gf}">${l}</button>`).join('')}</div>
+<div class="tl-chips">${[['semua','Semua'],...Object.entries(JENIS).filter(([j])=>Object.values(T).some(t=>t.j===j)).map(([k,v])=>[k,v.replace('Sayuran ','').replace(/^./,c=>c.toUpperCase())])].map(([k,l])=>`<button data-g="${k}" aria-pressed="${k===gf}">${l}</button>`).join('')}</div>
 <div class="gd-grid">${L.length?L.map(k=>`<a class="gd" href="guidePage.html?t=${k}"><div class="gd-art" style="background:${T[k].bg}">${art(k,.62)}</div>${sudah.includes(k)?'<span class="gd-tag">Ditanam</span>':''}<b>${T[k].n}</b><small>Panen ${rp(KEMENTAN[k].umur)} · ${rp(KEMENTAN[k].suhu)} °C</small></a>`).join(''):'<p class="tl-none">Tanaman tidak ditemukan.</p>'}</div>
 <section class="g-sec g-kamus"><div class="g-h"><i>${sv('kamus')}</i><div><h2>Kamus istilah</h2><p>Kata-kata yang mungkin terdengar asing</p></div></div>${Object.values(GL).map(([a,b])=>`<details><summary>${a}</summary><p>${b}</p></details>`).join('')}</section>
 <p class="g-src">Sumber data: Kementan 2022 (Database Berkebun Pemula).</p>`;
@@ -278,7 +278,7 @@ const i=$('g_q');i.oninput=()=>{const p=i.selectionStart;indeks();const j=$('g_q
 
 /* ===== detail satu tanaman ===== */
 const gauge=(min,max,lo,hi,tk,cls='')=>{const p=v=>Math.max(0,Math.min(100,(v-min)/(max-min)*100));return`<div class="g-gauge"><div class="g-track ${cls}"><i style="left:${p(lo)}%;width:${Math.max(p(hi)-p(lo),3)}%"></i></div><div class="g-ticks">${tk.map(t=>`<span style="left:${p(t)}%">${t}</span>`).join('')}</div></div>`};
-function nilai(k,f,judul,gl,untuk){const u=ukur(k,f);if(!u)return'';const utama=skala==='m2'&&u.m2?u.m2:u.ha,per=skala==='m2'&&u.m2?'per m²':(f==='benih'?'':'per hektare'),alt=u.cek?'':skala==='m2'?(u.m2?`Angka asli Kementan: ${u.ha} per hektare`:'Tidak bisa dihitung per m², jadi ditampilkan seperti di data asli'):(u.m2?`Setara ±${u.m2} per m²`:'');
+function nilai(k,f,judul,gl,untuk){const u=ukur(k,f);if(!u)return'';const utama=skala==='m2'&&u.m2?u.m2:u.ha,per=skala==='m2'&&u.m2?'per m²':(f==='benih'?'':'per hektare'),alt=u.cek?'':skala==='m2'?(u.m2?`Angka asli: ${u.ha} per hektare`:'Tidak bisa dihitung per m², jadi ditampilkan seperti di data asli'):(u.m2?`Setara ±${u.m2} per m²`:'');
 return`<div class="g-card g-val"><span class="g-lbl">${gl?ist(gl,judul):judul}</span><b>${utama}</b><small>${per}</small>${cekTag(KEMENTAN[k],f)}${alt?`<div class="g-alt">${alt}</div>`:''}</div>`}
 function diagram(K){const m=s=>{const r=rg(s);return r?(r[0]+r[1])/2:30};const p=K.jarak.split(/\s*x\s*/i),a=m(p[0]),b=p[1]?m(p[1]):a;
 const C=4,R=3,W=300,H=170,sc=Math.min(200/((C-1)*a),95/((R-1)*b)),x0=(W-(C-1)*a*sc)/2,y0=48;
@@ -294,13 +294,13 @@ pn.forEach((e,i)=>{if(i===0||i===pn.length-1){e.s='up1';return}const p=pos(e);e.
 const pins=pn.map(e=>{const p=pos(e),lv=e.s.endsWith('2')?2:1,o=lv===2?44:8;return`<div class="g-pin ${e.s.startsWith('up')?'up':'dn'} ${e.c} ${p<14?'kr':''} ${p>86?'kn':''}" style="left:${p}%;--o:${o}px"><u style="height:${o+10}px"></u><div class="g-pl"><b>${e.n}</b>${e.tx}</div></div>`}).join('');
 return`<div class="g-card"><div class="g-tl" style="margin-top:${occ.up2.length?92:58}px;margin-bottom:${occ.dn2.length?96:66}px"><div class="g-tr">${w.map((x,i)=>`<span style="width:${x}%">${F[i]}</span>`).join('')}</div>${pins}</div>
 ${ul?`<div class="g-note">Pembumbunan berulang: ${ul}. ${ist('bumbun','Apa itu pembumbunan?')}</div>`:''}
-${!ev.length&&!ul?`<div class="g-note">Data Kementan untuk tanaman ini tidak mencantumkan jadwal penyiangan atau pembumbunan. Yang tampak hanya waktu tanam dan perkiraan panen.</div>`:`<div class="g-note">${ist('hst','HST')} adalah hari setelah tanam. ${ist('siang','Penyiangan')} berarti mencabut rumput liar. Letak titik di garis waktu memakai nilai tengah dari rentang data.</div>`}</div>`}
+${!ev.length&&!ul?`<div class="g-note">Data untuk tanaman ini belum mencantumkan jadwal penyiangan atau pembumbunan. Yang tampak hanya waktu tanam dan perkiraan panen.</div>`:`<div class="g-note">${ist('hst','HST')} adalah hari setelah tanam. ${ist('siang','Penyiangan')} berarti mencabut rumput liar. Letak titik di garis waktu memakai nilai tengah dari rentang data.</div>`}</div>`}
 function detail(k){const t=T[k],K=KEMENTAN[k],sudah=ambilTanam().some(r=>r.k===k),su=rg(K.suhu),ph=rg(K.ph);
 const tb=K.tinggi,tr=rg(tb),pen=/bawah/.test(tb)?[0,tr[0]]:tr?tr:[0,2000];
 const pk=['pk','urea','tsp','kcl','za'].filter(f=>K[f]),mx=Math.max(...['urea','tsp','kcl','za'].filter(f=>K[f]&&polos(K[f])&&!K.cek.includes(f)).map(f=>rg(K[f])[1]),1);
 const bn=/rimpang/i.test(K.banyak)?'Jumlah bibit rimpang':'Jumlah benih / bibit';
 document.title='Siklus · Guide '+t.n;
-$('gp').innerHTML=`<header><a href="guidePage.html" aria-label="Kembali ke daftar guide">←</a><div><h1>Guide ${t.n}</h1><p>${JENIS[t.j]} · data Kementan 2022</p></div></header>
+$('gp').innerHTML=`<header><a href="guidePage.html" aria-label="Kembali ke daftar guide">←</a><div><h1>Guide ${t.n}</h1><p>${JENIS[t.j]}</p></div></header>
 <section class="g-hero"><div class="gd-art" style="background:${t.bg}">${art(k,.7)}</div><div><h2>${t.n}</h2><div class="g-pills"><span>${K.kel}</span><span>Panen ${rp(K.umur)}</span><span>${rp(K.banyak)}</span></div></div></section>
 <div class="g-sum"><div>Suhu ideal<b>${rp(K.suhu)} °C</b></div><div>pH tanah<b>${rp(K.ph)}</b></div><div>Ketinggian<b>${rp(tb)}</b></div><div>Hasil panen<b>${rp(K.hasil)}</b></div></div>
 <div class="g-seg" role="group" aria-label="Skala angka"><button data-sk="m2" aria-pressed="${skala==='m2'}">Per m² (kebun rumah)</button><button data-sk="ha" aria-pressed="${skala==='ha'}">Per hektare (data asli)</button></div> ${ist('hektare','Kenapa ada dua?')}
@@ -314,8 +314,8 @@ ${sec('','mulai','Mulai menanam','Dari benih atau bibit sampai jarak tanam',`<di
 ${nilai(k,'benih',bn,'benih')}
 <div class="g-card g-jarak"><span class="g-lbl">${ist('jarak','Jarak tanam')}: <b>${rp(K.jarak)} cm</b></span>${diagram(K)}${cekTag(K,'jarak')}</div>
 ${nilai(k,'pop','Jumlah tanaman','pop')}</div>`,60)}
-${sec('','pupuk','Pupuk','Takaran dasar dari Kementan',`<div class="g-pp">${pk.map(f=>{const u=ukur(k,f),nm={pk:'Pupuk kandang',urea:'Urea',tsp:'TSP',kcl:'KCl',za:'ZA'}[f],ut=skala==='m2'&&u.m2?u.m2:u.ha,al=u.cek?'':skala==='m2'?(u.m2?`${u.ha} per hektare`:'per hektare'):(u.m2?`±${u.m2} per m²`:''),bar=f!=='pk'&&!u.cek&&polos(K[f])?rg(K[f])[1]/mx*100:0;
-return`<div class="g-card"><em>${{pk:'Organik',urea:'N',tsp:'P',kcl:'K',za:'N + S'}[f]}</em><span class="g-nm">${ist(f,nm)}</span><div class="g-val"><b style="font-size:1.25rem">${ut}</b><small>${skala==='m2'&&u.m2?'per m²':'per hektare'}</small></div>${bar?`<div class="g-bar"><i style="width:${bar}%"></i></div>`:''}${cekTag(K,f)}<p>${FUNGSI[f]}</p>${al?`<div class="g-alt">${al}</div>`:''}</div>`}).join('')}</div>${pk.length?'':'<div class="g-note">Kementan tidak mencantumkan takaran pupuk untuk tanaman ini.</div>'}
+${sec('','pupuk','Pupuk','Takaran dasar',`<div class="g-pp">${pk.map(f=>{const u=ukur(k,f),nm={pk:'Pupuk kandang',urea:'Urea',tsp:'TSP',kcl:'KCl',za:'ZA'}[f],ut=skala==='m2'&&u.m2?u.m2:u.ha,al=u.cek?'':skala==='m2'?(u.m2?`${u.ha} per hektare`:'per hektare'):(u.m2?`±${u.m2} per m²`:''),bar=f!=='pk'&&!u.cek&&polos(K[f])?rg(K[f])[1]/mx*100:0;
+return`<div class="g-card"><em>${{pk:'Organik',urea:'N',tsp:'P',kcl:'K',za:'N + S'}[f]}</em><span class="g-nm">${ist(f,nm)}</span><div class="g-val"><b style="font-size:1.25rem">${ut}</b><small>${skala==='m2'&&u.m2?'per m²':'per hektare'}</small></div>${bar?`<div class="g-bar"><i style="width:${bar}%"></i></div>`:''}${cekTag(K,f)}<p>${FUNGSI[f]}</p>${al?`<div class="g-alt">${al}</div>`:''}</div>`}).join('')}</div>${pk.length?'':'<div class="g-note">Takaran pupuk untuk tanaman ini belum tersedia.</div>'}
 <div class="g-note">Batang di bar menunjukkan perbandingan takaran antar pupuk buatan untuk tanaman ini. N = nitrogen, P = fosfor, K = kalium, S = belerang.</div>`,120)}
 ${sec('','jadwal','Jadwal perawatan','Kapan menyiangi dan membumbun',jadwal(k),180)}
 ${sec('','panen','Panen dan hasil','Kapan siap dipanen dan perkiraan hasilnya',`<div class="g-grid c3">

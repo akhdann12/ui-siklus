@@ -234,12 +234,9 @@
 <div class="cols3"><div class="c-kons"><button class="kons" id="buka"><span class="ico"><svg class="i"><use href="#chat"/></svg></span><span><b>Riwayat konsultasi</b><small>Terakhir: daun cabai menguning</small></span><svg class="i"><use href="#chev"/></svg></button>
 <div id="ringkas"></div></div>
 <div class="c-pin"><h2>Pintasan</h2><div class="pf-grid">
-<a href="kebunPage.html"><span><svg class="i"><use href="#sprout"/></svg></span>Kebunku</a>
-<a href="analitikPage.html"><span><svg class="i"><use href="#chartI"/></svg></span>Analitik</a>
-<button data-soon="Riwayat scan"><span><svg class="i"><use href="#scan"/></svg></span>Riwayat scan</button>
-<button data-soon="Tugas"><span><svg class="i"><use href="#clip"/></svg></span>Tugas</button>
-<button data-soon="Sensor IoT"><span><svg class="i"><use href="#chip"/></svg></span>Sensor IoT</button>
-<button data-soon="Inventori"><span><svg class="i"><use href="#box"/></svg></span>Inventori</button></div>
+<a href="sensorIotPage.html"><span><svg class="i"><use href="#chip"/></svg></span>Sensor IoT</a>
+<a href="penyiramanPage.html"><span><svg class="i"><use href="#drop"/></svg></span>Penyiraman</a>
+<a href="inventoriPage.html"><span><svg class="i"><use href="#box"/></svg></span>Inventori</a></div>
 </div>
 <div class="c-set"><h2>Pengaturan</h2><div class="set">
 <button id="bnotif"><svg class="i"><use href="#bell"/></svg><span>Notifikasi<small id="jml"></small></span><svg class="i end"><use href="#chev"/></svg></button>
@@ -285,4 +282,5 @@ $('ringkas').onclick=e=>{const b=e.target.closest('[data-i]');if(!b)return;d.sho
 let t;document.querySelectorAll('[data-soon]').forEach(b=>b.onclick=()=>{$('toast').textContent=b.dataset.soon+': segera hadir';$('toast').classList.add('on');clearTimeout(t);t=setTimeout(()=>$('toast').classList.remove('on'),1800)});
 document.querySelector('.out').onclick=()=>location.href='loginPage.html';
 </script>
-</div></body></html>
+</div><script src="jejak.js"></script>
+</body></html>
