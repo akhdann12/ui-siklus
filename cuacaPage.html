@@ -169,6 +169,27 @@ main{padding:0}
 .cw,.kc,.tl,.tm{max-width:1080px;margin:auto;padding:calc(env(safe-area-inset-top,0px) + 18px) 16px calc(env(safe-area-inset-bottom,0px) + 40px)}
 @media(min-width:700px){.cw,.kc,.tl,.tm{padding-inline:28px}}
 </style>
+<script src="anim.js"></script>
+<script>
+(() => {
+  const P = { pagi: ['#9ED8E6', '#FCE3C8'], siang: ['#AEE0D8', '#DCF3EC'], sore: ['#A596CC', '#F9BBA0'], malam: ['#0B1B3F', '#1E3A73'] };
+  let q = new URLSearchParams(location.search).get('waktu'); try { q = q || sessionStorage.getItem('siklus-waktu'); } catch (e) {}
+  const g = new Date().getHours(), w = P[q] ? q : g >= 5 && g < 11 ? 'pagi' : g >= 11 && g < 15 ? 'siang' : g >= 15 && g < 18 ? 'sore' : 'malam';
+  const h = document.documentElement; h.dataset.waktu = w; h.style.setProperty('--w0', P[w][0]); h.style.setProperty('--w1', P[w][1]);
+})();
+</script>
+<style>
+.cw-hero{background:linear-gradient(135deg,var(--w0,#0E3B2E),var(--w1,#2E7D5B));color:var(--d)}
+.cw-hero small{color:var(--muted)}
+.cw-hero::after{background:#ffffff59}
+.cw-hero .cw-3 div{background:#ffffffa6}
+.cw-big svg{filter:drop-shadow(0 6px 14px #0002)}
+[data-waktu=malam] .cw-hero{color:#fff}
+[data-waktu=malam] .cw-hero small{color:#D5E4F7}
+[data-waktu=malam] .cw-hero::after{background:#ffffff12}
+[data-waktu=malam] .cw-hero .cw-3 div{background:#ffffff1f}
+[data-waktu=malam] .cw-big svg{filter:drop-shadow(0 6px 14px #0004)}
+</style>
 </head>
 <body>
   <svg width="0" height="0" style="position:absolute" aria-hidden="true">
@@ -210,9 +231,13 @@ const $=i=>document.getElementById(i);
 const KOD=c=>c===0?['Cerah','sun']:c<=2?['Cerah berawan','part']:c<=3?['Berawan','cloud']:c<=48?['Berkabut','cloud']:c<=67?['Hujan','rain']:c<=82?['Hujan lokal','rain']:['Badai petir','storm'];
 function contoh(){const t=new Date(),k=[[2,27,17,4,35,12,4],[3,26,17,2,25,10,6],[61,24,16,14,80,14,5],[80,24,16,9,70,16,5],[0,28,17,0,10,9,9],[2,28,18,1,20,8,8],[95,25,17,22,90,20,5]];
 return{ok:false,now:{t:22,h:78,c:2},days:k.map((x,i)=>({d:new Date(t.getFullYear(),t.getMonth(),t.getDate()+i),c:x[0],max:x[1]-4,min:x[2]-3,r:x[3],p:x[4],w:x[5],uv:x[6]}))}}
+function baca(j){const D=j.daily;return{ok:true,now:{t:j.current.temperature_2m,h:j.current.relative_humidity_2m,c:j.current.weather_code},days:D.time.map((s,i)=>({d:new Date(s+'T12:00'),c:D.weather_code[i],max:D.temperature_2m_max[i],min:D.temperature_2m_min[i],r:D.precipitation_sum[i],p:D.precipitation_probability_max[i]??0,w:D.wind_speed_10m_max[i],uv:D.uv_index_max[i]}))}}
+// Cache bersama dengan beranda (10 menit): halaman langsung terisi, jaringan hanya memperbarui di belakang.
+const CK='siklus-cuaca-'+LOK[0]+','+LOK[1];
+function cache(){try{const c=JSON.parse(localStorage.getItem(CK));if(c&&c.j&&c.j.daily&&c.j.daily.time.length>=7&&c.j.daily.uv_index_max&&new Date(c.at).toDateString()===new Date().toDateString())return c}catch(e){}return null}
 async function ambil(){try{const a=new AbortController(),tm=setTimeout(()=>a.abort(),8000),[la,lo]=LOK;
-const r=await fetch(`https://api.open-meteo.com/v1/forecast?latitude=${la}&longitude=${lo}&current=temperature_2m,relative_humidity_2m,weather_code&daily=weather_code,temperature_2m_max,temperature_2m_min,precipitation_sum,precipitation_probability_max,wind_speed_10m_max,uv_index_max&timezone=auto&forecast_days=7`,{signal:a.signal});clearTimeout(tm);if(!r.ok)throw 0;const j=await r.json(),D=j.daily;
-return{ok:true,now:{t:j.current.temperature_2m,h:j.current.relative_humidity_2m,c:j.current.weather_code},days:D.time.map((s,i)=>({d:new Date(s+'T12:00'),c:D.weather_code[i],max:D.temperature_2m_max[i],min:D.temperature_2m_min[i],r:D.precipitation_sum[i],p:D.precipitation_probability_max[i]??0,w:D.wind_speed_10m_max[i],uv:D.uv_index_max[i]}))}}catch(e){return contoh()}}
+const r=await fetch(`https://api.open-meteo.com/v1/forecast?latitude=${la}&longitude=${lo}&current=temperature_2m,relative_humidity_2m,weather_code&daily=weather_code,temperature_2m_max,temperature_2m_min,precipitation_sum,precipitation_probability_max,wind_speed_10m_max,uv_index_max&timezone=auto&forecast_days=7`,{signal:a.signal});clearTimeout(tm);if(!r.ok)throw 0;const j=await r.json();
+try{localStorage.setItem(CK,JSON.stringify({at:Date.now(),j}))}catch(e){}return baca(j)}catch(e){return contoh()}}
 const IC={
 sun:'<circle cx="32" cy="32" r="12" fill="#F6C945"/><g stroke="#F6C945" stroke-width="4" stroke-linecap="round"><path d="M32 8v6M32 50v6M8 32h6M50 32h6M15 15l4 4M45 45l4 4M49 15l-4 4M19 45l-4 4"/></g>',
 cloud:'<path d="M18 46a11 11 0 0 1 2-21 14 14 0 0 1 27 4 9 9 0 0 1-1 17z" fill="#C5D9D2"/>',
@@ -226,6 +251,7 @@ function pilih(){const D=W.days,x=D[sel],[nm,ik]=KOD(x.c),hari=sel===0?'Hari ini
 const hasil=sel===0?{t:W.now.t,h:W.now.h,k:KOD(W.now.c)}:null;
 $('c_hero').innerHTML=`<div><small>${hari} · ${x.d.getDate()}/${x.d.getMonth()+1}</small><div class="cw-t">${r0(hasil?hasil.t:(x.max+x.min)/2)}°</div><b>${hasil?hasil.k[0]:nm}</b><small>Tertinggi ${r0(x.max)}° · Terendah ${r0(x.min)}°</small></div><div class="cw-big">${ico(hasil?hasil.k[1]:ik,96)}</div>
 <div class="cw-3"><div>Peluang hujan<b>${r0(x.p)}%</b></div><div>Curah hujan<b>${f1(x.r)} mm</b></div><div>${hasil?'Kelembapan':'Angin'}<b>${hasil?r0(hasil.h)+'%':r0(x.w)+' km/j'}</b></div></div>`;
+$('c_hero').animate([{opacity:.3},{opacity:1}],{duration:200,easing:'ease-out'});
 $('c_strip').innerHTML=D.map((d,i)=>`<button data-i="${i}" aria-pressed="${i===sel}"><span>${i?HN[d.d.getDay()]:'Hari ini'}</span>${ico(KOD(d.c)[1],34)}<b>${r0(d.max)}°</b><small>${r0(d.min)}°</small><em>${r0(d.p)}%</em></button>`).join('')}
 function grafik(){const D=W.days,lo=Math.min(...D.map(d=>d.min))-2,hi=Math.max(...D.map(d=>d.max))+2,mr=Math.max(...D.map(d=>d.r),5),w=320,h=120,X=i=>20+i*(w-40)/6,Y=v=>10+(hi-v)/(hi-lo)*(h-20);
 const cv=a=>a.map((v,i)=>{const[x,y]=[X(i),Y(v)];if(!i)return`M${x} ${y}`;const m=(X(i-1)+x)/2;return`C${m} ${Y(a[i-1])} ${m} ${y} ${x} ${y}`}).join('');
@@ -240,7 +266,11 @@ const L=[['Hari terbaik menyemprot & memupuk',sprayDays.length?sprayDays.map(n).
 if(sinar.length)L.push(['Sinar UV tinggi',sinar.map(n).join(', ')+': hindari bekerja siang hari.']);
 $('c_sum').innerHTML=`<div class="cw-3 dark"><div>Total hujan<b>${f1(tot)} mm</b></div><div>Hari hujan<b>${D.filter(d=>d.r>=1).length} hari</b></div><div>Terpanas<b>${r0(panas.max)}°</b></div></div>`;
 $('c_tips').innerHTML=L.map(([a,b])=>`<div class="cw-tip"><b>${a}</b><p>${b}</p></div>`).join('')}
-(async()=>{W=await ambil();$('c_badge').className='cw-badge'+(W.ok?'':' demo');$('c_badge').textContent=W.ok?'Prakiraan langsung · Open-Meteo':'Data contoh · belum tersambung';pilih();grafik();saran()})();
+const tampil=()=>{$('c_badge').className='cw-badge'+(W.ok?'':' demo');$('c_badge').textContent=W.ok?'Prakiraan langsung · Open-Meteo':W.memuat?'Memuat prakiraan…':'Data contoh · belum tersambung';pilih();grafik();saran()};
+(async()=>{const c=cache();
+if(c){W=baca(c.j);tampil();if(Date.now()-c.at<6e5)return}
+else{W=contoh();W.ok=false;W.memuat=true;tampil()}
+const B=await ambil();if(!B.ok&&c)return;W=B;tampil()})();
 $('c_strip').onclick=e=>{const b=e.target.closest('button');if(b){sel=+b.dataset.i;pilih()}};
 
 </script>

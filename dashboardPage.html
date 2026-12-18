@@ -196,7 +196,7 @@ a.fld{display:block;text-decoration:none;color:inherit}.rsub{grid-column:span 12
 @keyframes rise{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:none}}
 .grid>*{animation:rise .6s cubic-bezier(.2,.8,.2,1) both;animation-delay:calc(var(--i,0)*70ms);order:5}
 .grid>.agen{order:0}.grid>.tk-c{order:1}.grid>.tambah{order:2}.grid>.garden{order:3}.grid>.wx{order:4}
-.hchip{position:absolute;left:18px;bottom:50px;display:flex;align-items:center;gap:7px;padding:7px 13px;border-radius:99px;background:rgba(255,255,255,.74);backdrop-filter:blur(8px);font:700 .78rem var(--fd);color:var(--d);box-shadow:0 6px 16px rgba(14,59,46,.12)}.hchip .i{width:15px;height:15px;color:var(--g)}
+.hchip{position:absolute;left:18px;bottom:50px;display:flex;align-items:center;gap:7px;padding:7px 13px;border-radius:99px;background:rgba(255,255,255,.74);font:700 .78rem var(--fd);color:var(--d);box-shadow:0 6px 16px rgba(14,59,46,.12)}.hchip .i{width:15px;height:15px;color:var(--g)}
 [data-waktu=malam] .hchip{background:rgba(23,40,79,.62);color:#fff}[data-waktu=malam] .hchip .i{color:#BFD3FF}
 .card{transition:transform .3s,box-shadow .3s}.card:hover{transform:translateY(-3px);box-shadow:0 20px 40px rgba(14,59,46,.1)}
 .agen[hidden]{display:none}.agen{display:flex;gap:14px;align-items:flex-start;border:0!important;background:linear-gradient(135deg,#fff,#E6F7EF);box-shadow:0 14px 34px rgba(14,59,46,.1),inset 0 0 0 1.5px var(--mint)}
@@ -252,6 +252,7 @@ h2.sec::before{content:"";display:inline-block;width:10px;height:10px;border-rad
 }
 @media(prefers-reduced-motion:reduce){.grid>*{animation:none!important}}
 </style>
+<script src="anim.js"></script>
 </head>
 <body>
   <svg width="0" height="0" style="position:absolute" aria-hidden="true">
@@ -686,7 +687,7 @@ h2.sec::before{content:"";display:inline-block;width:10px;height:10px;border-rad
       const g = new Date().getHours(), q = new URLSearchParams(location.search).get('waktu');
       const waktu = W[q] ? q : (g >= 5 && g < 11 ? 'pagi' : g >= 11 && g < 15 ? 'siang' : g >= 15 && g < 18 ? 'sore' : 'malam');
       const TM = W[waktu], put = (id, k, v) => { const e = document.getElementById(id); if (e) e.setAttribute(k, v); };
-      document.documentElement.dataset.waktu = waktu;
+      document.documentElement.dataset.waktu = waktu; if (q) try { sessionStorage.setItem('siklus-waktu', q); } catch (e) {}
       document.documentElement.style.setProperty('--w0', TM.sk[0]); document.documentElement.style.setProperty('--w1', TM.sk[1]);
       const tglTx = new Date().toLocaleDateString('id-ID', { weekday: 'long', day: 'numeric', month: 'long' });
       const chip = x => { const e = document.getElementById('hchipt'); if (e) e.textContent = tglTx + (x ? ' · ' + x : ''); }; chip('');
@@ -732,16 +733,26 @@ h2.sec::before{content:"";display:inline-block;width:10px;height:10px;border-rad
         $('#rec').innerHTML = L.length ? L.map(x => `<a class="fld" href="guidePage.html?t=${x.k}"><div class="pic" style="background:${T[x.k].bg}">${art(x.k, .62)}<span class="pill">±${T[x.k].max} hari</span><span class="mt">Cocok ${Math.round(x.sk)}%</span></div><div class="in"><h3>${T[x.k].n}</h3><p>${rng(x.P.suhu)} °C · ${/rendah/i.test(x.P.tinggi) ? 'semua ketinggian' : rng(x.P.tinggi) + ' mdpl'}</p></div></a>`).join('') : '<p class="rsub">Kamu sudah menanam semua jenis yang cocok. Hebat!</p>';
       }
       const gagal = () => { $('#wxl').textContent = 'Cuaca belum bisa dimuat'; $('#recsub').innerHTML = 'Ketinggian dan suhu lokasimu belum bisa dimuat. Buka <a href="kalkulatorPage.html" style="color:var(--g);font-weight:700">Kalkulator</a> untuk memilih dataranmu sendiri.'; };
-      const ac = new AbortController(), to = setTimeout(() => ac.abort(), 8000);
-      fetch(`https://api.open-meteo.com/v1/forecast?latitude=${lok[0]}&longitude=${lok[1]}&current=temperature_2m,relative_humidity_2m,weather_code&daily=weather_code,temperature_2m_max,temperature_2m_min,precipitation_probability_max&timezone=auto&forecast_days=5`, { signal: ac.signal })
-        .then(r => r.ok ? r.json() : Promise.reject()).then(j => {
+      // cuaca disimpan 10 menit: beranda langsung terisi, tidak menunggu jaringan
+      const pakai = j => {
           const c = j.current, d = j.daily;
           $('#wxt').textContent = Math.round(c.temperature_2m) + '°C'; $('#wxl').textContent = WK(c.weather_code); chip(Math.round(c.temperature_2m) + '°C · ' + WK(c.weather_code));
           $('#wxh').textContent = 'Hujan ' + (d.precipitation_probability_max[0] ?? '-') + '%'; $('#wxm').textContent = 'Lembap ' + c.relative_humidity_2m + '%';
           $('#wxi use').setAttribute('href', '#' + ico(c.weather_code));
           $('#wxd').innerHTML = [1, 2, 3, 4].map(i => `<div><span>${new Date(d.time[i] + 'T00:00').toLocaleDateString('id-ID', { weekday: 'short' })}</span><svg class="i"><use href="#${ico(d.weather_code[i])}"/></svg><b>${Math.round((d.temperature_2m_max[i] + d.temperature_2m_min[i]) / 2)}°</b></div>`).join('');
           usul(d.precipitation_probability_max[0] ?? 0); rekom(j.elevation, (d.temperature_2m_max[0] + d.temperature_2m_min[0]) / 2);
-        }).catch(gagal).finally(() => clearTimeout(to));
+        };
+      const CK = 'siklus-cuaca-' + lok[0] + ',' + lok[1];
+      let c0; try { c0 = JSON.parse(localStorage.getItem(CK)); } catch (e) {}
+      if (c0 && new Date(c0.at).toDateString() !== new Date().toDateString()) c0 = null;
+      if (c0) queueMicrotask(() => pakai(c0.j));
+      if (!c0 || Date.now() - c0.at > 6e5) {
+        const ac = new AbortController(), to = setTimeout(() => ac.abort(), 8000);
+        fetch(`https://api.open-meteo.com/v1/forecast?latitude=${lok[0]}&longitude=${lok[1]}&current=temperature_2m,relative_humidity_2m,weather_code&daily=weather_code,temperature_2m_max,temperature_2m_min,precipitation_sum,precipitation_probability_max,wind_speed_10m_max,uv_index_max&timezone=auto&forecast_days=7`, { signal: ac.signal })
+          .then(r => r.ok ? r.json() : Promise.reject())
+          .then(j => { try { localStorage.setItem(CK, JSON.stringify({ at: Date.now(), j })); } catch (e) {} pakai(j); })
+          .catch(() => { if (!c0) gagal(); }).finally(() => clearTimeout(to));
+      }
       const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
       $$('[data-n]').forEach(el => {
         const to = +el.dataset.n, suf = el.dataset.s || '', fmt = n => n.toLocaleString('id-ID') + suf;
@@ -798,5 +809,16 @@ h2.sec::before{content:"";display:inline-block;width:10px;height:10px;border-rad
     })();
   </script>
 <script src="jejak.js"></script>
+<script>
+// Animasi pemandangan: diam selama transisi halaman dan saat tidak terlihat
+(() => {
+  const hero = [...document.querySelectorAll('svg')].filter(v => v.getBoundingClientRect().width > 300);
+  hero.forEach(v => v.pauseAnimations());
+  setTimeout(() => {
+    const io = new IntersectionObserver(es => es.forEach(e => e.isIntersecting ? e.target.unpauseAnimations() : e.target.pauseAnimations()));
+    hero.forEach(v => io.observe(v));
+  }, 600);
+})();
+</script>
 </body>
 </html>
